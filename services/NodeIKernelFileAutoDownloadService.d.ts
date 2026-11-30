@@ -2,8 +2,8 @@
 
 import type { Int64String } from "../common/primitives";
 
-export interface Result {
-    friendUin: string;
+export interface FriendsAutoDownloadRiskRsp {
+    friendUin: Int64String;
     status: number;
     prompt: string;
 }
@@ -15,10 +15,11 @@ export interface TabGroupRsp {
 }
 
 export declare class NodeIKernelFileAutoDownloadService {
+    private constructor();
     isFileAutoDownloadScheduled(maxFileSizeMb: Int64String): boolean;
     hasRequestedAutoDownloadCapability(): boolean;
     getCurrentAutoDownloadCapability(): Promise<{ result: number; errMsg: string; status: number; prompt: string }>;
-    checkAutoDownloadCapability(autoDownloadCapability: number): Promise<{ result: number; errMsg: string; status: number; prompt: string }>;
-    checkFriendsAutoDownloadRisk(uin: Int64String[], status: number): Promise<{ result: number; errMsg: string; results: Result[] }>;
+    checkAutoDownloadCapability(status: number): Promise<{ result: number; errMsg: string; status: number; prompt: string }>;
+    checkFriendsAutoDownloadRisk(friendUinList: Int64String[], status: number): Promise<{ result: number; errMsg: string; results: FriendsAutoDownloadRiskRsp[] }>;
     queryTabGroup(): Promise<{ result: number; errMsg: string; rsp: TabGroupRsp }>;
 }

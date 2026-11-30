@@ -2,8 +2,15 @@
 
 import type { Int64String } from "../common/primitives";
 
-export interface RequestWpaCorpInfoRsp {
-    vipNumber: string;
+export interface QiDianRsp {
+    aioType: number;
+    sig: Uint8Array;
+    Extuin: Int64String;
+    uid: string;
+}
+
+export interface WpaCorpInfoRsp {
+    vipNumber: Int64String;
     shortName: string;
     introduce: string;
     webSite: string;
@@ -11,21 +18,6 @@ export interface RequestWpaCorpInfoRsp {
     address: string;
     phoneCall: string;
     email: string;
-}
-
-export interface RequestWpaSigTRsp {
-    aioType: number;
-    sig: Uint8Array;
-    Extuin: string;
-    uid: string;
-}
-
-export interface RequestWpaUserInfoRsp {
-    position: string;
-    email: string;
-    telPhone: string;
-    mobile: string;
-    area: string;
 }
 
 export interface WpaSignReqBody {
@@ -37,18 +29,27 @@ export interface WpaSignReqBody {
     qidianVersion: Int64String;
 }
 
+export interface WpaUserInfoRsp {
+    position: string;
+    email: string;
+    telPhone: string;
+    mobile: string;
+    area: string;
+}
+
 export interface NodeIKernelQiDianListener {
-    onSideBarConfigNotify(address: string, uid: string): void;
+    onSideBarConfigNotify(id: Int64String, address: string): void;
 }
 
 export declare class NodeIKernelQiDianService {
-    addKernelQiDianListener(kernelQiDianListener: NodeIKernelQiDianListener): string;
+    private constructor();
+    addKernelQiDianListener(kernelQiDianListener: NodeIKernelQiDianListener): Int64String;
     removeKernelQiDianListener(id: Int64String): void;
-    requestWpaSigT(wpaSignReqBody: WpaSignReqBody, wpaSigT: boolean): Promise<{ result: number; rsp: RequestWpaSigTRsp }>;
-    requestQidianUidFromUin(uin: Int64String): Promise<{ result: number; rsp: RequestWpaSigTRsp }>;
-    requestExtUinForRemoteControl(uin: Int64String, address: string, bizType: number): Promise<{ result: number; uin: string }>;
-    requestMainUinForRemoteControl(mainUinForRemoteControl: Int64String): Promise<{ result: number; uin: string }>;
+    requestWpaSigT(wpaSignReqBody: WpaSignReqBody, flag: boolean): Promise<{ result: number; rsp: QiDianRsp }>;
+    requestQidianUidFromUin(uin: Int64String): Promise<{ result: number; rsp: QiDianRsp }>;
+    requestExtUinForRemoteControl(uin: Int64String, uid: string, bizType: number): Promise<{ result: number; uin: Int64String }>;
+    requestMainUinForRemoteControl(uin: Int64String): Promise<{ result: number; uin: Int64String }>;
     requestNaviConfig(wpaSignReqBody: WpaSignReqBody): Promise<{ result: number; errMsg: string }>;
-    requestWpaCorpInfo(wpaCorpInfo: Int64String): Promise<{ result: number; rsp: RequestWpaCorpInfoRsp }>;
-    requestWpaUserInfo(wpaUserInfo: Int64String): Promise<{ result: number; rsp: RequestWpaUserInfoRsp }>;
+    requestWpaCorpInfo(vipNumber: Int64String): Promise<{ result: number; rsp: WpaCorpInfoRsp }>;
+    requestWpaUserInfo(id: Int64String): Promise<{ result: number; rsp: WpaUserInfoRsp }>;
 }

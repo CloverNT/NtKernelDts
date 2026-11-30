@@ -3,24 +3,21 @@
 import type { VasGroupUpgradeLevelType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
 
-export interface UpgradeGroupV2Rsp {
+export interface Quotas {
+    quotas: Name.Quotas[];
+    lhQuotas: Name.Quotas[];
+    cacheTimestampMs: Int64String;
+}
+
+export interface VasGroupUpgradeResult {
     success: boolean;
     result: number;
     errMsg: string;
     verifyUrl: string;
 }
 
-export namespace GetUserQuotas {
-    export interface Quota {
-        quotas: Name.Quota[];
-        lhQuotas: Name.Quota[];
-        cacheTimestampMs: string;
-    }
-
-}
-
 export namespace Name {
-    export interface Quota {
+    export interface Quotas {
         name: string;
         desc: string;
         btnDesc: string;
@@ -34,15 +31,16 @@ export namespace Name {
 }
 
 export interface NodeIKernelVasGroupListener {
-    onUserQuotasChanged(quota: GetUserQuotas.Quota): void;
+    onUserQuotasChanged(quotas: Quotas): void;
 }
 
 export declare class NodeIKernelVasGroupService {
+    private constructor();
     Init(): void;
     Destroy(): void;
-    addListener(kernelVasGroupListener: NodeIKernelVasGroupListener): string;
+    addListener(kernelVasGroupListener: NodeIKernelVasGroupListener): Int64String;
     removeListener(id: Int64String): void;
-    getUserQuotas(status: boolean): Promise<{ result: number; errMsg: string; quotas: GetUserQuotas.Quota; isFromCache: boolean }>;
-    refreshUserQuotas(): Promise<{ result: number; errMsg: string; quotas: GetUserQuotas.Quota; isFromCache: boolean }>;
-    upgradeGroupV2(desc: string, vasGroupUpgradeLevelType: VasGroupUpgradeLevelType): Promise<{ result: UpgradeGroupV2Rsp }>;
+    getUserQuotas(flag: boolean): Promise<{ result: number; errMsg: string; quotas: Quotas; isFromCache: boolean }>;
+    refreshUserQuotas(): Promise<{ result: number; errMsg: string; quotas: Quotas; isFromCache: boolean }>;
+    upgradeGroupV2(upgradeGroup: string, vasGroupUpgradeLevelType: VasGroupUpgradeLevelType): Promise<{ result: VasGroupUpgradeResult }>;
 }

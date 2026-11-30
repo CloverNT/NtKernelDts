@@ -3,11 +3,12 @@
 import type { Int64String } from "../common/primitives";
 
 export interface NodeIKernelGroupTabListener {
-    onGroupTabUpdate(groupTab: Map<string, Map<Int64String, Uint8Array>>): void;
+    onGroupTabUpdate(groupTabMap: Map<string, Map<Int64String, Uint8Array>>): void;
 }
 
 export declare class NodeIKernelGroupTabService {
-    addListener(kernelGroupTabListener: NodeIKernelGroupTabListener): string;
+    private constructor();
+    addListener(kernelGroupTabListener: NodeIKernelGroupTabListener): Int64String;
     removeListener(listenerId: Int64String): void;
-    getGroupTab(uin: Int64String[], uuid: string[]): Promise<{ result: number; errMsg: string }>;
+    getGroupTab(groupCodeList: Int64String[], uuid: string[]): Promise<{ result: number; errMsg: string }>;
 }

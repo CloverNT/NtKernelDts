@@ -20,11 +20,6 @@ export interface ColourNick {
     isClose: boolean;
 }
 
-export interface Item {
-    appid: number;
-    itemid: number;
-}
-
 export interface Nameplate {
     itemid: number;
     viptypeid: number;
@@ -39,17 +34,12 @@ export interface Nameplate {
 export interface NumberItem {
     numberItemid: number;
     numberIdx: number;
-    item: Item | null;
-}
-
-export interface Result {
-    uin: string;
-    userData: UserData | null;
+    item: AppId.NumberItem | null;
 }
 
 export interface Splendid {
     issplendidface: boolean;
-    nvalue: string;
+    nvalue: Int64String;
     issplendidcard: boolean;
     avatarType: number;
     faceItemid: number;
@@ -58,24 +48,38 @@ export interface Splendid {
 export interface UserData {
     splendid: Splendid | null;
     nameplate: Nameplate | null;
-    ts: string;
+    ts: Int64String;
     numberItems: NumberItem[];
     appIcon: AppIcon | null;
     colourNick: ColourNick | null;
     loveChatFrameInfo: BigBadge | null;
     addon: Addon | null;
-    vipBitflag: string;
+    vipBitflag: Int64String;
     faceMaskid: number;
     bigBadge: BigBadge | null;
     numberItemsLong: NumberItem[];
 }
 
+export interface UserDataInfo {
+    uin: Int64String;
+    userData: UserData | null;
+}
+
+export namespace AppId {
+    export interface NumberItem {
+        appid: number;
+        itemid: number;
+    }
+
+}
+
 export interface NodeIKernelVasClubListener {
-    onVipDataFlagChanged(title: string, userData: UserData | null): void;
+    onVipDataFlagChanged(id: Int64String, userData: UserData | null): void;
 }
 
 export declare class NodeIKernelVasClubService {
-    addKernelVasClubListener(kernelVasClubListener: NodeIKernelVasClubListener): string;
+    private constructor();
+    addKernelVasClubListener(kernelVasClubListener: NodeIKernelVasClubListener): Int64String;
     removeKernelVasClubListener(id: Int64String): void;
-    getUserData(userDataList: Int64String[]): Promise<{ errorCode: number; errorMessage: string; results: Result[] }>;
+    getUserData(idList: Int64String[]): Promise<{ errorCode: number; errorMessage: string; results: UserDataInfo[] }>;
 }

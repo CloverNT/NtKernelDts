@@ -31,9 +31,9 @@ export interface NewAccount {
 }
 
 export interface PrivacySetting {
-    addMeByMobile: boolean | null;
-    addMeByNTCode: boolean | null;
-    addMeByGroup: boolean | null;
+    addMeByMobile?: boolean | null;
+    addMeByNTCode?: boolean | null;
+    addMeByGroup?: boolean | null;
 }
 
 export interface VerifyInfo {
@@ -68,17 +68,18 @@ export interface WhiteSwitchSceneConfig {
 
 export interface NodeIKernelSettingListener {
     onPrivacySettingChanged(privacySetting: PrivacySetting | null): void;
-    onGetDataUserUsedNTQQ(status: boolean, seq: boolean): void;
+    onGetDataUserUsedNTQQ(flag: boolean, filter: boolean): void;
     onVerifyInfoChange(info: number): void;
     onNumSettingChanged(settingKeyForNumMap: Map<SettingKeyForNum, number>): void;
     onStrSettingChanged(settingKeyForStrMap: Map<SettingKeyForStr, string>): void;
     onBufferSettingChanged(settingKeyForBufferMap: Map<SettingKeyForBuffer, Uint8Array>): void;
-    onCleanCacheProgressChanged(bizType: number, reason: number): void;
-    onWhiteSwitchConfigUpdate(configSourceFrom: number, whiteSwitchConfigMap: Map<number, WhiteSwitchConfig>): void;
+    onCleanCacheProgressChanged(progress: number, result: number): void;
+    onWhiteSwitchConfigUpdate(bizType: number, whiteSwitchConfigMap: Map<number, WhiteSwitchConfig>): void;
 }
 
 export declare class NodeIKernelSettingService {
-    addKernelSettingListener(kernelSettingListener: NodeIKernelSettingListener): string;
+    private constructor();
+    addKernelSettingListener(kernelSettingListener: NodeIKernelSettingListener): Int64String;
     removeKernelSettingListener(id: Int64String): void;
     setPrivacySetting(privacySetting: PrivacySetting | null): Promise<{ result: number; errMsg: string }>;
     getPrivacySetting(): Promise<{ result: number; errMsg: string }>;
@@ -94,14 +95,14 @@ export declare class NodeIKernelSettingService {
     verifyNewAccount(newAccount: NewAccount): Promise<{ result: number; errMsg: string }>;
     modifyAccount(verifyInfo: VerifyInfo): Promise<{ result: number; errMsg: string }>;
     destroyAccount(): Promise<{ result: number; errMsg: string }>;
-    scanCache(): Promise<{ number: number[]; size: string[] }>;
-    clearCache(cacheTypeList: CacheType[]): Promise<{ number: number; size: string }>;
+    scanCache(): Promise<{ number: number[]; size: Int64String[] }>;
+    clearCache(cacheTypeList: CacheType[]): Promise<{ number: number; size: Int64String }>;
     getNeedConfirmSwitch(): Promise<{ result: number; errMsg: string; info: NeedConfirmSwitchInfo }>;
     setNeedConfirmSwitch(needConfirmState: NeedConfirmState): Promise<{ result: number; errMsg: string }>;
     getSelfStartSwitch(): boolean;
-    setSelfStartSwitch(selfStartSwitch: boolean): boolean;
+    setSelfStartSwitch(enable: boolean): boolean;
     getAutoLoginSwitch(): Promise<{ result: number; errMsg: string; state: boolean }>;
-    setAutoLoginSwitch(selfUid: boolean): Promise<{ result: number; errMsg: string }>;
+    setAutoLoginSwitch(enable: boolean): Promise<{ result: number; errMsg: string }>;
     getQQBrowserSwitchFromQldQQ(): Promise<{ result: number; errMsg: string; state: boolean }>;
     isQQBrowserInstall(): boolean;
     openUrlWithQQBrowser(url: string): void;

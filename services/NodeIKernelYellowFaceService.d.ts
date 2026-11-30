@@ -7,9 +7,10 @@ export interface NodeIKernelYellowFaceListener {
 }
 
 export declare class NodeIKernelYellowFaceService {
+    private constructor();
     getLanguage(): Promise<{ result: number; errMsg: string; language: number }>;
     getConfigFilePath(): Promise<{ result: number; errMsg: string; path: string }>;
-    update(type: number): Promise<{ result: number; errMsg: string }>;
-    addListener(kernelYellowFaceListener: NodeIKernelYellowFaceListener): string;
+    update(id: number): Promise<{ result: number; errMsg: string }>;
+    addListener(kernelYellowFaceListener: NodeIKernelYellowFaceListener): Int64String;
     removeListener(listenerId: Int64String): void;
 }

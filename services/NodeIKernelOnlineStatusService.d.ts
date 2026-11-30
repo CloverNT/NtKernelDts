@@ -8,17 +8,17 @@ export interface ExtInfo {
 }
 
 export interface LikeInfo {
-    uin: string;
+    uin: Int64String;
     uid: string;
     likeItems: LikeItem[];
 }
 
 export interface LikeItem {
     likeType: number;
-    extInfo: ExtInfo | null;
+    extInfo?: ExtInfo | null;
 }
 
-export interface LikeStatusRsp {
+export interface LikeStatus {
     businessType: number;
     likeInfo: LikeInfo[];
     errCode: number;
@@ -26,17 +26,17 @@ export interface LikeStatusRsp {
 }
 
 export interface ListCell {
-    uin: string;
+    uin: Int64String;
     uid: string;
     nick: string;
-    setTime: string;
+    setTime: Int64String;
 }
 
 export interface NotifyItem {
     businessType: number;
-    uin: string;
+    uin: Int64String;
     uid: string;
-    time: string;
+    time: Int64String;
     likeItems: LikeItem[];
     scene: number;
 }
@@ -61,19 +61,19 @@ export interface OSGetLikeListReq {
     time: Int64String;
 }
 
-export interface OSGetLikeListRsp {
-    unreadNum: number;
-    notifyItems: NotifyItem[];
-    interval: number;
-    timeout: number;
-    errCode: number;
-    errMsg: string;
+export interface OSLikeExtInfo {
+    click_times: number;
+}
+
+export interface OSLikeItem {
+    likeType: number;
+    extInfo?: OSLikeExtInfo | null;
 }
 
 export interface OSLikeStatusReq {
     businessType: number;
     uin: Int64String;
-    likeItems: LikeItem[];
+    likeItems: OSLikeItem[];
     isCancel: Int64String;
 }
 
@@ -86,27 +86,37 @@ export interface OSReadLikeListReq {
     time: Int64String;
 }
 
+export interface OnlineStatusRsp {
+    unreadNum: number;
+    notifyItems: NotifyItem[];
+    interval: number;
+    timeout: number;
+    errCode: number;
+    errMsg: string;
+}
+
 export interface NodeIKernelOnlineStatusListener {
-    onRecvOnlineStatusPraisePush(osGetLikeListRsp: OSGetLikeListRsp): void;
-    onRecvLikeStatusResultAfterGetAggregation(businessType: number, recvLikeStatusResultAfterGetAggregation: string, likeStatusRsp: LikeStatusRsp): void;
+    onRecvOnlineStatusPraisePush(onlineStatusRsp: OnlineStatusRsp): void;
+    onRecvLikeStatusResultAfterGetAggregation(businessType: number, errMs: string, likeStatus: LikeStatus): void;
     onRecvFrdOnlineChangedPush(statusInfo: StatusInfo | null): void;
-    onFrdOnlineActiveChanged(frdOnlineActive: number, statusInfoList: StatusInfo[], statusInfo: StatusInfo | null): void;
+    onFrdOnlineActiveChanged(errCode: number, statusInfoList: StatusInfo[], statusInfo: StatusInfo | null): void;
 }
 
 export declare class NodeIKernelOnlineStatusService {
+    private constructor();
     setLikeStatus(osLikeStatusReq: OSLikeStatusReq): Promise<{ errCode: number; errMsg: string; rsp: OSLikeStatusRsp | null }>;
-    checkLikeStatus(osCheckLikeReq: OSCheckLikeReq): Promise<{ errCode: number; errMsg: string; rsp: LikeStatusRsp | null }>;
-    getLikeList(osGetLikeListReq: OSGetLikeListReq): Promise<{ errCode: number; errMsg: string; rsp: OSGetLikeListRsp | null }>;
+    checkLikeStatus(osCheckLikeReq: OSCheckLikeReq): Promise<{ errCode: number; errMsg: string; rsp: LikeStatus | null }>;
+    getLikeList(osGetLikeListReq: OSGetLikeListReq): Promise<{ errCode: number; errMsg: string; rsp: OnlineStatusRsp | null }>;
     setReadLikeList(osReadLikeListReq: OSReadLikeListReq): Promise<{ errCode: number; errMsg: string; rsp: OSReadLikeListRsp | null }>;
     getAggregationGroupModels(): Promise<{ errCode: number; errMsg: string; rsp: OSGetAggregationRsp[] | null }>;
     didClickAggregationPageEntrance(): void;
     getAggregationPageEntrance(): Promise<{ errCode: number; errMsg: string; rsp: OSGetAggregationPageEntranceInfo | null }>;
-    getShouldShowAIOStatusAnimation(shouldShowAioStatusAnimation: string): Promise<{ errCode: number; errMsg: string; shouldShow: boolean }>;
-    addKernelOnlineStatusListener(kernelOnlineStatusListener: NodeIKernelOnlineStatusListener): string;
+    getShouldShowAIOStatusAnimation(uid: string): Promise<{ errCode: number; errMsg: string; shouldShow: boolean }>;
+    addKernelOnlineStatusListener(kernelOnlineStatusListener: NodeIKernelOnlineStatusListener): Int64String;
     removeKernelOnlineStatusListener(id: Int64String): void;
-    setOnlineStatusLiteBusinessSwitch(onlineStatusLiteBusinessSwitch: boolean): void;
+    setOnlineStatusLiteBusinessSwitch(enable: boolean): void;
     decodeStatusInfo(statusInfo: Uint8Array): Promise<{ errCode: number; errMsg: string; statusInfo: StatusInfo | null }>;
-    setSocialStatusSwitch(socialStatusSwitch: boolean): void;
-    setOnlineNotifySwitch(onlineNotifySwitch: boolean): void;
+    setSocialStatusSwitch(enable: boolean): void;
+    setOnlineNotifySwitch(enable: boolean): void;
     getOnlineFrdStatusInfos(): Promise<{ errCode: number; errMsg: string; statusInfos: StatusInfo[] | null }>;
 }

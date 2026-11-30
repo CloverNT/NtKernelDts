@@ -3,6 +3,12 @@
 import type { Int64String } from "../common/primitives";
 import type { Contact, MsgAttributeInfo, MsgElement, TargetFileInfo } from "../common/shared-models";
 
+export interface AIAssistantFetchSubscribeTaskResult {
+    extraInfo: ExtraInfo | null;
+    taskGroups: TaskGroup[];
+    groupLimits: GroupLimit[];
+}
+
 export interface AIAssistantMutateTaskReq {
     action: number;
     taskType: number;
@@ -65,8 +71,13 @@ export interface AuthData {
 
 export interface ChatRecord {
     scope: number;
-    excludeList: Include[];
-    includeList: Include[];
+    excludeList: ChatRecordExclude[];
+    includeList: ChatRecordExclude[];
+}
+
+export interface ChatRecordExclude {
+    peerId: string;
+    contactType: number;
 }
 
 export interface ClaimSceneReq {
@@ -96,18 +107,19 @@ export interface EnterAppReq {
 export interface ExtraInfo {
     retCode: number;
     retMsg: string;
-    punishExpiration: string | null;
+    punishExpiration: Int64String | null;
+}
+
+export interface ExtraInfoInOperateResult {
+    retCode: number;
+    retMsg: string;
+    punishExpiration: Int64String | null;
 }
 
 export interface GroupLimit {
     groupId: string;
     countLimit: number;
     limitMsg: string;
-}
-
-export interface Include {
-    peerId: string;
-    contactType: number;
 }
 
 export interface MultiAttachMsgV2Param {
@@ -159,7 +171,7 @@ export interface TaskInfo {
     pushSwitch: boolean;
     systemConfig: Uint8Array | null;
     isDefault: boolean;
-    createdAt: string;
+    createdAt: Int64String;
     scheduleText: string;
     scheduleType: number;
     scheduleDesc: string;
@@ -167,12 +179,6 @@ export interface TaskInfo {
     templateId: string;
     schedule: ScheduleInfo;
     dailySummarySections: Section[];
-}
-
-export interface TaskResult {
-    extraInfo: ExtraInfo | null;
-    taskGroups: TaskGroup[];
-    groupLimits: GroupLimit[];
 }
 
 export interface TempAIMsgSendInfo {
@@ -189,13 +195,14 @@ export interface TriggerTime {
 }
 
 export declare class NodeIKernelAIService {
+    private constructor();
     resetConversation(contact: Contact): Promise<{ result: number; errMsg: string }>;
     enterApp(enterAppReq: EnterAppReq): Promise<{ result: number; errMsg: string; extraInfo: ExtraInfo | null }>;
-    fetchSubscribeTaskInfo(contact: Contact, taskType: number): Promise<{ result: number; errMsg: string; taskResult: TaskResult }>;
-    mutateSubscribeTask(contact: Contact, aiAssistantMutateTaskReq: AIAssistantMutateTaskReq | null): Promise<{ result: number; errMsg: string; extraInfo: ExtraInfo | null }>;
-    setSubscribeTaskSwitch(contact: Contact, taskId: string, taskType: number, pushSwitch: boolean): Promise<{ result: number; errMsg: string; extraInfo: ExtraInfo | null }>;
-    deleteSubscribeTaskSwitch(contact: Contact, taskId: string, taskType: number): Promise<{ result: number; errMsg: string; extraInfo: ExtraInfo | null }>;
-    appendSubscribeTask(contact: Contact, taskId: string, templateId: string, taskType: number): Promise<{ result: number; errMsg: string; extraInfo: ExtraInfo | null }>;
+    fetchSubscribeTaskInfo(contact: Contact, taskType: number): Promise<{ result: number; errMsg: string; taskResult: AIAssistantFetchSubscribeTaskResult }>;
+    mutateSubscribeTask(contact: Contact, aiAssistantMutateTaskReq: AIAssistantMutateTaskReq | null): Promise<{ result: number; errMsg: string; extraInfo: ExtraInfoInOperateResult | null }>;
+    setSubscribeTaskSwitch(contact: Contact, taskId: string, taskType: number, pushSwitch: boolean): Promise<{ result: number; errMsg: string; extraInfo: ExtraInfoInOperateResult | null }>;
+    deleteSubscribeTaskSwitch(contact: Contact, taskId: string, taskType: number): Promise<{ result: number; errMsg: string; extraInfo: ExtraInfoInOperateResult | null }>;
+    appendSubscribeTask(contact: Contact, taskId: string, templateId: string, taskType: number): Promise<{ result: number; errMsg: string; extraInfo: ExtraInfoInOperateResult | null }>;
     sendAttachMsg(aiSendMsgInfo: AISendMsgInfo): Promise<{ result: number; errMsg: string }>;
     sendMultiAttachMsg(aiMultiSendMsgInfo: AIMultiSendMsgInfo | null): void;
     sendMultiAttachMsgV2(multiAttachMsgV2Param: MultiAttachMsgV2Param | null): void;

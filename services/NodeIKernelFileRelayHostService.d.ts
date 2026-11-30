@@ -7,5 +7,6 @@ export interface NodeIKernelFileRelayAccessDelegate {
 }
 
 export declare class NodeIKernelFileRelayHostService {
+    private constructor();
     setFileRelayAccessDelegate(kernelFileRelayAccessDelegate: NodeIKernelFileRelayAccessDelegate): void;
 }

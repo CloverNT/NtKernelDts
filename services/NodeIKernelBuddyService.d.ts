@@ -18,6 +18,17 @@ export interface AddBuddyNeedVerifyInfo {
     url: string;
 }
 
+export interface AddFriendBlockedListInfo {
+    acc: AccountInfo | null;
+    nick: string;
+    age: number;
+    sex: number;
+    sourceDsp: string;
+    blockTime: Int64String;
+    isRead: boolean;
+    commFriends: number;
+}
+
 export interface AddFriendBlockedRedPointRsp {
     isShowAddFriendBlockedEntrance: boolean;
     isShowRedPoint: boolean;
@@ -32,23 +43,12 @@ export interface ApprovalBuddyRequest {
     reqTime: Int64String;
 }
 
-export interface Blocked {
-    acc: AccountInfo | null;
-    nick: string;
-    age: number;
-    sex: number;
-    sourceDsp: string;
-    blockTime: string;
-    isRead: boolean;
-    commFriends: number;
-}
-
 export interface BuddyCategorySortInfo {
     categoryId: number;
     categroyName: string;
 }
 
-export interface BuddyListRsp {
+export interface BuddyListInfo {
     categoryId: number;
     categorySortId: number;
     categroyName: string;
@@ -62,9 +62,9 @@ export interface BuddyReqChangeInfo {
     buddyReqs: BuddyReqChangeInfo.BuddyReq[];
 }
 
-export interface CheckBuddySettingResultInfo {
+export interface CheckBuddySettingResult {
     buddyUid: string;
-    buddyUin: string;
+    buddyUin: Int64String;
     phoneNumber: string;
     addFriendSetting: number;
     question: string[];
@@ -73,7 +73,7 @@ export interface CheckBuddySettingResultInfo {
 
 export interface DelBatchBuddyInfosInfo {
     friendUid: string;
-    resultCode: string;
+    resultCode: Int64String;
     resultMsg: string;
 }
 
@@ -94,15 +94,15 @@ export interface Doubt {
     age: number;
     sex: number;
     commFriendNum: number;
-    reqTime: string;
+    reqTime: Int64String;
     msg: string;
     source: string;
     reason: string;
-    groupCode: string | null;
+    groupCode: Int64String | null;
     nameMore: string | null;
 }
 
-export interface DoubtBuddyReqChangeInfo {
+export interface DoubtBuddyReqInfo {
     reqId: string;
     cookie: string;
     doubtList: Doubt[];
@@ -123,8 +123,8 @@ export interface RemarkParams {
 }
 
 export interface ReportBlockReq {
-    targetInfo: AccountInfo | null;
-    troopUin: Int64String | null;
+    targetInfo?: AccountInfo | null;
+    troopUin?: Int64String | null;
     sourceId: number;
     sourceSubId: number;
 }
@@ -178,7 +178,7 @@ export namespace BuddyReqChangeInfo {
         friendUid: string;
         reqType: number;
         reqSubType: number | null;
-        reqTime: string;
+        reqTime: Int64String;
         extWords: string | null;
         flag: number;
         preGroupingId: number;
@@ -191,7 +191,7 @@ export namespace BuddyReqChangeInfo {
         friendNick: string;
         friendAvatarUrl: string;
         sourceId: number;
-        groupCode: string | null;
+        groupCode: Int64String | null;
         isBuddy: boolean | null;
         isAgreed: boolean;
         relation: number;
@@ -214,34 +214,35 @@ export namespace DelBuddyReqInfo {
 
 export interface NodeIKernelBuddyListener {
     onBuddyListChange(aiAssistantBuddyCategoryList: AIAssistantBuddyCategory[]): void;
-    onBuddyListChangedV2(buddyListChangedV2: boolean): void;
-    onBuddyDeleted(buddy: string): void;
-    onNickUpdated(createTime: string, updateTime: string): void;
+    onBuddyListChangedV2(flag: boolean): void;
+    onBuddyDeleted(uid: string): void;
+    onNickUpdated(uid: string, nick: string): void;
     onBuddyRemarkUpdated(uid: string, remark: string): void;
-    onAvatarUrlUpdated(avatarUrl: string): void;
+    onAvatarUrlUpdated(url: string): void;
     onBuddyReqChange(buddyReqChangeInfo: BuddyReqChangeInfo): void;
     onBuddyReqUnreadCntChange(reqType: number): void;
-    onCheckBuddySettingResult(checkBuddySettingResultInfo: CheckBuddySettingResultInfo): void;
+    onCheckBuddySettingResult(checkBuddySettingResult: CheckBuddySettingResult): void;
     onAddBuddyNeedVerify(addBuddyNeedVerifyInfo: AddBuddyNeedVerifyInfo): void;
-    onSmartInfos(resultCode: string, buddyUid: string, categoryId: number): void;
-    onSpacePermissionInfos(spacePermissionInfos: Map<Int64String, number>): void;
-    onDoubtBuddyReqChange(doubtBuddyReqChangeInfo: DoubtBuddyReqChangeInfo): void;
-    onDoubtBuddyReqUnreadNumChange(doubtBuddyReqUnreadNum: number): void;
-    onBlockChanged(block: Map<string, boolean>): void;
-    onAddMeSettingChanged(sourceId: number, meSetting: Map<string, string>): void;
+    onSmartInfos(uid: string, buddyUid: string, categoryId: number): void;
+    onSpacePermissionInfos(spacePermissionInfosMap: Map<Int64String, number>): void;
+    onDoubtBuddyReqChange(doubtBuddyReqInfo: DoubtBuddyReqInfo): void;
+    onDoubtBuddyReqUnreadNumChange(categoryId: number): void;
+    onBlockChanged(blockMap: Map<string, boolean>): void;
+    onAddMeSettingChanged(result: number, meSettingMap: Map<string, string>): void;
     onDelBatchBuddyInfos(delBatchBuddyInfosInfoList: DelBatchBuddyInfosInfo[]): void;
     onBuddyAiAuthListChanged(): void;
 }
 
 export declare class NodeIKernelBuddyService {
-    addKernelBuddyListener(kernelBuddyListener: NodeIKernelBuddyListener): string;
+    private constructor();
+    addKernelBuddyListener(kernelBuddyListener: NodeIKernelBuddyListener): Int64String;
     removeKernelBuddyListener(kernelBuddyListenerId: Int64String): void;
-    getBuddyList(isBuddy: boolean): Promise<{ result: number; errMsg: string }>;
-    getBuddyNick(buddyUids: string[]): Map<string, string>;
-    getBuddyRemark(buddyUids: string[]): Map<string, string>;
+    getBuddyList(flag: boolean): Promise<{ result: number; errMsg: string }>;
+    getBuddyNick(uidList: string[]): Map<string, string>;
+    getBuddyRemark(uidList: string[]): Map<string, string>;
     setBuddyRemark(remarkParams: RemarkParams | null): Promise<{ result: number; errMsg: string }>;
-    isBuddy(buddy: string): boolean;
-    areBuddies(buddyUid: string, buddyUids: string[]): Map<string, boolean>;
+    isBuddy(uid: string): boolean;
+    areBuddies(callFrom: string, uid: string[]): Map<string, boolean>;
     checkIsBuddyAsync(buddy: string): Promise<{ uid: string; isBuddy: boolean }>;
     getCategoryNameWithUid(uid: string): string;
     getTargetBuddySetting(uid: string): Promise<{ result: number; errMsg: string }>;
@@ -259,35 +260,35 @@ export declare class NodeIKernelBuddyService {
     setBuddyCategory(uid: string, buddyCategoryId: number): Promise<{ result: number; errMsg: string }>;
     setBatchBuddyCategory(buddyListUnfinishuids: string[], buddyCategoryId: number): Promise<{ result: number; errMsg: string }>;
     addCategory(categoryName: string): Promise<{ result: number; errMsg: string }>;
-    addCategoryV2(buddyUid: string, sig: Uint8Array | null): Promise<{ result: number; errMsg: string; context: Uint8Array | null; name: string; groupId: number }>;
+    addCategoryV2(uid: string, category: Uint8Array | null): Promise<{ result: number; errMsg: string; context: Uint8Array | null; name: string; groupId: number }>;
     delCategory(buddyCategoryId: number): Promise<{ result: number; errMsg: string }>;
     renameCategory(buddyCategoryId: number, categoryName: string): Promise<{ result: number; errMsg: string }>;
     resortCategory(buddyCategorySortInfoList: BuddyCategorySortInfo[]): Promise<{ result: number; errMsg: string }>;
     pullCategory(): Promise<{ result: number; errMsg: string }>;
-    setTop(uid: string, top: boolean): Promise<{ result: number; errMsg: string }>;
+    setTop(uid: string, enable: boolean): Promise<{ result: number; errMsg: string }>;
     SetSpecialCare(uid: string, specialCareSetting: SpecialCareSetting): Promise<{ result: number; errMsg: string }>;
     setMsgNotify(uid: string, isDisturb: boolean): Promise<{ result: number; errMsg: string }>;
-    setWXMsgNotify(uid: string, buddyUid: string, isBuddy: boolean): Promise<{ result: number; errMsg: string }>;
-    setQqShowFlag(uid: string, buddyOpenQqShow: boolean): Promise<{ result: number; errMsg: string }>;
+    setWXMsgNotify(uid: string, wxMsgNotify: string, enable: boolean): Promise<{ result: number; errMsg: string }>;
+    setQqShowFlag(uid: string, enable: boolean): Promise<{ result: number; errMsg: string }>;
     hasBuddyList(): boolean;
     setBlock(uid: string, isBlock: boolean): Promise<{ result: number; errMsg: string }>;
-    isBlocked(blocked: string): boolean;
-    modifyAddMeSetting(type: number, meSetting: Map<string, string>): Promise<{ result: number; errMsg: string }>;
+    isBlocked(uid: string): boolean;
+    modifyAddMeSetting(type: number, meSettingMap: Map<string, string>): Promise<{ result: number; errMsg: string }>;
     getAddMeSetting(): Promise<{ result: number; errMsg: string }>;
-    getDoubtBuddyReq(reqId: string, categoryId: number, buddyUid: string): Promise<{ result: number; errMsg: string }>;
+    getDoubtBuddyReq(reqId: string, categoryId: number, uid: string): Promise<{ result: number; errMsg: string }>;
     getDoubtBuddyUnreadNum(): Promise<{ result: number; errMsg: string }>;
-    approvalDoubtBuddyReq(targetUid: string, reqTime: Int64String | null, buddyUid: string | null): Promise<{ result: number; errMsg: string }>;
+    approvalDoubtBuddyReq(targetUid: string, reqTime: Int64String | null, uid: string | null): Promise<{ result: number; errMsg: string }>;
     delDoubtBuddyReq(targetUid: string): Promise<{ result: number; errMsg: string }>;
     delAllDoubtBuddyReq(): Promise<{ result: number; errMsg: string }>;
     reportDoubtBuddyReqUnread(): Promise<{ result: number; errMsg: string }>;
-    getAddFriendBlockedRedPoint(friendUid: string, sig: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; rsp: AddFriendBlockedRedPointRsp | null }>;
-    getAddFriendBlockedList(friendUid: string, sig: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; blockedList: Blocked[] }>;
-    clearAddFriendBlockedList(from: string): Promise<{ result: number; errMsg: string }>;
-    reportAddFriendBlocked(friendUid: string, reportBlockReq: ReportBlockReq | null, sig: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; req: ReportBlockReq | null; isSuc: boolean }>;
-    getBuddyRecommendContactArkJson(buddyUin: Int64String, buddyUid: string): Promise<{ errCode: number; errMsg: string; arkMsg: string }>;
-    getBuddyListV2(buddyUid: string, isBuddy: boolean, buddyListReqType: BuddyListReqType): Promise<{ result: number; errMsg: string; data: BuddyListRsp[] }>;
-    getBuddyListFromCache(timeStamp: string, cache: number): BuddyListRsp[];
-    getCategoryById(id: number): BuddyListRsp;
+    getAddFriendBlockedRedPoint(uid: string, context: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; rsp: AddFriendBlockedRedPointRsp | null }>;
+    getAddFriendBlockedList(uid: string, context: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; blockedList: AddFriendBlockedListInfo[] }>;
+    clearAddFriendBlockedList(uid: string): Promise<{ result: number; errMsg: string }>;
+    reportAddFriendBlocked(uid: string, reportBlockReq: ReportBlockReq | null, reqInfo: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; req: ReportBlockReq | null; isSuc: boolean }>;
+    getBuddyRecommendContactArkJson(uin: Int64String, uid: string): Promise<{ errCode: number; errMsg: string; arkMsg: string }>;
+    getBuddyListV2(uid: string, flag: boolean, buddyListReqType: BuddyListReqType): Promise<{ result: number; errMsg: string; data: BuddyListInfo[] }>;
+    getBuddyListFromCache(cache: string, reqType: number): BuddyListInfo[];
+    getCategoryById(id: number): BuddyListInfo;
     getAllBuddyCount(): number;
     isNewBuddylistVersion(): boolean;
 }

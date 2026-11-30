@@ -3,17 +3,17 @@
 import type { LiteBusinessClearType, LiteBusinessType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
 
-export interface InsertRevealSucParam {
-    uid: string;
-    bid: Int64String;
-    uuid: string;
-}
-
 export interface LastTofus {
     busiID: Int64String;
     busiUUID: string;
-    deleteFlag: number | null;
+    deleteFlag?: number | null;
     structBuf: Uint8Array;
+}
+
+export interface RevealParam {
+    uid: string;
+    bid: Int64String;
+    uuid: string;
 }
 
 export interface RevealTofuAuthorityReq {
@@ -30,13 +30,14 @@ export interface NodeIKernelLiteBusinessListener {
 }
 
 export declare class NodeIKernelLiteBusinessService {
-    addListener(kernelLiteBusinessListener: NodeIKernelLiteBusinessListener): string;
+    private constructor();
+    addListener(kernelLiteBusinessListener: NodeIKernelLiteBusinessListener): Int64String;
     removeListener(listenerId: Int64String): void;
-    getLiteBusiness(liteBusiness: string, liteBusinessType: Set<LiteBusinessType>): Promise<{ result: number; errMsg: string }>;
-    clearLiteBusiness(liteBusiness: string, liteBusinessClearType: Set<LiteBusinessClearType>): Promise<{ result: number; errMsg: string }>;
+    getLiteBusiness(uid: string, liteBusinessTypeSet: Set<LiteBusinessType>): Promise<{ result: number; errMsg: string }>;
+    clearLiteBusiness(liteBusiness: string, liteBusinessClearTypeSet: Set<LiteBusinessClearType>): Promise<{ result: number; errMsg: string }>;
     getRevealTofuAuthority(revealTofuAuthorityReq: RevealTofuAuthorityReq): Promise<{ result: number; errMsg: string; rsp: RevealTofuAuthorityRsp | null }>;
-    insertRevealSuc(insertRevealSucParam: InsertRevealSucParam): void;
-    recentRevealExposure(insertRevealSucParam: InsertRevealSucParam): void;
+    insertRevealSuc(revealParam: RevealParam): void;
+    recentRevealExposure(revealParam: RevealParam): void;
     clickLiteAction(uid: string, type: number): void;
     exposeLiteAction(uid: string, type: number): void;
     clearLiteActionForTesting(): Promise<{ result: number; errMsg: string }>;

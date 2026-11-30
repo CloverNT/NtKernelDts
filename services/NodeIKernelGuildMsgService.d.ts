@@ -6,13 +6,13 @@ import type { Contact, FreqLimitInfo, MatchKey, MsgAbstract, MsgAttributeInfo, M
 
 export interface BasicPoint {
     headUrl: Uint8Array;
-    seqNo: string;
-    readSeqNo: string;
+    seqNo: Int64String;
+    readSeqNo: Int64String;
 }
 
 export interface BubblePoint {
-    seqNo: string;
-    readSeqNo: string;
+    seqNo: Int64String;
+    readSeqNo: Int64String;
     text: Uint8Array;
     schema: Uint8Array;
 }
@@ -26,17 +26,17 @@ export interface FirstViewGroupGuildMappingInfo {
 export interface GroupGuildUpdateInfo {
     peer: Contact;
     sceneDetailInfo: SceneDetailInfo[];
-    timeStamp: string;
+    timeStamp: Int64String;
     muteSwitch: number;
-    senderUin: string;
+    senderUin: Int64String;
     summary: Summary;
-    channel_id: string;
+    channel_id: Int64String;
 }
 
 export interface NumericPoint {
-    num: string;
-    seqNo: string;
-    readSeqNo: string;
+    num: Int64String;
+    seqNo: Int64String;
+    readSeqNo: Int64String;
 }
 
 export interface SceneDetailInfo {
@@ -59,36 +59,37 @@ export interface Summary {
 }
 
 export interface NodeIKernelGuildMsgListener {
-    onRecvUDCFlag(recvUdcFlag: number): void;
+    onRecvUDCFlag(sourceType: number): void;
     onRecvS2CMsg(recvS2cMsgList: number[]): void;
     onFirstViewGroupGuildMapping(firstViewGroupGuildMappingInfoList: FirstViewGroupGuildMappingInfo[]): void;
-    onChannelFreqLimitInfoUpdate(contact: Contact, channelFreqLimitInfo: boolean, freqLimitInfo: FreqLimitInfo): void;
-    onMsgEventListUpdate(msgEventList: Map<string, Int64String[]>): void;
+    onChannelFreqLimitInfoUpdate(contact: Contact, flag: boolean, freqLimitInfo: FreqLimitInfo): void;
+    onMsgEventListUpdate(msgEventListMap: Map<string, Int64String[]>): void;
     onGroupGuildUpdate(groupGuildUpdateInfo: GroupGuildUpdateInfo): void;
     onRecvGroupGuildFlag(groupGuildSwitch: number): void;
-    onGuildMsgAbFlagChanged(elementType: number): void;
+    onGuildMsgAbFlagChanged(sectionType: number): void;
 }
 
 export declare class NodeIKernelGuildMsgService {
-    addKernelGuildMsgListener(kernelGuildMsgListener: NodeIKernelGuildMsgListener): string;
+    private constructor();
+    addKernelGuildMsgListener(kernelGuildMsgListener: NodeIKernelGuildMsgListener): Int64String;
     removeKernelGuildMsgListener(kernelGuildMsgListenerId: Int64String): void;
     startGuildMsgSync(): void;
     isGuildChannelSync(matchKey: MatchKey): Promise<{ matchKey: MatchKey; isMatched: boolean }>;
-    setFocusOnGuild(focusOnGuild: boolean): void;
+    setFocusOnGuild(enable: boolean): void;
     getMsgsBySeqRange(contact: Contact, beginSeq: Int64String, endSeq: Int64String): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
     getMsgsBySeqList(contact: Contact, seqList: Int64String[]): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    onScenesChangeForSilenceMode(scenesChangeForSilenceMode: number): void;
+    onScenesChangeForSilenceMode(scenesChange: number): void;
     getAllJoinGuildCnt(): Promise<{ result: number; errMsg: string; number: number }>;
-    setGroupGuildMsgRead(contact: Contact, sceneInfoParamList: SceneInfoParam[], isHightLight: boolean, sceneType: boolean): Promise<{ result: number; errMsg: string }>;
+    setGroupGuildMsgRead(contact: Contact, sceneInfoParamList: SceneInfoParam[], isHightLight: boolean, enable: boolean): Promise<{ result: number; errMsg: string }>;
     getGuildGroupTransData(contact: Contact): Promise<{ result: number; errMsg: string; dataMap: Map<number, Uint8Array> }>;
     setGroupGuildBubbleRead(contact: Contact): Promise<{ result: number; errMsg: string }>;
-    getGuildGroupBubble(contact: Contact, sceneType: boolean): Promise<{ result: number; errMsg: string; text: Uint8Array; schema: Uint8Array }>;
+    getGuildGroupBubble(contact: Contact, flag: boolean): Promise<{ result: number; errMsg: string; text: Uint8Array; schema: Uint8Array }>;
     fetchGroupGuildUnread(contact: Contact, needSummary: boolean): Promise<{ result: number; errMsg: string }>;
     setGroupGuildFlag(groupGuildSwitch: number): void;
     setGuildUDCFlag(guildUdcFlag: number): void;
     setGuildTabUserFlag(sourceType: number): void;
     setBuildMode(mode: number): void;
-    setConfigurationServiceData(configurationServiceData: Map<Int64String, string>): void;
+    setConfigurationServiceData(configurationServiceDataMap: Map<Int64String, string>): void;
     getMsgAbstractList(contact: Contact, seqList: Int64String[]): Promise<{ result: number; errMsg: string; msgAbstracts: MsgAbstract[] }>;
     getMsgAbstractListBySeqRange(contact: Contact, beginSeq: Int64String, endSeq: Int64String): Promise<{ result: number; errMsg: string; msgAbstracts: MsgAbstract[] }>;
     refreshMsgAbstracts(guildId: string, peerUid: string[]): void;
@@ -102,5 +103,5 @@ export declare class NodeIKernelGuildMsgService {
     getGuildMsgAbFlag(): Promise<{ result: number; errMsg: string; flag: number }>;
     setAllGuildMsgRead(): Promise<{ result: number; errMsg: string }>;
     getMsgAbstractByMsgRecord(msgRecord: MsgRecord | null): Promise<{ result: number; errMsg: string; msgAbstract: MsgAbstract }>;
-    getAioFirstViewLatestMsgsForAioPopup(contact: Contact, aioFirstViewLatestMsgsForAioPopup: number): Promise<{ result: number; errMsg: string; msgList: MsgRecord[]; needContinueGetMsg: boolean }>;
+    getAioFirstViewLatestMsgsForAioPopup(contact: Contact, msgType: number): Promise<{ result: number; errMsg: string; msgList: MsgRecord[]; needContinueGetMsg: boolean }>;
 }

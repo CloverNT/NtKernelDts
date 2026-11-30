@@ -4,25 +4,26 @@ import type { AvatarSize } from "../common/enums";
 import type { Int64String } from "../common/primitives";
 
 export interface NodeIKernelAvatarListener {
-    onAvatarChanged(avatar: Map<string, string>, avatarSize: AvatarSize): void;
-    onGroupAvatarChanged(groupAvatar: Map<Int64String, string>, avatarSize: AvatarSize): void;
-    onGroupPortraitChanged(type: Int64String, extInfo: Map<number, string>, avatarSize: AvatarSize): void;
-    onAvatarChangedForUin(avatarChangedForUin: Map<Int64String, string>, avatarSize: AvatarSize): void;
+    onAvatarChanged(avatarMap: Map<string, string>, avatarSize: AvatarSize): void;
+    onGroupAvatarChanged(groupAvatarMap: Map<Int64String, string>, avatarSize: AvatarSize): void;
+    onGroupPortraitChanged(extBitData: Int64String, groupPortraitMap: Map<number, string>, avatarSize: AvatarSize): void;
+    onAvatarChangedForUin(avatarChangedMap: Map<Int64String, string>, avatarSize: AvatarSize): void;
 }
 
 export declare class NodeIKernelAvatarService {
-    addAvatarListener(kernelAvatarListener: NodeIKernelAvatarListener): string;
+    private constructor();
+    addAvatarListener(kernelAvatarListener: NodeIKernelAvatarListener): Int64String;
     removeAvatarListener(avatarListenerId: Int64String): void;
-    getAvatarPath(uid: string, avatarPath: number): string;
-    forceDownloadAvatar(type: string, status: number): Promise<{ result: number; errMsg: string }>;
-    getGroupAvatarPath(groupCode: Int64String, headPortraitSeq: number): string;
-    getConfGroupAvatarPath(type: Int64String): string;
+    getAvatarPath(uid: string, avatarSize: AvatarSize): string;
+    forceDownloadAvatar(uid: string, avatarSize: AvatarSize): Promise<{ result: number; errMsg: string }>;
+    getGroupAvatarPath(groupCode: Int64String, avatarSize: AvatarSize): string;
+    getConfGroupAvatarPath(groupCode: Int64String): string;
     forceDownloadGroupAvatar(groupCode: Int64String, avatarSize: AvatarSize): Promise<{ result: number; errMsg: string }>;
-    getGroupPortraitPath(uin: Int64String, type: number, role: number): string;
+    getGroupPortraitPath(groupCode: Int64String, picId: number, avatarSize: AvatarSize): string;
     forceDownloadGroupPortrait(groupCode: Int64String, portraitId: number, avatarSize: AvatarSize): Promise<{ result: number; errMsg: string }>;
-    getAvatarPaths(uuid: string[], type: number): Map<string, string>;
-    getGroupAvatarPaths(groupAvatarPaths: Int64String[], type: number): Map<Int64String, string>;
-    getConfGroupAvatarPaths(confGroupAvatarPaths: Int64String[]): Map<Int64String, string>;
-    getAvatarPathByUin(avatarPathByUin: Int64String, uin: number): string;
-    forceDownloadAvatarByUin(avatarByUin: Int64String, uin: number): Promise<{ result: number; errMsg: string }>;
+    getAvatarPaths(uidList: string[], avatarSize: AvatarSize): Map<string, string>;
+    getGroupAvatarPaths(groupCodeList: Int64String[], avatarSize: AvatarSize): Map<Int64String, string>;
+    getConfGroupAvatarPaths(groupCodeList: Int64String[]): Map<Int64String, string>;
+    getAvatarPathByUin(uin: Int64String, avatarSize: AvatarSize): string;
+    forceDownloadAvatarByUin(uin: Int64String, avatarSize: AvatarSize): Promise<{ result: number; errMsg: string }>;
 }

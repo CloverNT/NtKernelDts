@@ -14,6 +14,7 @@ export interface InsertMsgParam {
 }
 
 export declare class NodeIKernelTestPerformanceService {
+    private constructor();
     insertMsg(insertMsgParam: InsertMsgParam, msgElementList: MsgElement[]): Promise<{ result: number; errMsg: string }>;
-    execSql(type: string, uin: string): Promise<{ result: number; errMsg: string }>;
+    execSql(id: string, uid: string): Promise<{ result: number; errMsg: string }>;
 }

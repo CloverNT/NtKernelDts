@@ -14,6 +14,7 @@ export interface ApisixUploadParam {
 }
 
 export declare class NodeIKernelApiSixService {
-    genRandomTaskId(): string;
+    private constructor();
+    genRandomTaskId(): Int64String;
     ApisixUploadBuffer(apisixUploadParam: ApisixUploadParam | null): Promise<{ result: number; errMsg: string; rspBuf: Uint8Array }>;
 }

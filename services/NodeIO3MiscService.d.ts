@@ -13,16 +13,17 @@ export interface CameraInfo {
 }
 
 export interface NodeIO3MiscListener {
-    getOnAmgomDataPiece(amgomDataPiece: string): void;
+    getOnAmgomDataPiece(id: string): void;
 }
 
 export declare class NodeIO3MiscService {
+    constructor();
     static get(): NodeIO3MiscService;
-    addO3MiscListener(o3MiscListener: NodeIO3MiscListener): string;
+    addO3MiscListener(o3MiscListener: NodeIO3MiscListener): Int64String;
     removeO3MiscListener(id: Int64String): void;
     reportCameraToO3(cameraInfo: CameraInfo): void;
-    reportAmgomWeather(city: string, updateTime: string, amgomWeatherList: string[]): void;
-    setAmgomDataPiece(roomId: string, name: Uint8Array): void;
-    passthroughO3Data(roomId: string, type: string): Promise<{ o3data: string }>;
-    checkSign(sign: number): Promise<{ result: number; path: string; isTencentSign: boolean }>;
+    reportAmgomWeather(city: string, weather: string, amgomWeatherList: string[]): void;
+    setAmgomDataPiece(id: string, content: Uint8Array): void;
+    passthroughO3Data(id: string, uid: string): Promise<{ o3data: string }>;
+    checkSign(id: number): Promise<{ result: number; path: string; isTencentSign: boolean }>;
 }

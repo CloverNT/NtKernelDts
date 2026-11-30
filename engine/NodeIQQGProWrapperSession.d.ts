@@ -22,10 +22,11 @@ export interface NodeIGProDependsAdapter {
 
 export interface NodeIKernelGProSessionListener {
     onGProSessionCreate(status: number, peerUid: string): void;
-    onGetSelfTinyId(selfTinyId: string): void;
+    onGetSelfTinyId(guildId: Int64String): void;
 }
 
 export declare class NodeIQQGProWrapperSession {
+    private constructor();
     static getGProWrapperSession(peerUid: string): NodeIQQGProWrapperSession;
     init(initParam: InitParam | null, gproDependsAdapter: NodeIGProDependsAdapter, kernelGproSessionListener: NodeIKernelGProSessionListener): void;
     getSessionId(): string;

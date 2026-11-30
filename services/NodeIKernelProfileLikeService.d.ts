@@ -3,7 +3,7 @@
 import type { Int64String } from "../common/primitives";
 
 export interface BuddyProfileLikeInfo {
-    userLikeInfos: UserLikeInfo[];
+    userLikeInfos: UserLikeInfos[];
     friendMaxVotes: number;
     start: number;
 }
@@ -30,14 +30,7 @@ export interface FavoriteInfo {
     total_count: number;
     last_time: number;
     today_count: number;
-    userInfos: UserInfo[];
-}
-
-export interface Item {
-    bid: number;
-    scid: string;
-    version: string;
-    flag: number;
+    userInfos: UserInfos[];
 }
 
 export interface ProfileLikeInfoReq {
@@ -57,7 +50,7 @@ export interface ProfileLikeScidReq {
     req2: Req2;
 }
 
-export interface ProfileLikeScidResourceInfoInfo {
+export interface ProfileLikeScidResourceInfo {
     ret: number;
     msg: string;
     scid: string;
@@ -68,10 +61,17 @@ export interface Req2 {
     deltaMode: number;
     storageMode: number;
     compressMode: number;
-    items: Item[];
+    items: Req2Item[];
 }
 
-export interface UserInfo {
+export interface Req2Item {
+    bid: number;
+    scid: string;
+    version: string;
+    flag: number;
+}
+
+export interface UserInfos {
     uid: string;
     src: number;
     latestTime: number;
@@ -89,7 +89,7 @@ export interface UserInfo {
     isSvip: boolean;
 }
 
-export interface UserLikeInfo {
+export interface UserLikeInfos {
     uid: string;
     time: number;
     favoriteInfo: FavoriteInfo;
@@ -101,15 +101,16 @@ export interface VoteInfo {
     new_count: number;
     new_nearby_count: number;
     last_visit_time: number;
-    userInfos: UserInfo[];
+    userInfos: UserInfos[];
 }
 
 export interface NodeIKernelProfileLikeListener {
-    onProfileLikeScidResourceInfo(profileLikeScidResourceInfoInfo: ProfileLikeScidResourceInfoInfo): void;
+    onProfileLikeScidResourceInfo(profileLikeScidResourceInfo: ProfileLikeScidResourceInfo): void;
 }
 
 export declare class NodeIKernelProfileLikeService {
-    addKernelProfileLikeListener(kernelProfileLikeListener: NodeIKernelProfileLikeListener): string;
+    private constructor();
+    addKernelProfileLikeListener(kernelProfileLikeListener: NodeIKernelProfileLikeListener): Int64String;
     removeKernelProfileLikeListener(id: Int64String): void;
     setBuddyProfileLike(doLikeProfileUserInfo: DoLikeProfileUserInfo): Promise<{ result: number; errMsg: string; succCounts: number }>;
     getBuddyProfileLike(profileLikeInfoReq: ProfileLikeInfoReq): Promise<{ result: number; errMsg: string; info: BuddyProfileLikeInfo }>;

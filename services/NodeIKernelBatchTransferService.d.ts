@@ -44,12 +44,12 @@ export interface ResultExtInfo {
     fileUuid: string;
     isSecondHit: boolean;
     fileSavePath: string;
-    downloadSize: string;
-    totalDownloadTime: string;
+    downloadSize: Int64String;
+    totalDownloadTime: Int64String;
     finalUrl: string;
     domain: string;
     urlPath: string;
-    urlExpiredTime: string;
+    urlExpiredTime: Int64String;
 }
 
 export interface UploadCompleteInfo {
@@ -78,21 +78,22 @@ export interface UploadTaskInfo {
 }
 
 export interface NodeIKernelBatchTransferListener {
-    onUploadStart(start: string): void;
+    onUploadStart(domain: string): void;
     onUploadSliceComplete(uploadCompleteInfo: UploadCompleteInfo): void;
-    onUploadProgress(domain: string, md5: string, seq: number): void;
+    onUploadProgress(uid: string, id: Int64String, progress: number): void;
     onUploadComplete(uploadCompleteInfo: UploadCompleteInfo): void;
-    onUploadResume(domain: string, md5: string): void;
-    onDownloadStart(start: string): void;
-    onDownloadProgress(domain: string, md5: string, taskId: string): void;
+    onUploadResume(domain: string, id: Int64String): void;
+    onDownloadStart(id: Int64String): void;
+    onDownloadProgress(id: Int64String, taskId: Int64String, uin: Int64String): void;
     onDownloadComplete(uploadCompleteInfo: UploadCompleteInfo): void;
-    onDownloadResume(domain: string, md5: string): void;
+    onDownloadResume(id: Int64String, taskId: Int64String): void;
 }
 
 export declare class NodeIKernelBatchTransferService {
-    addKernelBatchTransferListener(kernelBatchTransferListener: NodeIKernelBatchTransferListener): string;
+    private constructor();
+    addKernelBatchTransferListener(kernelBatchTransferListener: NodeIKernelBatchTransferListener): Int64String;
     removeKernelBatchTransferListener(id: Int64String): void;
-    generateRandomJobId(): string;
+    generateRandomJobId(): Int64String;
     batchTransferUpload(uploadTaskInfo: UploadTaskInfo | null): void;
     batchTransferDownload(downloadTaskInfo: DownloadTaskInfo | null): void;
 }

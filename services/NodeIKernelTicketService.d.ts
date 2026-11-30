@@ -6,7 +6,8 @@ export interface NodeIKernelTicketListener {
 }
 
 export declare class NodeIKernelTicketService {
-    addKernelTicketListener(kernelTicketListener: NodeIKernelTicketListener): string;
+    private constructor();
+    addKernelTicketListener(kernelTicketListener: NodeIKernelTicketListener): Int64String;
     removeKernelTicketListener(id: Int64String): void;
-    forceFetchClientKey(desc: string): Promise<{ result: number; errMsg: string; url: string; keyIndex: string; clientKey: string; expireTime: string }>;
+    forceFetchClientKey(desc: string): Promise<{ result: number; errMsg: string; url: string; keyIndex: Int64String; clientKey: string; expireTime: Int64String }>;
 }

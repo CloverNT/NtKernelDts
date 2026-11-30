@@ -3,9 +3,10 @@
 import type { Int64String } from "../common/primitives";
 
 export declare class NodeISpan {
+    private constructor();
     end(): void;
     addLog(log: string): void;
-    setFailedInfo(type: Int64String, uin: string): void;
+    setFailedInfo(id: Int64String, uid: string): void;
     setMethodName(methodName: string): void;
     addSubSpan(subSpan: string): NodeISpan;
     getTraceID(): string;

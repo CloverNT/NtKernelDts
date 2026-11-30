@@ -12,7 +12,7 @@ export interface AiAvatarActionStatus {
     defaultChange: number;
 }
 
-export interface Birthday {
+export interface BirthDay {
     birthday_year: number;
     birthday_month: number;
     birthday_day: number;
@@ -22,11 +22,11 @@ export interface BizExt {
     voteInfo: VoteInfo | null;
 }
 
-export interface CategoryInfo {
+export interface CategoryInfos {
     categoryInfoId: string;
     categoryInfoName: string;
     thumbUrl: string;
-    subCategoryInfos: SubCategoryInfo[];
+    subCategoryInfos: SubCategoryInfos[];
     dynamicFields: DynamicField[];
 }
 
@@ -46,7 +46,7 @@ export interface CommonExt {
     regTime: number;
     interest: string;
     labels: string[];
-    qqLevel: QqLevel;
+    qqLevel: QQLevel;
     labelDetail: LabelDetail;
 }
 
@@ -54,7 +54,7 @@ export interface DesktopQQMiniProfile {
     nick?: string | null;
     longNick?: string | null;
     sex?: number | null;
-    birthday?: Birthday | null;
+    birthday?: BirthDay | null;
     location?: Location | null;
 }
 
@@ -79,7 +79,7 @@ export interface GetAiAvatarCategoryInfosReq {
 }
 
 export interface GetAiAvatarCategoryInfosRsp {
-    categoryInfos: CategoryInfo[];
+    categoryInfos: CategoryInfos[];
     totalCount: number;
     statusInfo: StatusInfo;
 }
@@ -97,14 +97,14 @@ export interface LabelDetail {
 
 export interface LabelInfo {
     addTime: number;
-    labelId: string;
+    labelId: Int64String;
     categoryId: number;
     text: string;
     fgColor: string;
     bgColor: string;
     coverPhotoUrl: string;
     photoCount: number;
-    photos: Photo[];
+    photos: Photos[];
 }
 
 export interface Location {
@@ -114,8 +114,8 @@ export interface Location {
     zone: string;
 }
 
-export interface Photo {
-    fileId: string;
+export interface Photos {
+    fileId: Int64String;
     url: string;
     uploadTime: number;
 }
@@ -135,7 +135,7 @@ export interface ProfilePicUrl {
     picPath: string;
 }
 
-export interface QqLevel {
+export interface QQLevel {
     penguinNum: number;
     crownNum: number;
     sunNum: number;
@@ -149,50 +149,50 @@ export interface StatusInfo {
 }
 
 export interface StockLocalData {
-    supportVideo: boolean | null;
-    sig: Uint8Array | null;
-    enableYQHTypes: number | null;
-    createTime: Int64String | null;
-    enableQSL: boolean | null;
-    fontIdUpdateTime: Int64String | null;
-    pendantIdUpdateTime: Int64String | null;
-    isShortcutEnableUpdate: boolean | null;
-    avatarIdUpdateTime: Int64String | null;
-    msgRingId: Int64String | null;
-    datetime: Int64String | null;
-    feedContent: string | null;
-    feedHasPhoto: boolean | null;
-    gathtertype: number | null;
-    comparePartInt: number | null;
-    compareSpell: string | null;
-    multiFlags: Int64String | null;
-    isAddedC2C: boolean | null;
-    chatInputType: number | null;
-    showC2CPanel: number | null;
-    pttChangeVoiceType: number | null;
-    audioPanelType: number | null;
-    isDataChanged: boolean | null;
-    makeFrdsTs: Int64String | null;
-    topPositionTime: Int64String | null;
-    togetherBusinessFlag: Int64String | null;
-    lastIceBreakChatTs: Int64String | null;
-    comingRingId: Int64String | null;
-    specialCareDateTime: Int64String | null;
-    faceIdUpdateTime: Int64String | null;
-    timestamp: Int64String | null;
-    lastUpdateTime: Int64String | null;
-    diyFontTimestampBytes: Uint8Array | null;
-    fontEffectLastUpdateTime: Int64String | null;
+    supportVideo?: boolean | null;
+    sig?: Uint8Array | null;
+    enableYQHTypes?: number | null;
+    createTime?: Int64String | null;
+    enableQSL?: boolean | null;
+    fontIdUpdateTime?: Int64String | null;
+    pendantIdUpdateTime?: Int64String | null;
+    isShortcutEnableUpdate?: boolean | null;
+    avatarIdUpdateTime?: Int64String | null;
+    msgRingId?: Int64String | null;
+    datetime?: Int64String | null;
+    feedContent?: string | null;
+    feedHasPhoto?: boolean | null;
+    gathtertype?: number | null;
+    comparePartInt?: number | null;
+    compareSpell?: string | null;
+    multiFlags?: Int64String | null;
+    isAddedC2C?: boolean | null;
+    chatInputType?: number | null;
+    showC2CPanel?: number | null;
+    pttChangeVoiceType?: number | null;
+    audioPanelType?: number | null;
+    isDataChanged?: boolean | null;
+    makeFrdsTs?: Int64String | null;
+    topPositionTime?: Int64String | null;
+    togetherBusinessFlag?: Int64String | null;
+    lastIceBreakChatTs?: Int64String | null;
+    comingRingId?: Int64String | null;
+    specialCareDateTime?: Int64String | null;
+    faceIdUpdateTime?: Int64String | null;
+    timestamp?: Int64String | null;
+    lastUpdateTime?: Int64String | null;
+    diyFontTimestampBytes?: Uint8Array | null;
+    fontEffectLastUpdateTime?: Int64String | null;
     diyFontTimestampMap: Map<number, Int64String>;
-    medalsInfo: string | null;
-    medalsInfoTime: Int64String | null;
-    nameplateCfgInfo: string | null;
-    nameplateCfgInfoTime: Int64String | null;
+    medalsInfo?: string | null;
+    medalsInfoTime?: Int64String | null;
+    nameplateCfgInfo?: string | null;
+    nameplateCfgInfoTime?: Int64String | null;
     diyFontConfigMap: Map<number, string>;
     diyFontConfigMapTime: Map<number, Int64String>;
 }
 
-export interface SubCategoryInfo {
+export interface SubCategoryInfos {
     subCategoryInfoType: number;
     subCategoryInfoId: string;
     subCategoryBody: Uint8Array;
@@ -200,7 +200,7 @@ export interface SubCategoryInfo {
 
 export interface UserDetailInfo {
     uid: string;
-    uin: string;
+    uin: Int64String;
     simpleInfo: UserSimpleInfo | null;
     commonExt: CommonExt | null;
     photoWall: ProfilePicInfo | null;
@@ -216,7 +216,7 @@ export interface VipInfo {
 }
 
 export interface VoteInfo {
-    voteCount: string;
+    voteCount: Int64String;
     voteIncrement: number;
 }
 
@@ -230,8 +230,9 @@ export interface NodeIKernelProfileListener {
 }
 
 export declare class NodeIKernelProfileService {
-    addKernelProfileListener(kernelProfileListener: NodeIKernelProfileListener): string;
-    addKernelProfileListenerForUICache(kernelProfileListener: NodeIKernelProfileListener): string;
+    private constructor();
+    addKernelProfileListener(kernelProfileListener: NodeIKernelProfileListener): Int64String;
+    addKernelProfileListenerForUICache(kernelProfileListener: NodeIKernelProfileListener): Int64String;
     removeKernelProfileListener(id: Int64String): void;
     prepareRegionConfig(): Promise<{ result: number; errMsg: string }>;
     getLocalStrangerRemark(): void;
@@ -244,33 +245,33 @@ export declare class NodeIKernelProfileService {
     setNickName(nick: string): Promise<{ result: number; errMsg: string }>;
     setLongNick(longNick: string): Promise<{ result: number; errMsg: string }>;
     setBirthday(birthDayYear: number, birthDayMonth: number, birthDayDay: number): Promise<{ result: number; errMsg: string }>;
-    setGander(gander: number): Promise<{ result: number; errMsg: string }>;
+    setGander(source: Source): Promise<{ result: number; errMsg: string }>;
     setHeader(avatar: string): Promise<{ result: number; errMsg: string }>;
     setRecommendImgFlag(recommendEmoji: number): Promise<{ result: number; errMsg: string }>;
-    getUserSimpleInfo(status: boolean, labels: string[]): Promise<{ result: number; errMsg: string }>;
+    getUserSimpleInfo(flag: boolean, uidList: string[]): Promise<{ result: number; errMsg: string }>;
     getUserDetailInfo(uid: string): Promise<{ result: number; errMsg: string }>;
-    getUserDetailInfoWithBizInfo(uid: string, userDetailInfoList: number[]): Promise<{ result: number; errMsg: string }>;
+    getUserDetailInfoWithBizInfo(uid: string, sourceList: Source[]): Promise<{ result: number; errMsg: string }>;
     getUserDetailInfoByUin(uin: Int64String): Promise<{ result: number; errMsg: string; detail: UserDetailInfo | null }>;
     getZplanAvatarInfos(uid: string[]): Promise<{ result: number; errMsg: string; infos: Map<string, string> }>;
-    getStatus(friendUid: string, status: boolean): Promise<{ result: number; errMsg: string }>;
+    getStatus(friendUid: string, flag: boolean): Promise<{ result: number; errMsg: string }>;
     startStatusPolling(isForceReset: boolean): void;
     getSelfStatus(): Promise<{ result: number; errMsg: string }>;
     setdisableEmojiShortCuts(disableEmojiShortCuts: number): Promise<{ result: number; errMsg: string }>;
-    getProfileQzonePicInfo(picId: string, picTime: number, status: boolean): Promise<{ result: number; errMsg: string; profilePicInfo: ProfilePicInfo }>;
-    getCoreInfo(uid: string, coreInfoList: string[]): Map<string, CoreInfo | null>;
-    getCoreAndBaseInfo(from: string, big: string[]): Map<string, UserSimpleInfo | null>;
+    getProfileQzonePicInfo(picId: string, picTime: number, flag: boolean): Promise<{ result: number; errMsg: string; profilePicInfo: ProfilePicInfo }>;
+    getCoreInfo(uid: string, uidList: string[]): Map<string, CoreInfo | null>;
+    getCoreAndBaseInfo(uid: string, big: string[]): Map<string, UserSimpleInfo | null>;
     getStatusInfo(uids: string, callfrom: string[]): Map<string, SharedModels.StatusInfo | null>;
-    getRelationFlag(ringId: string, relationFlagList: string[]): Map<string, RelationFlag>;
-    getOtherFlag(petInfo: string, otherFlagList: string[]): Map<string, OtherFlag | null>;
-    getVasInfo(uid: string, labels: string[]): Map<string, VasInfo | null>;
-    getIntimate(uid: string, labels: string[]): Map<string, Intimate>;
-    getStockLocalData(compareSpell: string, stockLocalDataList: string[]): Map<string, StockLocalData | null>;
-    updateStockLocalData(wrong: string, stockLocalDataMap: Map<string, StockLocalData | null>): Promise<{ result: number; errMsg: string }>;
-    updateProfileData(callFrom: string, pb: Uint8Array): Promise<{ result: number; errMsg: string }>;
-    getUinByUid(uinByUid: string, uid: string[]): Map<string, Int64String>;
-    getUidByUin(uidByUin: string, uin: Int64String[]): Map<Int64String, string>;
+    getRelationFlag(ringId: string, uidList: string[]): Map<string, RelationFlag>;
+    getOtherFlag(petInfo: string, uidList: string[]): Map<string, OtherFlag | null>;
+    getVasInfo(uid: string, uidList: string[]): Map<string, VasInfo | null>;
+    getIntimate(uid: string, uidList: string[]): Map<string, Intimate>;
+    getStockLocalData(compareSpell: string, uidList: string[]): Map<string, StockLocalData | null>;
+    updateStockLocalData(callFrom: string, stockLocalDataMap: Map<string, StockLocalData | null>): Promise<{ result: number; errMsg: string }>;
+    updateProfileData(callFrom: string, profileData: Uint8Array): Promise<{ result: number; errMsg: string }>;
+    getUinByUid(uid: string, uidList: string[]): Map<string, Int64String>;
+    getUidByUin(uin: string, uinList: Int64String[]): Map<Int64String, string>;
     fetchUserDetailInfo(uid: string, ver: string[], source: Source, profileBizTypeList: ProfileBizType[]): Promise<{ result: number; errMsg: string; source: Source; detail: Map<string, UserDetailInfo | null> }>;
-    asyncGetCoreInfo(uid: string, asyncGetCoreInfoList: string[]): Promise<{ data: Map<string, CoreInfo | null> }>;
+    asyncGetCoreInfo(uid: string, req: string[]): Promise<{ data: Map<string, CoreInfo | null> }>;
     getAiAvatarCategoryInfos(getAiAvatarCategoryInfosReq: GetAiAvatarCategoryInfosReq, isFirstFetch: boolean): Promise<{ errCode: number; errMsg: string; rsp: GetAiAvatarCategoryInfosRsp }>;
     setAiAvatarActionStatus(aiAvatarActionStatus: AiAvatarActionStatus[]): Promise<{ result: number; errMsg: string }>;
 }

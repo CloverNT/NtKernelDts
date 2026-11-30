@@ -3,25 +3,17 @@
 import type * as SharedModels from "../common/shared-models";
 import type { JumpType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { BatchGetGuildLabelInfoRsp, EmptyPageExtraInfo, FunctionItem, GProGuildSearchGetNetSugWordsReq, GProGuildSearchSearchReq, HotEvent, Icon, InteractiveComponent, JumpButton, JumpLink, LabelBar, NetSugInfo, NetSugWordsRsp, NotifyBanner, ReportData, RichText, Tab, TextContent, UserInfo } from "../common/shared-models";
-
-export interface AIAuthParam {
-    questionId: string;
-    query: string;
-    sign: string;
-    timestamp: Int64String;
-    robotUin: Int64String;
-}
+import type { AuthInfo, Banner, EmptyPageExtraInfo, FunctionItem, GProGuildSearchSearchReq, HotEvent, InteractiveComponents, JumpButton, LabelBar, MapInfo, NetSugInfos, NotifyBanner, ReportInfo, RichText, SearchAppendingList, Tab, TextContent, UserInfo } from "../common/shared-models";
 
 export interface AiCard {
     title: Title;
     content: Title;
-    reference: Vertical;
+    reference: Reference;
     bottomTitle: Title;
     reportTextList: Title[];
     aiInfo: AiInfo;
-    button: HeadTopic.Button;
-    icon: HeadTopic.Icon;
+    button: Button;
+    icon: Icon;
     packageName: string;
 }
 
@@ -31,7 +23,7 @@ export interface AiInfo {
     model: string;
     questionId: string;
     robotUid: string;
-    robotUin: string;
+    robotUin: Int64String;
     openSourceInfo: NotifyBanner;
     modelListInfo: ModelListInfo;
     modelInfo: ModelInfo;
@@ -46,7 +38,16 @@ export interface AppInfo {
     url: string;
     appSize: string;
     businessChannel: string;
-    reportInfo: JumpLink.ReportInfo;
+    reportInfo: ReportInfo;
+}
+
+export interface Button {
+    title: string;
+    jumpLink: JumpLink;
+    reportInfo: ReportInfo;
+    buttonType: number;
+    backendReportInfo: ReportInfo;
+    buttonLayout: ButtonLayout;
 }
 
 export interface ButtonLayout {
@@ -78,14 +79,14 @@ export interface DistrictsNew {
     cityId: number;
 }
 
-export interface DoubleColumn {
+export interface DoubleColumnList {
     title: Title;
     subTitle: Title;
-    button: HeadTopic.Button;
-    listList: List[];
+    button: Button;
+    listList: ReferenceList[];
 }
 
-export interface Emotion {
+export interface EmotionList {
     pics: PicInfo[];
     stringExtension: string;
 }
@@ -106,22 +107,22 @@ export interface ExtensionRequestInfo {
 }
 
 export interface FeedCollection {
-    icon: HeadTopic.Icon;
-    busiIcon: HeadTopic.Icon;
-    button: HeadTopic.Button;
-    tag: HeadTopic.Icon;
-    reportInfo: JumpLink.ReportInfo;
+    icon: Icon;
+    busiIcon: Icon;
+    button: Button;
+    tag: Icon;
+    reportInfo: ReportInfo;
     feedSummaryList: FeedSummary[];
 }
 
 export interface FeedSummary {
-    icon: HeadTopic.Icon;
+    icon: Icon;
     title: Title;
     text: Title;
     picList: PicInfo[];
     richText: RichText;
-    reportInfo: JumpLink.ReportInfo;
-    jumpLink: Title.JumpLink;
+    reportInfo: ReportInfo;
+    jumpLink: JumpLink;
 }
 
 export interface FileConditionFilter {
@@ -137,8 +138,8 @@ export interface FileFilterCondition {
 export interface FloatButton {
     title: string;
     jumpUrl: string;
-    icon: NetSugInfo.Icon;
-    reportInfo: JumpLink.ReportInfo;
+    icon: NetSugInfos.Icon;
+    reportInfo: ReportInfo;
 }
 
 export interface FormatType {
@@ -147,14 +148,14 @@ export interface FormatType {
 }
 
 export interface GameCenterCard {
-    avatar: HeadTopic.Icon;
+    avatar: Icon;
     title: Title;
     subTitle: Title;
     gameTagList: LabelBar[];
-    gameButton: HeadTopic.Button;
-    activityBannerList: SharedModels.VerticalDetail.Banner[];
-    serviceButtonList: HeadTopic.Button[];
-    moreButton: HeadTopic.Button;
+    gameButton: Button;
+    activityBannerList: Banner[];
+    serviceButtonList: Button[];
+    moreButton: Button;
 }
 
 export interface GroupConditionFilter {
@@ -171,7 +172,7 @@ export interface GroupContentRankType {
 export interface GroupExtension {
     groupName: string;
     groupCode: string;
-    exactSearch: string;
+    exactSearch: Int64String;
     joinGroupAuth: string;
     joinGroupFlag: number;
 }
@@ -182,7 +183,7 @@ export interface GroupFile {
     iconUrl: string;
     fileSize: string;
     tag: string;
-    groupId: string;
+    groupId: Int64String;
     groupName: string;
     isInGroup: number;
     fileLink: string;
@@ -197,14 +198,14 @@ export interface GroupFilterCondition {
 }
 
 export interface GuildJump {
-    guildId: string;
+    guildId: Int64String;
     joinGuildSig: string;
     joinStatus: number;
     guildNumber: string;
 }
 
 export interface GuildState {
-    guildId: string;
+    guildId: Int64String;
     type: number;
     state: number;
     jumpUrl: string;
@@ -217,15 +218,15 @@ export interface HeadTopic {
     background: string;
     title: Title;
     subTitle: Title;
-    button: HeadTopic.Button;
+    button: Button;
     appInfo: AppInfo;
     avatarGroupList: string[];
     avatarText: string;
-    iconList: HeadTopic.Icon[];
+    iconList: Icon[];
     text: Title;
     stringExtension: string;
-    reportInfo: JumpLink.ReportInfo;
-    topIcon: HeadTopic.Icon;
+    reportInfo: ReportInfo;
+    topIcon: Icon;
 }
 
 export interface Header {
@@ -236,14 +237,14 @@ export interface Header {
     scheme: string;
     schemeAnd: string;
     schemeIos: string;
-    reportInfo: JumpLink.ReportInfo;
+    reportInfo: ReportInfo;
 }
 
-export interface Horizontal {
+export interface HorizontalList {
     listType: number;
     title: Title;
-    button: HeadTopic.Button;
-    listList: List[];
+    button: Button;
+    listList: ReferenceList[];
 }
 
 export interface HotSearchItem {
@@ -263,11 +264,11 @@ export interface HotSearchItem {
 }
 
 export interface HotTopic {
-    avatar: HeadTopic.Icon;
+    avatar: Icon;
     title: string;
     content: string;
     richText: RichText;
-    feedImg: HeadTopic.Icon;
+    feedImg: Icon;
     isMulImg: boolean;
 }
 
@@ -277,13 +278,41 @@ export interface HotWordGifItem {
     gifId: Uint8Array;
 }
 
+export interface Icon {
+    iconLink: string;
+    jumpLink: JumpLink;
+    title: Title;
+    subTitle: Title;
+    timestamp: Int64String;
+    auth: AuthInfo;
+    reportInfo: ReportInfo;
+    iconType: number;
+    width: number;
+    height: number;
+    uin: string;
+    uinType: number;
+    iconToken: string;
+    iconColorToken: string;
+    iconBgColor: string;
+    hideBackground: boolean;
+    iconStatus: number;
+    visibleRangeIconLink: string;
+    visibleRangeTitleText: string;
+}
+
 export interface IconDecorate {
     mainpageUrl: string;
     layerUrl: string;
-    endTime: string;
+    endTime: Int64String;
     id: string;
     commentUrl: string;
     jumpInfo: JumpInfo;
+}
+
+export interface Icons {
+    text: string;
+    color: string;
+    background: string;
 }
 
 export interface Image {
@@ -292,14 +321,14 @@ export interface Image {
     scheme: string;
     schemeAnd: string;
     schemeIos: string;
-    reportInfo: JumpLink.ReportInfo;
+    reportInfo: ReportInfo;
 }
 
 export interface ItemGroup {
-    groupMask: string;
+    groupMask: Int64String;
     groupName: string;
-    resultItems: ItemGroup.ResultItem[];
-    totalResultCount: string;
+    resultItems: ResultItem[];
+    totalResultCount: Int64String;
     moreUrl: string;
     moreName: string;
     hideTitle: number;
@@ -310,7 +339,7 @@ export interface ItemGroup {
     groupExtraFlag: number;
     isEnd: number;
     sessionInfo: Uint8Array;
-    validResultItems: ItemGroup.ResultItem[];
+    validResultItems: ResultItem[];
     layoutName: string;
     highlightWordsList: string[];
     isBigPic: number;
@@ -320,7 +349,18 @@ export interface JumpInfo {
     name: string;
     decorateDescription: string;
     activityUrl: string;
-    jumpType: number;
+    jumpType: JumpType;
+}
+
+export interface JumpLink {
+    jumpLink: string;
+    jumpIosLink: string;
+    jumpAndLink: string;
+    type: number;
+    tabMask: number;
+    guildJump: GuildJump;
+    stringExtension: string;
+    reportInfo: ReportInfo;
 }
 
 export interface LabelInfo {
@@ -354,15 +394,6 @@ export interface LayoutContentObject {
     generalLayoutContent: string | null;
 }
 
-export interface List {
-    icon: HeadTopic.Icon;
-    title: Title;
-    subTitle: Title;
-    button: HeadTopic.Button;
-    jumpLink: Title.JumpLink;
-    reportInfo: JumpLink.ReportInfo;
-}
-
 export interface Meaning {
     words: string;
     eflag: number;
@@ -384,25 +415,25 @@ export interface MiniAppConditionFilter {
 }
 
 export interface MiniAppDetail {
-    icon: HeadTopic.Icon;
+    icon: Icon;
     title: Title;
-    tagList: HeadTopic.Icon[];
+    tagList: Icon[];
     adInfo: Title;
     subTitle: Title;
-    subTitleTag: HeadTopic.Icon;
+    subTitleTag: Icon;
     userBehaviorLabel: Title;
     introduction: Title;
     gameLabelList: LabelBar[];
     gameUserBehaviorLabel: Title;
     operationInformationHighlight: Title;
     operationInformation: Title;
-    buttonList: HeadTopic.Button[];
+    buttonList: Button[];
     miniAppType: number;
-    reportInfo: JumpLink.ReportInfo;
-    backendReportInfo: JumpLink.ReportInfo;
-    littleIcon: HeadTopic.Icon;
-    rankLeftIcon: HeadTopic.Icon;
-    rankRightIcon: HeadTopic.Icon;
+    reportInfo: ReportInfo;
+    backendReportInfo: ReportInfo;
+    littleIcon: Icon;
+    rankLeftIcon: Icon;
+    rankRightIcon: Icon;
 }
 
 export interface ModelInfo {
@@ -414,13 +445,6 @@ export interface ModelInfo {
 export interface ModelListInfo {
     choose: boolean;
     modelInfos: ModelInfo[];
-}
-
-export interface NetResultTabsReq {
-    version: string;
-    deviceInfo: GProGuildSearchSearchReq.DeviceInfo;
-    geoInfoVersion: number;
-    bytesExtension: Uint8Array;
 }
 
 export interface NetResultTabsRsp {
@@ -438,20 +462,27 @@ export interface NetSearchTemplateGameLayoutContent {
     appTags: string[];
 }
 
+export interface NetSugWordsRsp {
+    netSugInfos: NetSugInfos[];
+    stringExtension: string;
+    keyWord: string;
+    tab: Tab;
+}
+
 export interface NineBoxGrid {
     title: Title;
-    button: HeadTopic.Button;
-    icon: HeadTopic.Icon;
+    button: Button;
+    icon: Icon;
     text: Title;
     contentList: SharedModels.NineBoxGrid.Content[];
-    describe: HeadTopic.Icon;
+    describe: Icon;
     stringExtension: string;
     nineBoxGridType: number;
     richText: RichText;
-    bizIcon: HeadTopic.Icon;
-    interactiveComponents: InteractiveComponent | null;
+    bizIcon: Icon;
+    interactiveComponents: InteractiveComponents | null;
     isLongPost: boolean;
-    tag: HeadTopic.Icon;
+    tag: Icon;
 }
 
 export interface NoResultCard {
@@ -462,10 +493,20 @@ export interface NoResultCard {
 }
 
 export interface OperationHotSearchItem {
+    word: string;
+    icons: Icons;
+    serialNumUrl: string;
+    jumpLink: OperationHotSearchItem.JumpLink;
+    reportData: Uint8Array;
+    isManualOperation: boolean;
+    hotSearchTextId: string;
+}
+
+export interface OperationHotSearchItems {
     title: string;
     picUrl: string;
-    picJumpLink: Item.JumpLink;
-    items: OperationHotSearchItem.Item[];
+    picJumpLink: OperationHotSearchItem.JumpLink;
+    items: OperationHotSearchItem[];
 }
 
 export interface OperationItem {
@@ -478,10 +519,10 @@ export interface OperationItem {
 
 export interface PicInfo {
     picLink: string;
-    jumpLink: Title.JumpLink;
+    jumpLink: JumpLink;
     height: number;
     width: number;
-    reportInfo: JumpLink.ReportInfo;
+    reportInfo: ReportInfo;
 }
 
 export interface PlayletDetail {
@@ -489,9 +530,27 @@ export interface PlayletDetail {
     title: Title;
     subTitle: Title;
     describe: Title;
-    playButton: HeadTopic.Button;
-    playletButtonList: HeadTopic.Button[];
-    moreButton: HeadTopic.Button;
+    playButton: Button;
+    playletButtonList: Button[];
+    moreButton: Button;
+}
+
+export interface Reference {
+    title: Title;
+    subTitle: Title;
+    button: Button;
+    listList: ReferenceList[];
+    showBackground: boolean;
+    backgroundUrl: string;
+}
+
+export interface ReferenceList {
+    icon: Icon;
+    title: Title;
+    subTitle: Title;
+    button: Button;
+    jumpLink: JumpLink;
+    reportInfo: ReportInfo;
 }
 
 export interface ReqTopic {
@@ -515,28 +574,56 @@ export interface RequestBusiMask {
     sessionInfo: Uint8Array;
 }
 
+export interface ResultItem {
+    resultId: string;
+    name: string;
+    picUrl: string;
+    jmpUrl: string;
+    word: string;
+    bytesExtension: string;
+    meaningList: Meaning[];
+    groupMask: Int64String;
+    subItemList: SubItem[];
+    layoutId: number;
+    layoutContent: Uint8Array;
+    isTop: number;
+    isBottom: number;
+    dbgMsg: string;
+    finalScore: number;
+    mlFormula: string;
+    subResultItems: ResultItem[];
+    resultItemType: Int64String;
+    seporatorType: number;
+    reportExtData: Uint8Array;
+    sugWordInfo: SugWordInfo;
+    isMultiPic: number;
+    layoutName: string;
+    layoutContentObject: LayoutContentObject | null;
+}
+
 export interface RichSearchTemplateLayoutContent {
     appId: number;
 }
 
+export interface SearchAppendingInfo {
+    list: SearchAppendingList[];
+}
+
+export interface SearchAppendingInfoItem {
+    cardInfoId: string;
+    itemType: number;
+    docId: string;
+}
+
 export interface SearchAppendingInfoReq {
-    items: SearchAppendingInfoReq.Item[];
+    items: SearchAppendingInfoItem[];
     stringExtension: string;
     tabInfo: Tab;
     version: string;
     keyword: string;
 }
 
-export interface SearchBoxSugWordsReq {
-    source: number;
-}
-
-export interface SearchBoxSugWordsRsp {
-    sugWords: string[];
-    expireTime: string;
-}
-
-export interface SearchBusiSortInfo {
+export interface SearchBusiSortInfos {
     busiType: number;
 }
 
@@ -548,8 +635,8 @@ export interface SearchMainGuildChannelLayoutContent {
     icons: string[];
     topLabelList: LabelInfo[];
     bottomLabelList: LabelInfo[];
-    guildId: string;
-    guildOwnerUin: string;
+    guildId: Int64String;
+    guildOwnerUin: Int64String;
     joinGuildSig: string;
     query: string;
     joinStatus: number;
@@ -569,7 +656,21 @@ export interface SearchMiniAppLayoutContent {
     miniIconUrl: string;
 }
 
-export interface SearchParams {
+export interface SearchNetResultTabsReq {
+    version: string;
+    deviceInfo: GProGuildSearchSearchReq.DeviceInfo;
+    geoInfoVersion: number;
+    bytesExtension: Uint8Array;
+}
+
+export interface SearchNetSugWordsReq {
+    keyWord: string;
+    sugWordScene: number;
+    tab: Tab;
+    bytesExtension: Uint8Array;
+}
+
+export interface SearchReqBody {
     keyWord: string;
     version: string;
     tabs: Tab;
@@ -615,7 +716,7 @@ export interface SearchTemplateLayoutContent {
     image: Image;
     header: Header;
     icons: SearchTemplateLayoutContent.Icon[];
-    reportInfo: JumpLink.ReportInfo;
+    reportInfo: ReportInfo;
 }
 
 export interface SortType {
@@ -644,7 +745,7 @@ export interface StUserLayoutContent {
     followState: number;
     type: number;
     sex: number;
-    birthday: string;
+    birthday: Int64String;
     school: string;
     location: string;
     busiData: Uint8Array;
@@ -664,24 +765,24 @@ export interface StUserLayoutContent {
     iconDecorate: IconDecorate;
     busiReport: Uint8Array;
     label: number;
-    followCount: string;
-    fansCount: string;
-    fuelCount: string;
-    visitorCount: string;
+    followCount: Int64String;
+    fansCount: Int64String;
+    fuelCount: Int64String;
+    visitorCount: Int64String;
     newAddedFansCount: number;
     euid: string;
     guildState: GuildState;
     loginIpLocation: string;
     qqVip: Uint8Array;
     mcnName: string;
-    levelBenefit: string;
+    levelBenefit: Int64String;
     levelBenefitIcon: string;
 }
 
 export interface SubBusinessItem {
     title: Uint8Array;
     iconUrl: Uint8Array;
-    groupMasks: string[];
+    groupMasks: Int64String[];
     isHotWordsList: number;
     jumpUrl: Uint8Array;
     hasRedDot: number;
@@ -702,7 +803,7 @@ export interface SubItem {
 
 export interface SugWordInfo {
     sugWordType: number;
-    icon: NetSugInfo.Icon;
+    icon: NetSugInfos.Icon;
     tag: string;
     highlightText: string;
 }
@@ -716,28 +817,28 @@ export interface TabContentResult {
 
 export interface TabGroup {
     tabName: Uint8Array;
-    groupMaskList: string[];
+    groupMaskList: Int64String[];
 }
 
 export interface TemplateItem {
     templateId: number;
     data: string;
     layOut: LayOut;
-    reportInfo: JumpLink.ReportInfo;
-    jumpLink: Title.JumpLink;
+    reportInfo: ReportInfo;
+    jumpLink: JumpLink;
     pbData: Uint8Array;
     headTopic: HeadTopic | null;
-    horizontalList: Horizontal | null;
-    verticalList: Vertical | null;
-    banner: SharedModels.VerticalDetail.Banner | null;
+    horizontalList: HorizontalList | null;
+    verticalList: Reference | null;
+    banner: Banner | null;
     nineBoxGrid: NineBoxGrid | null;
     title: SharedModels.TemplateItem.Title | null;
     groupFile: GroupFile | null;
-    doubleColumnList: DoubleColumn | null;
+    doubleColumnList: DoubleColumnList | null;
     verticalDetail: VerticalDetail | null;
     playletDetail: PlayletDetail | null;
     groupExtension: GroupExtension | null;
-    emotionList: Emotion | null;
+    emotionList: EmotionList | null;
     topicHeader: TopicHeader | null;
     hotTopic: HotTopic | null;
     feedCollection: FeedCollection | null;
@@ -756,36 +857,36 @@ export interface TextColor {
 }
 
 export interface ThumbnailDetail {
-    icon: HeadTopic.Icon;
+    icon: Icon;
     title: Title;
-    tagList: HeadTopic.Icon[];
+    tagList: Icon[];
     adInfo: Title;
     subTitle: Title;
-    subTitleTag: HeadTopic.Icon;
+    subTitleTag: Icon;
     userBehaviorLabel: Title;
     introduction: Title;
     gameLabelList: LabelBar[];
     gameUserBehaviorLabel: Title;
     operationInformationHighlight: Title;
     operationInformation: Title;
-    buttonList: HeadTopic.Button[];
+    buttonList: Button[];
     thumbnailType: number;
-    reportInfo: JumpLink.ReportInfo;
-    backendReportInfo: JumpLink.ReportInfo;
-    littleIcon: HeadTopic.Icon;
-    rankLeftIcon: HeadTopic.Icon;
-    rankRightIcon: HeadTopic.Icon;
+    reportInfo: ReportInfo;
+    backendReportInfo: ReportInfo;
+    littleIcon: Icon;
+    rankLeftIcon: Icon;
+    rankRightIcon: Icon;
     titleSuffix: Title;
 }
 
 export interface Title {
     text: string;
     subText: string;
-    jumpLink: Title.JumpLink;
-    reportInfo: JumpLink.ReportInfo;
+    jumpLink: JumpLink;
+    reportInfo: ReportInfo;
     color: string;
     colorToken: string;
-    backendReportInfo: JumpLink.ReportInfo;
+    backendReportInfo: ReportInfo;
 }
 
 export interface TitleHeader {
@@ -798,8 +899,8 @@ export interface TitleHeader {
 }
 
 export interface TopicHeader {
-    background: HeadTopic.Icon;
-    icon: HeadTopic.Icon;
+    background: Icon;
+    icon: Icon;
 }
 
 export interface TopicImage {
@@ -822,26 +923,46 @@ export interface TuxCard {
     templateId: number;
 }
 
-export interface UnifySearchDiscoveryParam {
+export interface UfsCheckAIAuthReq {
+    questionId: string;
+    query: string;
+    sign: string;
+    timestamp: Int64String;
+    robotUin: Int64String;
+}
+
+export interface UfsCheckAIAuthRsp {
+}
+
+export interface UfsDisReqBody {
     fromType: number;
     version: Uint8Array;
     business: number;
     ignoreGender: number;
 }
 
-export interface UnifySearchDiscoveryRsp {
-    resultItems: UnifySearchDiscoveryRsp.ResultItem[];
+export interface UfsDisRspBody {
+    resultItems: UfsDisRspBody.ResultItem[];
     resultCode: number;
     errorMsg: string;
     expireTime: number;
     bucketId: string;
     rspExt: Uint8Array;
     isJumpToNetResultPage: boolean;
-    tabConfigList: ReportData[];
-    expireTimeStamp: string;
+    tabConfigList: MapInfo[];
+    expireTimeStamp: Int64String;
 }
 
-export interface UnifySearchParam {
+export interface UfsGetSugWordsReq {
+    source: number;
+}
+
+export interface UfsGetSugWordsRsp {
+    sugWords: string[];
+    expireTime: Int64String;
+}
+
+export interface UfsReqBody {
     keyWord: string;
     version: string;
     reqEntity?: ReqTopic | null;
@@ -854,6 +975,13 @@ export interface UnifySearchParam {
     useReqMaskOnly?: number | null;
     extensionRequestInfo?: ExtensionRequestInfo | null;
     bytesExtension?: string | null;
+}
+
+export interface UfsWxaSearchReportReq {
+    commParams?: CommParams | null;
+    reqActionType?: number | null;
+    reqJson?: string | null;
+    wxFuncToken: string;
 }
 
 export interface UnifySearchRsp {
@@ -869,7 +997,7 @@ export interface UnifySearchRsp {
     exhibitionFlags: number;
     containMaskedWord: boolean;
     isHidePersonGroupSearchNode: boolean;
-    searchBusiSortInfos: SearchBusiSortInfo[];
+    searchBusiSortInfos: SearchBusiSortInfos[];
 }
 
 export interface UserData {
@@ -877,37 +1005,21 @@ export interface UserData {
     userData: Uint8Array;
 }
 
-export interface Vertical {
-    title: Title;
-    subTitle: Title;
-    button: HeadTopic.Button;
-    listList: List[];
-    showBackground: boolean;
-    backgroundUrl: string;
-}
-
 export interface VerticalDetail {
-    icon: HeadTopic.Icon;
-    littleIcon: HeadTopic.Icon;
+    icon: Icon;
+    littleIcon: Icon;
     title: Title;
-    tags: HeadTopic.Icon[];
+    tags: Icon[];
     subTitle: Title;
     topLabelList: LabelBar[];
     bottomLabelList: LabelBar[];
     labelBarList: LabelBar[];
     bottomRightLabel: LabelBar;
-    button: HeadTopic.Button;
+    button: Button;
     stringExtension: string;
     certificationLabelList: LabelBar[];
-    banner: SharedModels.VerticalDetail.Banner;
+    banner: Banner;
     textEntraceList: Title[];
-}
-
-export interface WxSearchReportParam {
-    commParams?: CommParams | null;
-    reqActionType?: number | null;
-    reqJson?: string | null;
-    wxFuncToken: string;
 }
 
 export interface WxSearchReportRsp {
@@ -936,113 +1048,21 @@ export namespace GroupFilterCondition {
 
 }
 
-export namespace HeadTopic {
-    export interface Button {
-        title: string;
-        jumpLink: Title.JumpLink;
-        reportInfo: JumpLink.ReportInfo;
-        buttonType: number;
-        backendReportInfo: JumpLink.ReportInfo;
-        buttonLayout: ButtonLayout;
-    }
-
-    export interface Icon {
-        iconLink: string;
-        jumpLink: Title.JumpLink;
-        title: Title;
-        subTitle: Title;
-        timestamp: string;
-        auth: Icon.AuthInfo;
-        reportInfo: JumpLink.ReportInfo;
-        iconType: number;
-        width: number;
-        height: number;
-        uin: string;
-        uinType: number;
-        iconToken: string;
-        iconColorToken: string;
-        iconBgColor: string;
-        hideBackground: boolean;
-        iconStatus: number;
-        visibleRangeIconLink: string;
-        visibleRangeTitleText: string;
-    }
-
-}
-
 export namespace Header {
     export interface Button {
         text: string;
         scheme: string;
         schemeAnd: string;
         schemeIos: string;
-        reportInfo: JumpLink.ReportInfo;
-    }
-
-}
-
-export namespace Item {
-    export interface Icon {
-        text: string;
-        color: string;
-        background: string;
-    }
-
-    export interface JumpLink {
-        jumpType: JumpType;
-        jumpUrl: string;
-    }
-
-}
-
-export namespace ItemGroup {
-    export interface ResultItem {
-        resultId: string;
-        name: string;
-        picUrl: string;
-        jmpUrl: string;
-        word: string;
-        bytesExtension: string;
-        meaningList: Meaning[];
-        groupMask: string;
-        subItemList: SubItem[];
-        layoutId: number;
-        layoutContent: Uint8Array;
-        isTop: number;
-        isBottom: number;
-        dbgMsg: string;
-        finalScore: number;
-        mlFormula: string;
-        subResultItems: ItemGroup.ResultItem[];
-        resultItemType: string;
-        seporatorType: number;
-        reportExtData: Uint8Array;
-        sugWordInfo: SugWordInfo;
-        isMultiPic: number;
-        layoutName: string;
-        layoutContentObject: LayoutContentObject | null;
+        reportInfo: ReportInfo;
     }
 
 }
 
 export namespace OperationHotSearchItem {
-    export interface Item {
-        word: string;
-        icons: Item.Icon;
-        serialNumUrl: string;
-        jumpLink: Item.JumpLink;
-        reportData: Uint8Array;
-        isManualOperation: boolean;
-        hotSearchTextId: string;
-    }
-
-}
-
-export namespace SearchAppendingInfoReq {
-    export interface Item {
-        cardInfoId: string;
-        itemType: number;
-        docId: string;
+    export interface JumpLink {
+        jumpType: JumpType;
+        jumpUrl: string;
     }
 
 }
@@ -1054,7 +1074,7 @@ export namespace SearchTemplateLayoutContent {
         scheme: string;
         schemeAnd: string;
         schemeIos: string;
-        reportInfo: JumpLink.ReportInfo;
+        reportInfo: ReportInfo;
     }
 
 }
@@ -1074,7 +1094,7 @@ export namespace TabContentResult {
     export interface ResultItem {
         id: string;
         name: string;
-        tabContentMask: string;
+        tabContentMask: Int64String;
         layoutId: number;
         layoutContent: string;
         bytesExtension: Uint8Array;
@@ -1087,21 +1107,7 @@ export namespace TabContentResult {
 
 }
 
-export namespace Title {
-    export interface JumpLink {
-        jumpLink: string;
-        jumpIosLink: string;
-        jumpAndLink: string;
-        type: number;
-        tabMask: number;
-        guildJump: GuildJump;
-        stringExtension: string;
-        reportInfo: JumpLink.ReportInfo;
-    }
-
-}
-
-export namespace UnifySearchDiscoveryRsp {
+export namespace UfsDisRspBody {
     export interface ResultItem {
         type: number;
         hasHeader: number;
@@ -1116,22 +1122,23 @@ export namespace UnifySearchDiscoveryRsp {
         hotSearchGifItem: HotWordGifItem;
         resultExt: Uint8Array;
         guessWantItems: HotEvent;
-        operationHotSearchItems: OperationHotSearchItem;
+        operationHotSearchItems: OperationHotSearchItems;
         functionItems: HotEvent;
     }
 
 }
 
 export declare class NodeIKernelUnifySearchService {
-    search(searchParams: SearchParams | null): Promise<{ errCode: number; errMsg: string; rsp: SearchResult }>;
-    getNetResultTabs(netResultTabsReq: NetResultTabsReq): Promise<{ errCode: number; errMsg: string; rsp: NetResultTabsRsp }>;
-    getNetSugWords(gproGuildSearchGetNetSugWordsReq: GProGuildSearchGetNetSugWordsReq): Promise<{ errCode: number; errMsg: string; rsp: NetSugWordsRsp }>;
-    unifySearch(unifySearchParam: UnifySearchParam | null): Promise<{ errCode: number; errMsg: string; rsp: UnifySearchRsp }>;
-    unifySearchDiscovery(unifySearchDiscoveryParam: UnifySearchDiscoveryParam): Promise<{ errCode: number; errMsg: string; rsp: UnifySearchDiscoveryRsp }>;
-    unifySearchDiscoveryInCache(unifySearchDiscoveryParam: UnifySearchDiscoveryParam): Promise<{ errCode: number; errMsg: string; rsp: UnifySearchDiscoveryRsp }>;
-    getSearchBoxSugWords(searchBoxSugWordsReq: SearchBoxSugWordsReq): Promise<{ errCode: number; errMsg: string; rsp: SearchBoxSugWordsRsp }>;
-    getSearchAppendingInfo(searchAppendingInfoReq: SearchAppendingInfoReq): Promise<{ errCode: number; errMsg: string; rsp: BatchGetGuildLabelInfoRsp }>;
-    checkAIAuth(aiAuthParam: AIAuthParam): Promise<{ errCode: number; errMsg: string; rsp: Record<string, never> }>;
-    wxSearchReport(wxSearchReportParam: WxSearchReportParam | null): Promise<{ errCode: number; errMsg: string; rsp: WxSearchReportRsp }>;
+    private constructor();
+    search(searchReqBody: SearchReqBody | null): Promise<{ errCode: number; errMsg: string; rsp: SearchResult }>;
+    getNetResultTabs(searchNetResultTabsReq: SearchNetResultTabsReq): Promise<{ errCode: number; errMsg: string; rsp: NetResultTabsRsp }>;
+    getNetSugWords(searchNetSugWordsReq: SearchNetSugWordsReq): Promise<{ errCode: number; errMsg: string; rsp: NetSugWordsRsp }>;
+    unifySearch(ufsReqBody: UfsReqBody | null): Promise<{ errCode: number; errMsg: string; rsp: UnifySearchRsp }>;
+    unifySearchDiscovery(ufsDisReqBody: UfsDisReqBody): Promise<{ errCode: number; errMsg: string; rsp: UfsDisRspBody }>;
+    unifySearchDiscoveryInCache(ufsDisReqBody: UfsDisReqBody): Promise<{ errCode: number; errMsg: string; rsp: UfsDisRspBody }>;
+    getSearchBoxSugWords(ufsGetSugWordsReq: UfsGetSugWordsReq): Promise<{ errCode: number; errMsg: string; rsp: UfsGetSugWordsRsp }>;
+    getSearchAppendingInfo(searchAppendingInfoReq: SearchAppendingInfoReq): Promise<{ errCode: number; errMsg: string; rsp: SearchAppendingInfo }>;
+    checkAIAuth(ufsCheckAIAuthReq: UfsCheckAIAuthReq): Promise<{ errCode: number; errMsg: string; rsp: UfsCheckAIAuthRsp }>;
+    wxSearchReport(ufsWxaSearchReportReq: UfsWxaSearchReportReq | null): Promise<{ errCode: number; errMsg: string; rsp: WxSearchReportRsp }>;
     fetchFunctionConfig(): Promise<{ errCode: number; errMsg: string; functions: FunctionItem[] }>;
 }

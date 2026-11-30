@@ -10,21 +10,21 @@ export interface AigcEmojiListReq {
     sortMode: number;
 }
 
-export interface EmojiListInfo {
-    emojis: Emojis[];
-    pageSession: Uint8Array;
-    timestamp: string;
-    generating: boolean;
-    templateSchema: string;
-    source: number;
-}
-
-export interface Emojis {
+export interface Emoji {
     packId: string;
     templateId: number;
     refId: number;
     md5: string;
     url: string;
+}
+
+export interface EmojiListInfo {
+    emojis: Emoji[];
+    pageSession: Uint8Array;
+    timestamp: Int64String;
+    generating: boolean;
+    templateSchema: string;
+    source: number;
 }
 
 export interface ImageRsp {
@@ -44,6 +44,7 @@ export interface StyleInfo {
 }
 
 export declare class NodeIKernelEmojiService {
-    getAIGCEmojiList(aigcEmojiListReq: AigcEmojiListReq, status: boolean): Promise<{ emojiListInfo: EmojiListInfo }>;
+    private constructor();
+    getAIGCEmojiList(aigcEmojiListReq: AigcEmojiListReq, flag: boolean): Promise<{ emojiListInfo: EmojiListInfo }>;
     checkImage(picMaterialList: PicMaterial[]): Promise<{ result: ImageRsp }>;
 }

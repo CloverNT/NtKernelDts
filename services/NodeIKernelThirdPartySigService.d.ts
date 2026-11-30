@@ -10,6 +10,21 @@ export interface InitThirdPartySigConfig {
     bid?: string | null;
 }
 
+export interface OpenidInfo {
+    openidInfo: Uin.OpenidInfo;
+    errorInfo: OSReadLikeListRsp;
+}
+
+export interface Pt4token {
+    pt4tokens: Uin.Pt4token[];
+    errorInfo: OSReadLikeListRsp;
+}
+
+export interface SigInfo {
+    sigInfo: Uin.SigInfo;
+    errorInfo: OSReadLikeListRsp;
+}
+
 export interface VerifyPasswordReq {
     uin: Int64String;
     passwordMd5: string;
@@ -25,69 +40,46 @@ export interface VerifyPasswordRsp {
     exchangeSig: Uint8Array | null;
 }
 
-export namespace GetOpenIDByUin {
-    export interface OpenidInfo {
-        openidInfo: Uin.OpenidInfo;
-        errorInfo: OSReadLikeListRsp;
-    }
-
-}
-
-export namespace GetPt4tokenByUin {
-    export interface Pt4token {
-        pt4tokens: Uin.Pt4token[];
-        errorInfo: OSReadLikeListRsp;
-    }
-
-}
-
-export namespace GetThirdPartySigByUin {
-    export interface SigInfo {
-        sigInfo: Uin.SigInfo;
-        errorInfo: OSReadLikeListRsp;
-    }
-
-}
-
 export namespace Uin {
     export interface OpenidInfo {
-        uin: string;
+        uin: Int64String;
         appid: number;
         openid: Uint8Array;
     }
 
     export interface Pt4token {
-        uin: string;
+        uin: Int64String;
         appid: number;
         sig: Uint8Array;
         domain: string;
-        generateTime: string;
-        expireTime: string;
-        nextrefreshTime: string;
+        generateTime: Int64String;
+        expireTime: Int64String;
+        nextrefreshTime: Int64String;
     }
 
     export interface SigInfo {
-        uin: string;
+        uin: Int64String;
         appid: number;
         sig: Uint8Array;
         sigkey: Uint8Array;
         sigType: number;
-        generateTime: string;
-        expireTime: string;
+        generateTime: Int64String;
+        expireTime: Int64String;
     }
 
 }
 
 export interface NodeIThirdPartySigChangeListener {
-    onChange(change: string): void;
-    onDelete(isDelete: string): void;
+    onChange(change: Int64String): void;
+    onDelete(isDelete: Int64String): void;
 }
 
 export declare class NodeIKernelThirdPartySigService {
+    private constructor();
     initConfig(initThirdPartySigConfig: InitThirdPartySigConfig | null): void;
-    getThirdPartySigByUin(type: Int64String, appid: number, thirdPartySigType: ThirdPartySigType, code: number, bid: string, uin: string): Promise<{ result: number; errMsg: string; sigInfo: GetThirdPartySigByUin.SigInfo | null }>;
-    getOpenIDByUin(key: Int64String, address: number, threadid: string): Promise<{ result: number; errMsg: string; openidInfo: GetOpenIDByUin.OpenidInfo | null }>;
-    getPT4tokenByUin(uin: Int64String, appid: number, domains: string[]): Promise<{ result: number; errMsg: string; pt4tokens: GetPt4tokenByUin.Pt4token | null }>;
+    getThirdPartySigByUin(uin: Int64String, appId: number, thirdPartySigType: ThirdPartySigType, code: number, bid: string, uid: string): Promise<{ result: number; errMsg: string; sigInfo: SigInfo | null }>;
+    getOpenIDByUin(key: Int64String, appId: number, threadid: string): Promise<{ result: number; errMsg: string; openidInfo: OpenidInfo | null }>;
+    getPT4tokenByUin(uin: Int64String, appId: number, domains: string[]): Promise<{ result: number; errMsg: string; pt4tokens: Pt4token | null }>;
     delThirdPartySigByUin(uin: Int64String): void;
     addOnSigChangeListener(thirdPartySigChangeListener: NodeIThirdPartySigChangeListener): void;
     removeSigChangeListener(thirdPartySigChangeListener: NodeIThirdPartySigChangeListener): void;

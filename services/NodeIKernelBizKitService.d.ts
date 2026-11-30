@@ -31,5 +31,6 @@ export interface GetDeviceRankRsp {
 }
 
 export declare class NodeIKernelBizKitService {
+    private constructor();
     getDeviceRank(getDeviceRankReq: GetDeviceRankReq): Promise<{ result: number; errMsg: string; rsp: GetDeviceRankRsp }>;
 }

@@ -2,31 +2,37 @@
 
 import type { AccountInfo } from "../common/shared-models";
 
+export interface AddBuddyDeviceInfo {
+    guid?: string | null;
+    deviceName?: string | null;
+    operatingSystem?: string | null;
+}
+
 export interface AddBuddyReq {
-    targetInfo: AccountInfo | null;
+    targetInfo?: AccountInfo | null;
     addFriendSetting: number;
-    myAllowFlag: number | null;
-    answer: string | null;
-    srcFlag: number | null;
-    autoSend: number | null;
-    sig: Uint8Array | null;
+    myAllowFlag?: number | null;
+    answer?: string | null;
+    srcFlag?: number | null;
+    autoSend?: number | null;
+    sig?: Uint8Array | null;
     sourceId: number;
     sourceSubId: number;
-    name: Uint8Array | null;
-    srcDescription: Uint8Array | null;
-    friendSrcDesc: Uint8Array | null;
+    name?: Uint8Array | null;
+    srcDescription?: Uint8Array | null;
+    friendSrcDesc?: Uint8Array | null;
     isContactFriend: boolean;
-    remark: Uint8Array | null;
-    name1: Uint8Array | null;
+    remark?: Uint8Array | null;
+    name1?: Uint8Array | null;
     showMyCard: number;
-    token: Uint8Array | null;
-    verify: Uint8Array | null;
-    deviceInfo: DeviceInfo | null;
-    bSupportSecureTips: boolean | null;
-    bSupportAddRelief: boolean | null;
-    extInfo: Uint8Array | null;
-    secSign: Uint8Array | null;
-    permissionInfo: Uint8Array | null;
+    token?: Uint8Array | null;
+    verify?: Uint8Array | null;
+    deviceInfo?: AddBuddyDeviceInfo | null;
+    bSupportSecureTips?: boolean | null;
+    bSupportAddRelief?: boolean | null;
+    extInfo?: Uint8Array | null;
+    secSign?: Uint8Array | null;
+    permissionInfo?: Uint8Array | null;
     myFriendGroupId: number;
 }
 
@@ -50,11 +56,11 @@ export interface BuddyInfoRsp {
 }
 
 export interface BuddySettingReq {
-    targetInfo: AccountInfo | null;
+    targetInfo?: AccountInfo | null;
     sourceId: number;
     sourceSubId: number;
-    name: Uint8Array | null;
-    name1: Uint8Array | null;
+    name?: Uint8Array | null;
+    name1?: Uint8Array | null;
     version: number;
 }
 
@@ -72,35 +78,74 @@ export interface BuddySettingRsp {
 export interface BuddyTagRsp {
     targetInfo: AccountInfo | null;
     nickname: string;
-    tags: Tags[];
+    tags: Tag[];
 }
 
 export interface DeviceInfo {
-    guid: string | null;
-    deviceName: string | null;
-    operatingSystem: string | null;
+    guid?: string | null;
+    deviceName?: string | null;
+    operatingSystem?: string | null;
 }
 
 export interface SmartInfo {
-    targetInfo: AccountInfo | null;
-    remark: string;
-    groupId: number;
+    targetInfo?: AccountInfo | null;
 }
 
 export interface SmartReq {
-    targetInfo: AccountInfo | null;
+    targetInfo?: AccountInfo | null;
 }
 
-export interface Tags {
+export interface Tag {
     icon: string;
     text: string;
 }
 
+export namespace AddBuddy {
+    export interface AddBuddyReq {
+        targetInfo?: AccountInfo | null;
+        addFriendSetting: number;
+        myAllowFlag?: number | null;
+        answer?: string | null;
+        srcFlag?: number | null;
+        autoSend?: number | null;
+        sig?: Uint8Array | null;
+        sourceId: number;
+        sourceSubId: number;
+        name?: Uint8Array | null;
+        srcDescription?: Uint8Array | null;
+        friendSrcDesc?: Uint8Array | null;
+        isContactFriend: boolean;
+        remark?: Uint8Array | null;
+        name1?: Uint8Array | null;
+        showMyCard: number;
+        token?: Uint8Array | null;
+        verify?: Uint8Array | null;
+        deviceInfo?: DeviceInfo | null;
+        bSupportSecureTips?: boolean | null;
+        bSupportAddRelief?: boolean | null;
+        extInfo?: Uint8Array | null;
+        secSign?: Uint8Array | null;
+        permissionInfo?: Uint8Array | null;
+        myFriendGroupId: number;
+    }
+
+}
+
+export namespace Remark {
+    export interface SmartInfo {
+        targetInfo: AccountInfo | null;
+        remark: string;
+        groupId: number;
+    }
+
+}
+
 export declare class NodeIKernelAddBuddyService {
-    queryUinSafetyFlag(deviceName: string, accountInfo: AccountInfo | null, name: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; req: AccountInfo | null; status: number }>;
-    getBuddySetting(buddySetting: string, buddySettingReq: BuddySettingReq | null, name: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; req: BuddySettingReq | null; rsp: BuddySettingRsp | null }>;
-    addBuddy(buddy: string, addBuddyReq: AddBuddyReq | null, name: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; req: AddBuddyReq | null; rsp: AddBuddyRsp | null }>;
-    getSmartInfo(remark: string, smartReq: SmartReq, smartInfo: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; req: SmartReq; rsp: SmartInfo | null }>;
-    requestInfoByAccount(uid: string, accountInfo: AccountInfo | null, account: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; req: AccountInfo | null; rsp: BuddyInfoRsp | null }>;
-    getAddBuddyRequestTag(nickname: string, accountInfo: AccountInfo | null, buddyRequestTag: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; req: AccountInfo | null; rsp: BuddyTagRsp | null }>;
+    private constructor();
+    queryUinSafetyFlag(uid: string, accountInfo: AccountInfo | null, sig: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; req: AccountInfo | null; status: number }>;
+    getBuddySetting(uid: string, buddySettingReq: BuddySettingReq | null, sig: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; req: BuddySettingReq | null; rsp: BuddySettingRsp | null }>;
+    addBuddy(uid: string, addBuddyReq: AddBuddyReq | null, buddy: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; req: AddBuddy.AddBuddyReq | null; rsp: AddBuddyRsp | null }>;
+    getSmartInfo(remark: string, smartReq: SmartReq, sig: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; req: SmartInfo; rsp: Remark.SmartInfo | null }>;
+    requestInfoByAccount(uid: string, accountInfo: AccountInfo | null, info: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; req: AccountInfo | null; rsp: BuddyInfoRsp | null }>;
+    getAddBuddyRequestTag(nickname: string, accountInfo: AccountInfo | null, sig: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; req: AccountInfo | null; rsp: BuddyTagRsp | null }>;
 }

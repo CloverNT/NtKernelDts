@@ -33,13 +33,14 @@ export interface NodeIKernelHandOffListener {
     onHandOffActivitiesChanged(handOffActivityList: HandOffActivity[]): void;
     onReceivedCapsulePanelActivities(handOffActivityList: HandOffActivity[]): void;
     onUpdatedRecentActivities(handOffActivityList: HandOffActivity[]): void;
-    onPCHandOffServiceStatusChanged(pcHandOffServiceStatus: boolean): void;
+    onPCHandOffServiceStatusChanged(flag: boolean): void;
     onHandOffServiceEntranceStatusChanged(activityType: number, appId: string): void;
     onNeedUpdateHandOffActivityPath(handOffActivity: HandOffActivity): void;
 }
 
 export declare class NodeIKernelHandOffService {
-    addKernelHandOffListener(kernelHandOffListener: NodeIKernelHandOffListener): string;
+    private constructor();
+    addKernelHandOffListener(kernelHandOffListener: NodeIKernelHandOffListener): Int64String;
     removeKernelHandOffListener(id: Int64String): void;
     sendCapsulePanelActivities(text: string, handOffActivity: HandOffActivity): Promise<{ result: number; errMsg: string }>;
     changeHandOffActivities(handOffActivity: HandOffActivity): Promise<{ result: number; errMsg: string }>;

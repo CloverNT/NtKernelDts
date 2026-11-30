@@ -11,15 +11,16 @@ export interface DataChangeInfo {
 
 export interface NodeIKernelRDeliveryDataChangeListener {
     onDataAdd(dataAdd: string, dataChangeInfo: DataChangeInfo): void;
-    onDataChange(data: string, dataChangeInfo1: DataChangeInfo, dataChangeInfo2: DataChangeInfo): void;
+    onDataChange(data: string, oldDataChangeInfo: DataChangeInfo, newDataChangeInfo: DataChangeInfo): void;
     onDataDelete(dataDelete: string): void;
 }
 
 export declare class NodeIKernelRDeliveryService {
+    private constructor();
     getRDeliveryDataByKey(key: string): Promise<{ data: DataChangeInfo }>;
-    requestFullRemoteData(fullRemoteData: Map<string, string>): Promise<{ interval: number }>;
-    requestBatchRemoteDataByScene(batchRemoteDataByScene: Int64String, scene: Map<string, string>): Promise<{ interval: number }>;
-    requestSingleRemoteDataByKey(peerUid: string, key: Map<string, string>): Promise<{ interval: number }>;
-    addDataChangeListener(kernelRdeliveryDataChangeListener: NodeIKernelRDeliveryDataChangeListener): string;
+    requestFullRemoteData(fullRemoteDataMap: Map<string, string>): Promise<{ interval: number }>;
+    requestBatchRemoteDataByScene(batchRemoteData: Int64String, scene: Map<string, string>): Promise<{ interval: number }>;
+    requestSingleRemoteDataByKey(key: string, singleRemoteDataMap: Map<string, string>): Promise<{ interval: number }>;
+    addDataChangeListener(kernelRdeliveryDataChangeListener: NodeIKernelRDeliveryDataChangeListener): Int64String;
     removeDataChangeListener(dataChangeListenerId: Int64String): void;
 }

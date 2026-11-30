@@ -3,25 +3,25 @@
 import type { Int64String } from "../common/primitives";
 
 export interface AppInfo {
-    appid: string;
+    appid: Int64String;
     appType: number;
     appName: string;
     iconUrl: string;
 }
 
-export interface Ext {
+export interface PublicAccountFollowExt {
     sourceFrom: number;
 }
 
-export interface FollowListInfo {
+export interface PublicAccountFollowInfo {
     uid: string;
-    uin: string;
+    uin: Int64String;
     name: string;
 }
 
 export interface PublicAccountFollowReq {
     uin: Int64String;
-    ext: Ext;
+    ext: PublicAccountFollowExt;
 }
 
 export interface PublicAccountTemplateQueryReq {
@@ -61,13 +61,14 @@ export interface TemplateRsp {
 }
 
 export interface NodeIKernelPublicAccountListener {
-    onFollowList(followListInfoList: FollowListInfo[]): void;
+    onFollowList(publicAccountFollowInfoList: PublicAccountFollowInfo[]): void;
 }
 
 export declare class NodeIKernelPublicAccountService {
-    addListener(kernelPublicAccountListener: NodeIKernelPublicAccountListener): string;
+    private constructor();
+    addListener(kernelPublicAccountListener: NodeIKernelPublicAccountListener): Int64String;
     removeListener(id: Int64String): void;
-    getFollowList(): Promise<{ follow_list: FollowListInfo[] }>;
+    getFollowList(): Promise<{ follow_list: PublicAccountFollowInfo[] }>;
     follow(publicAccountFollowReq: PublicAccountFollowReq): Promise<{ result: number; errMsg: string }>;
     unfollow(publicAccountUnfollowReq: PublicAccountUnfollowReq): Promise<{ result: number; errMsg: string }>;
     queryTemplateInfo(publicAccountTemplateQueryReq: PublicAccountTemplateQueryReq): Promise<{ result: number; errMsg: string; rsp: TemplateRsp | null }>;

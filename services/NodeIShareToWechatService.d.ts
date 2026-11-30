@@ -7,8 +7,9 @@ export interface NodeIShareToWechatListener {
 }
 
 export declare class NodeIShareToWechatService {
-    addKernelShareListener(shareToWechatListener: NodeIShareToWechatListener): string;
+    private constructor();
+    addKernelShareListener(shareToWechatListener: NodeIShareToWechatListener): Int64String;
     removeKernelShareListener(id: Int64String): void;
     isCanShareToWechat(): Promise<{ result: boolean }>;
-    shareMsgToWechat(wechatShareMsgType: WechatShareMsgType, type: string, status: number): Promise<{ callbackid: number; result: number }>;
+    shareMsgToWechat(wechatShareMsgType: WechatShareMsgType, id: string, type: number): Promise<{ callbackid: number; result: number }>;
 }

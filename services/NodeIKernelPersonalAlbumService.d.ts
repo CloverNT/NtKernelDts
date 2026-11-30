@@ -2,7 +2,7 @@
 
 import type { JumpType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { AlbumInfo, Batch, BlackList, CellComment, Ext, Lbs, Media, RequestTimeLine, Sharer, StComment, StCommonExt, StReply } from "../common/shared-models";
+import type { AlbumInfo, Batch, BatchExt, BlackList, CellComment, Content, Lbs, Medias, RequestTimeLine, Sharer, StComment, StCommonExt, StReply } from "../common/shared-models";
 
 export interface AddAlbumPermissionsRsp {
     seq: number;
@@ -87,21 +87,7 @@ export interface AlbumJoinApprovalPageReq {
     joinAttachInfo: string;
 }
 
-export interface AlbumListInfo {
-    seq: number;
-    result: number;
-    errMs: string;
-    traceId: string;
-    isFromCache: boolean;
-    requestTimeLine: RequestTimeLine;
-    albums: AlbumInfo[];
-    attachInfo: string;
-    hasMore: boolean;
-    pageInfo: PageInfo;
-    endMsg: EndMsg;
-}
-
-export interface AlbumListPageInfoParam {
+export interface AlbumListPageInfo {
     seq: number;
     requestTimeLine: RequestTimeLine;
     albumOwner?: BlackList | null;
@@ -126,11 +112,10 @@ export interface AlbumMemberListInfo {
     sharers: Sharer[];
 }
 
-export interface AlbumMemberListReq {
+export interface AlbumParam {
     seq: number;
     requestTimeLine: RequestTimeLine;
     albumId: string;
-    albumOwner?: BlackList | null;
 }
 
 export interface AlbumPermissionsParam {
@@ -148,7 +133,7 @@ export interface AlbumTimeLineListInfo {
     traceId: string;
     requestTimeLine: RequestTimeLine;
     timeLine: TimeLine;
-    mediaLbsAreaList: MediaLbsArea;
+    mediaLbsAreaList: MediaLbsAreaList;
 }
 
 export interface Ark {
@@ -199,24 +184,6 @@ export interface DelBatchPhotoParam {
     vids: string[];
 }
 
-export interface DoLikeParam {
-    seq: number;
-    requestTimeLine: RequestTimeLine;
-    albumId: string;
-    mediaId: string;
-    albumOwner?: BlackList | null;
-    likeKey: string;
-    likeType: number;
-}
-
-export interface DoLikeRsp {
-    seq: number;
-    result: number;
-    errMs: string;
-    traceId: string;
-    requestTimeLine: RequestTimeLine;
-}
-
 export interface EditAlbumParam {
     seq: number;
     requestTimeLine: RequestTimeLine;
@@ -229,7 +196,7 @@ export interface EditBatchMediaParam {
     requestTimeLine: RequestTimeLine;
     albumId: string;
     operations: number[];
-    editPhotoList: Photo[];
+    editPhotoList: EditBatchMediaParam.Photos[];
 }
 
 export interface EditBatchMediaRsp {
@@ -257,7 +224,7 @@ export interface EditShareAlbumEventParam {
     albumId: string;
     albumOwner?: BlackList | null;
     desc: string;
-    batchInfoExt: Ext[];
+    batchInfoExt: BatchExt[];
 }
 
 export interface EditShareAlbumEventRsp {
@@ -267,7 +234,7 @@ export interface EditShareAlbumEventRsp {
     traceId: string;
     requestTimeLine: RequestTimeLine;
     extInfo: StCommonExt;
-    batchInfoExt: Ext[];
+    batchInfoExt: BatchExt[];
 }
 
 export interface EditTravelAlbumScenceParam {
@@ -275,7 +242,7 @@ export interface EditTravelAlbumScenceParam {
     requestTimeLine: RequestTimeLine;
     album?: AlbumInfo | null;
     scences: Scence[];
-    photos: Photo[];
+    photos: EditBatchMediaParam.Photos[];
 }
 
 export interface EditTravelAlbumScenceRsp {
@@ -290,8 +257,8 @@ export interface EditTravelAlbumScenceRsp {
 }
 
 export interface EmptyAlbumDesc {
-    title: StReply.Content[];
-    desc: StReply.Content[];
+    title: Content[];
+    desc: Content[];
     sameAlbumInfo: SameAlbumInfo[];
 }
 
@@ -299,7 +266,7 @@ export interface EndMsg {
     code: number;
     content: string;
     desc: string;
-    jumpInfos: JumpInfo[];
+    jumpInfos: JumpInfos[];
 }
 
 export interface Event {
@@ -323,6 +290,28 @@ export interface ForwardAlbumToQzoneParam {
     coverUrl: string;
     albumOwner?: BlackList | null;
     reason: string;
+}
+
+export interface InfoPhotosNo {
+    seq: number;
+    result: number;
+    errMs: string;
+    traceId: string;
+    isFromCache: boolean;
+    requestTimeLine: RequestTimeLine;
+    albumInfo: AlbumInfo | null;
+    batchList: Batch[];
+    medias: Medias[];
+    curIndex: number;
+    mediaNum: number;
+    attachInfo: string;
+    hasMore: boolean;
+    timeLine: TimeLine;
+    mediaLbsAreaList: MediaLbsAreaList;
+    opmask: number[];
+    endMsg: EndMsg;
+    recommendMedia: RecommendMedia;
+    emptyAlbumDesc: EmptyAlbumDesc;
 }
 
 export interface InviteCheckForLoversAlbumRsp {
@@ -352,7 +341,7 @@ export interface JoinShareAlbumRsp {
     shareUsers: Sharer[];
 }
 
-export interface JumpInfo {
+export interface JumpInfos {
     jumpType: JumpType;
     jumpUrl: string;
     text: string;
@@ -397,19 +386,29 @@ export interface LbsArea {
     userConfirmed: boolean;
 }
 
-export interface MediaLbsArea {
+export interface LikeParam {
+    seq: number;
+    requestTimeLine: RequestTimeLine;
+    albumId: string;
+    mediaId: string;
+    albumOwner?: BlackList | null;
+    likeKey: string;
+    likeType: number;
+}
+
+export interface MediaLbsAreaList {
     albumLbs: LbsArea;
     startDescription: string;
     endDescription: string;
     lbsAreas: LbsArea[];
-    startShootTime: string;
+    startShootTime: Int64String;
 }
 
 export interface ModifyDesc {
     modifyTypes: number[];
 }
 
-export interface MoveBatchMediaParam {
+export interface MoveBatchParam {
     seq: number;
     requestTimeLine: RequestTimeLine;
     srcAlbumid: string;
@@ -428,9 +427,18 @@ export interface NTGetAlbumListReq {
     scene: number;
 }
 
-export interface Outside {
-    jumpUrl: string;
-    wxMiniapp: WxMiniapp;
+export interface NTGetAlbumListRsp {
+    seq: number;
+    result: number;
+    errMs: string;
+    traceId: string;
+    isFromCache: boolean;
+    requestTimeLine: RequestTimeLine;
+    albums: AlbumInfo[];
+    attachInfo: string;
+    hasMore: boolean;
+    pageInfo: PageInfo;
+    endMsg: EndMsg;
 }
 
 export interface PageInfo {
@@ -441,13 +449,12 @@ export interface PageInfo {
     tools: Tool[];
 }
 
-export interface Photo {
-    picId: string;
-    name: string;
-    desc: string;
-    shootTime: Int64String;
-    opmask: Int64String[];
-    lbs: Lbs;
+export interface PersonalAlbumRsp {
+    seq: number;
+    result: number;
+    errMs: string;
+    traceId: string;
+    requestTimeLine: RequestTimeLine;
 }
 
 export interface PhotoListByTimeLineInfo {
@@ -459,7 +466,7 @@ export interface PhotoListByTimeLineInfo {
     requestTimeLine: RequestTimeLine;
     albumInfo: AlbumInfo | null;
     batchList: Batch[];
-    medias: Media[];
+    medias: Medias[];
     attachInfo: string;
     preHasMore: boolean;
     nextHasMore: boolean;
@@ -477,28 +484,6 @@ export interface PhotoListByTimeLineReq {
     timeLineParam: TimeLineParam;
     sortType: number;
     timeLineParamBase16: string;
-}
-
-export interface PhotoListInfo {
-    seq: number;
-    result: number;
-    errMs: string;
-    traceId: string;
-    isFromCache: boolean;
-    requestTimeLine: RequestTimeLine;
-    albumInfo: AlbumInfo | null;
-    batchList: Batch[];
-    medias: Media[];
-    curIndex: number;
-    mediaNum: number;
-    attachInfo: string;
-    hasMore: boolean;
-    timeLine: TimeLine;
-    mediaLbsAreaList: MediaLbsArea;
-    opmask: number[];
-    endMsg: EndMsg;
-    recommendMedia: RecommendMedia;
-    emptyAlbumDesc: EmptyAlbumDesc;
 }
 
 export interface PhotoListReq {
@@ -525,21 +510,11 @@ export interface PhotoTabByTimeLineInfo {
     traceId: string;
     isFromCache: boolean;
     requestTimeLine: RequestTimeLine;
-    photos: VideoInfo[];
+    photos: Photos[];
     attachInfo: string;
     preHasMore: boolean;
     nextHasMore: boolean;
     endMsg: EndMsg;
-}
-
-export interface PhotoTabByTimeLineReq {
-    seq: number;
-    enableCache: boolean;
-    canReadCache: boolean;
-    requestTimeLine: RequestTimeLine;
-    owner?: BlackList | null;
-    attachInfo: string;
-    timeLineParam: TimeLineParam;
 }
 
 export interface PhotoTabInfo {
@@ -549,7 +524,7 @@ export interface PhotoTabInfo {
     traceId: string;
     isFromCache: boolean;
     requestTimeLine: RequestTimeLine;
-    photos: VideoInfo[];
+    photos: Photos[];
     attachInfo: string;
     hasMore: boolean;
     timeLine: TimeLine;
@@ -558,13 +533,18 @@ export interface PhotoTabInfo {
     endMsg: EndMsg;
 }
 
-export interface PhotoTabReq {
-    seq: number;
-    enableCache: boolean;
-    canReadCache: boolean;
-    requestTimeLine: RequestTimeLine;
-    owner?: BlackList | null;
-    attachInfo: string;
+export interface Photos {
+    media: Medias | null;
+    albumId: string;
+    albumName: string;
+    albumOwner: BlackList | null;
+}
+
+export interface PhotosNoLocationParam {
+    reqType: number;
+    batchLinkId: Int64String;
+    batchExt: BatchExt[];
+    timeLineParam: Event;
 }
 
 export interface PhotosNoLocationReq {
@@ -573,7 +553,7 @@ export interface PhotosNoLocationReq {
     albumOwner?: BlackList | null;
     albumId: string;
     attachInfo: string;
-    param: ReqTypeBatchLinkId;
+    param: PhotosNoLocationParam;
     sortType: number;
 }
 
@@ -585,6 +565,32 @@ export interface PhotosNoShootTimeReq {
     attachInfo: string;
 }
 
+export interface QueryAlbumListParams {
+    seq: number;
+    requestTimeLine: RequestTimeLine;
+    albumId: string;
+    albumOwner?: BlackList | null;
+}
+
+export interface QueryTabByTimeLineParams {
+    seq: number;
+    enableCache: boolean;
+    canReadCache: boolean;
+    requestTimeLine: RequestTimeLine;
+    owner?: BlackList | null;
+    attachInfo: string;
+    timeLineParam: TimeLineParam;
+}
+
+export interface QueryTabParams {
+    seq: number;
+    enableCache: boolean;
+    canReadCache: boolean;
+    requestTimeLine: RequestTimeLine;
+    owner?: BlackList | null;
+    attachInfo: string;
+}
+
 export interface QuestionAnswer {
     questionId: number;
     questionText: string;
@@ -592,25 +598,18 @@ export interface QuestionAnswer {
 }
 
 export interface Qzone {
-    ext: Ext;
+    ext: BatchExt;
 }
 
 export interface Recommend {
     album: AlbumInfo | null;
-    medias: Media[];
+    medias: Medias[];
     is_continue_browsing: boolean;
 }
 
 export interface RecommendMedia {
-    medias: Media[];
+    medias: Medias[];
     recommendId: string;
-}
-
-export interface ReqTypeBatchLinkId {
-    reqType: number;
-    batchLinkId: Int64String;
-    batchExt: Ext[];
-    timeLineParam: Event;
 }
 
 export interface RespondToJoinRequestParam {
@@ -630,7 +629,7 @@ export interface ResultEntry {
 
 export interface SameAlbumInfo {
     albumInfo: AlbumInfo | null;
-    mediaList: Media[];
+    mediaList: Medias[];
     total: number;
 }
 
@@ -652,7 +651,7 @@ export interface SendAlbumInvitationRsp {
 export interface Share {
     qzone: Qzone;
     ark: Ark;
-    outside: Outside;
+    outside: ShareOutside;
     title: string;
     summary: string;
     shareKey: string;
@@ -668,19 +667,12 @@ export interface ShareInfo {
     share: Share;
     buttons: number[];
     album: AlbumInfo | null;
-    medias: Media[];
+    medias: Medias[];
 }
 
-export interface ShareInfoReq {
-    seq: number;
-    enableCache: boolean;
-    canReadCache: boolean;
-    requestTimeLine: RequestTimeLine;
-    owner?: BlackList | null;
-    scene: number;
-    albumId: string;
-    lloc: string;
-    vid: string;
+export interface ShareOutside {
+    jumpUrl: string;
+    wxMiniapp: WxMiniapp;
 }
 
 export interface SortPicParam {
@@ -707,12 +699,6 @@ export interface Toast {
 export interface Tool {
     toolType: number;
     jumpUrl: string;
-}
-
-export interface TopAlbumParam {
-    seq: number;
-    requestTimeLine: RequestTimeLine;
-    albumId: string;
 }
 
 export interface UpdateAlbumListPageInfoRsp {
@@ -743,13 +729,6 @@ export interface VerifyAlbumQuestionRsp {
     details: string;
 }
 
-export interface VideoInfo {
-    media: Media | null;
-    albumId: string;
-    albumName: string;
-    albumOwner: BlackList | null;
-}
-
 export interface VideoTabByTimeLineInfo {
     seq: number;
     result: number;
@@ -757,7 +736,7 @@ export interface VideoTabByTimeLineInfo {
     traceId: string;
     isFromCache: boolean;
     requestTimeLine: RequestTimeLine;
-    videos: VideoInfo[];
+    videos: Photos[];
     attachInfo: string;
     preHasMore: boolean;
     nextHasMore: boolean;
@@ -772,7 +751,7 @@ export interface VideoTabInfo {
     isFromCache: boolean;
     requestTimeLine: RequestTimeLine;
     videoNum: number;
-    videos: VideoInfo[];
+    videos: Photos[];
     hasMore: boolean;
     attachInfo: string;
     timeLine: TimeLine;
@@ -791,7 +770,7 @@ export namespace AddComment {
         albumId: string;
         mediaId: string;
         batchId: Int64String;
-        content: StReply.Content[];
+        content: Content[];
         commentType: number;
         albumOwner?: BlackList | null;
     }
@@ -806,7 +785,7 @@ export namespace AddReply {
         mediaId: string;
         batchId: Int64String;
         commentId: string;
-        content: StReply.Content[];
+        content: Content[];
         commentType: number;
         albumOwner?: BlackList | null;
         momentTime: number;
@@ -816,16 +795,6 @@ export namespace AddReply {
 }
 
 export namespace CreateAlbum {
-    namespace FamilyRole {
-        export interface AlbumInfo {
-            seq: number;
-            requestTimeLine: RequestTimeLine;
-            album?: AlbumInfo | null;
-            familyRole: number;
-        }
-
-    }
-
     namespace Result {
         export interface AlbumInfo {
             seq: number;
@@ -879,34 +848,55 @@ export namespace DeleteReply {
 
 }
 
-export namespace QueryAlbum {
-    namespace EnableCache {
-        export interface AlbumInfo {
-            seq: number;
-            enableCache: boolean;
-            canReadCache: boolean;
-            requestTimeLine: RequestTimeLine;
-            albumId: string;
-            reqType: number;
-            owner?: BlackList | null;
-            accessKey: string;
-            shareCiphertext: string;
-            reqSharedAlbum: number;
-        }
-
+export namespace EditBatchMediaParam {
+    export interface Photos {
+        picId: string;
+        name: string;
+        desc: string;
+        shootTime: Int64String;
+        opmask: Int64String[];
+        lbs: Lbs;
     }
 
-    namespace Result {
-        export interface AlbumInfo {
-            seq: number;
-            result: number;
-            errMs: string;
-            traceId: string;
-            isFromCache: boolean;
-            requestTimeLine: RequestTimeLine;
-            album: AlbumInfo | null;
-        }
+}
 
+export namespace EnableCache {
+    export interface AlbumInfo {
+        seq: number;
+        enableCache: boolean;
+        canReadCache: boolean;
+        requestTimeLine: RequestTimeLine;
+        albumId: string;
+        reqType: number;
+        owner?: BlackList | null;
+        accessKey: string;
+        shareCiphertext: string;
+        reqSharedAlbum: number;
+    }
+
+}
+
+export namespace FamilyRole {
+    export interface AlbumInfo {
+        seq: number;
+        requestTimeLine: RequestTimeLine;
+        album?: AlbumInfo | null;
+        familyRole: number;
+    }
+
+}
+
+export namespace GetShareInfo {
+    export interface ShareInfo {
+        seq: number;
+        enableCache: boolean;
+        canReadCache: boolean;
+        requestTimeLine: RequestTimeLine;
+        owner?: BlackList | null;
+        scene: number;
+        albumId: string;
+        lloc: string;
+        vid: string;
     }
 
 }
@@ -917,6 +907,19 @@ export namespace RemoveAlbumMember {
         requestTimeLine: RequestTimeLine;
         albumId: string;
         removeUser: Sharer;
+    }
+
+}
+
+export namespace Result {
+    export interface AlbumInfo {
+        seq: number;
+        result: number;
+        errMs: string;
+        traceId: string;
+        isFromCache: boolean;
+        requestTimeLine: RequestTimeLine;
+        album: AlbumInfo | null;
     }
 
 }
@@ -934,52 +937,53 @@ export namespace UpdateAlbumMember {
 }
 
 export declare class NodeIKernelPersonalAlbumService {
+    private constructor();
     setAlbumServiceInfo(traceId: string, attachInfo: string, desc: string): void;
-    queryAlbum(albumInfo: QueryAlbum.EnableCache.AlbumInfo): Promise<{ response: QueryAlbum.Result.AlbumInfo }>;
-    getAlbumList(ntGetAlbumListReq: NTGetAlbumListReq): Promise<{ response: AlbumListInfo }>;
-    getPhotoList(photoListReq: PhotoListReq): Promise<{ response: PhotoListInfo }>;
+    queryAlbum(albumInfo: EnableCache.AlbumInfo): Promise<{ response: Result.AlbumInfo }>;
+    getAlbumList(ntGetAlbumListReq: NTGetAlbumListReq): Promise<{ response: NTGetAlbumListRsp }>;
+    getPhotoList(photoListReq: PhotoListReq): Promise<{ response: InfoPhotosNo }>;
     getPhotoListByTimeLine(photoListByTimeLineReq: PhotoListByTimeLineReq): Promise<{ response: PhotoListByTimeLineInfo }>;
     getCommentList(commentListReq: CommentListReq): Promise<{ response: CommentListInfo }>;
-    getPhotoTab(photoTabReq: PhotoTabReq): Promise<{ response: PhotoTabInfo }>;
-    getPhotoTabByTimeLine(photoTabByTimeLineReq: PhotoTabByTimeLineReq): Promise<{ response: PhotoTabByTimeLineInfo }>;
-    getVideoTab(photoTabReq: PhotoTabReq): Promise<{ response: VideoTabInfo }>;
-    getVideoTabByTimeLine(photoTabByTimeLineReq: PhotoTabByTimeLineReq): Promise<{ response: VideoTabByTimeLineInfo }>;
-    getShareInfo(shareInfoReq: ShareInfoReq): Promise<{ response: ShareInfo }>;
+    getPhotoTab(queryTabParams: QueryTabParams): Promise<{ response: PhotoTabInfo }>;
+    getPhotoTabByTimeLine(queryTabByTimeLineParams: QueryTabByTimeLineParams): Promise<{ response: PhotoTabByTimeLineInfo }>;
+    getVideoTab(queryTabParams: QueryTabParams): Promise<{ response: VideoTabInfo }>;
+    getVideoTabByTimeLine(queryTabByTimeLineParams: QueryTabByTimeLineParams): Promise<{ response: VideoTabByTimeLineInfo }>;
+    getShareInfo(shareInfo: GetShareInfo.ShareInfo): Promise<{ response: ShareInfo }>;
     getAlbumJoinApprovalPage(albumJoinApprovalPageReq: AlbumJoinApprovalPageReq): Promise<{ response: AlbumJoinApprovalPageInfo }>;
     getAlbumInviteJoinPage(albumInviteJoinPageReq: AlbumInviteJoinPageReq): Promise<{ response: AlbumInviteJoinPageInfo }>;
-    getAlbumMemberList(albumMemberListReq: AlbumMemberListReq): Promise<{ response: AlbumMemberListInfo }>;
+    getAlbumMemberList(queryAlbumListParams: QueryAlbumListParams): Promise<{ response: AlbumMemberListInfo }>;
     getLayerTailpageRecommend(layerTailpageRecommendReq: LayerTailpageRecommendReq): Promise<{ response: LayerTailpageRecommendInfo }>;
-    getPhotosNoShootTime(photosNoShootTimeReq: PhotosNoShootTimeReq): Promise<{ response: PhotoListInfo }>;
-    getPhotosNoLocation(photosNoLocationReq: PhotosNoLocationReq): Promise<{ response: PhotoListInfo }>;
-    getAlbumTimeLineList(albumMemberListReq: AlbumMemberListReq): Promise<{ response: AlbumTimeLineListInfo }>;
-    updateAlbumListPageInfo(albumListPageInfoParam: AlbumListPageInfoParam): Promise<{ response: UpdateAlbumListPageInfoRsp }>;
-    createAlbum(albumInfo: CreateAlbum.FamilyRole.AlbumInfo): Promise<{ response: CreateAlbum.Result.AlbumInfo }>;
-    delBatchPhoto(delBatchPhotoParam: DelBatchPhotoParam): Promise<{ response: DoLikeRsp }>;
-    editAlbum(editAlbumParam: EditAlbumParam): Promise<{ response: DoLikeRsp }>;
-    deleteAlbum(albumInfo: DeleteAlbum.AlbumInfo): Promise<{ response: DoLikeRsp }>;
-    deleteAlbumMedia(albumMediaParam: AlbumMediaParam): Promise<{ response: DoLikeRsp }>;
-    setTopAlbum(topAlbumParam: TopAlbumParam): Promise<{ response: DoLikeRsp }>;
-    sortPic(sortPicParam: SortPicParam): Promise<{ response: DoLikeRsp }>;
-    moveBatchPhoto(moveBatchMediaParam: MoveBatchMediaParam): Promise<{ response: DoLikeRsp }>;
+    getPhotosNoShootTime(photosNoShootTimeReq: PhotosNoShootTimeReq): Promise<{ response: InfoPhotosNo }>;
+    getPhotosNoLocation(photosNoLocationReq: PhotosNoLocationReq): Promise<{ response: InfoPhotosNo }>;
+    getAlbumTimeLineList(queryAlbumListParams: QueryAlbumListParams): Promise<{ response: AlbumTimeLineListInfo }>;
+    updateAlbumListPageInfo(albumListPageInfo: AlbumListPageInfo): Promise<{ response: UpdateAlbumListPageInfoRsp }>;
+    createAlbum(albumInfo: FamilyRole.AlbumInfo): Promise<{ response: CreateAlbum.Result.AlbumInfo }>;
+    delBatchPhoto(delBatchPhotoParam: DelBatchPhotoParam): Promise<{ response: PersonalAlbumRsp }>;
+    editAlbum(editAlbumParam: EditAlbumParam): Promise<{ response: PersonalAlbumRsp }>;
+    deleteAlbum(albumInfo: DeleteAlbum.AlbumInfo): Promise<{ response: PersonalAlbumRsp }>;
+    deleteAlbumMedia(albumMediaParam: AlbumMediaParam): Promise<{ response: PersonalAlbumRsp }>;
+    setTopAlbum(albumParam: AlbumParam): Promise<{ response: PersonalAlbumRsp }>;
+    sortPic(sortPicParam: SortPicParam): Promise<{ response: PersonalAlbumRsp }>;
+    moveBatchPhoto(moveBatchParam: MoveBatchParam): Promise<{ response: PersonalAlbumRsp }>;
     editBatchMedia(editBatchMediaParam: EditBatchMediaParam): Promise<{ response: EditBatchMediaRsp }>;
     addComment(commentParam: AddComment.CommentParam): Promise<{ response: AddCommentRsp }>;
     addReply(replyParam: AddReply.ReplyParam): Promise<{ response: AddReplyRsp }>;
-    deleteComment(commentParam: DeleteComment.CommentParam): Promise<{ response: DoLikeRsp }>;
-    deleteReply(replyParam: DeleteReply.ReplyParam): Promise<{ response: DoLikeRsp }>;
-    doLike(doLikeParam: DoLikeParam): Promise<{ response: DoLikeRsp }>;
-    unLike(doLikeParam: DoLikeParam): Promise<{ response: DoLikeRsp }>;
+    deleteComment(commentParam: DeleteComment.CommentParam): Promise<{ response: PersonalAlbumRsp }>;
+    deleteReply(replyParam: DeleteReply.ReplyParam): Promise<{ response: PersonalAlbumRsp }>;
+    doLike(likeParam: LikeParam): Promise<{ response: PersonalAlbumRsp }>;
+    unLike(likeParam: LikeParam): Promise<{ response: PersonalAlbumRsp }>;
     addAlbumPermissions(albumPermissionsParam: AlbumPermissionsParam): Promise<{ response: AddAlbumPermissionsRsp }>;
     verifyAlbumQuestion(verifyAlbumQuestionParam: VerifyAlbumQuestionParam): Promise<{ response: VerifyAlbumQuestionRsp }>;
-    inviteCheckForLoversAlbum(topAlbumParam: TopAlbumParam): Promise<{ response: InviteCheckForLoversAlbumRsp }>;
+    inviteCheckForLoversAlbum(albumParam: AlbumParam): Promise<{ response: InviteCheckForLoversAlbumRsp }>;
     sendAlbumInvitation(albumInvitationParam: AlbumInvitationParam): Promise<{ response: SendAlbumInvitationRsp }>;
     joinShareAlbum(joinShareAlbumParam: JoinShareAlbumParam): Promise<{ response: JoinShareAlbumRsp }>;
-    respondToJoinRequest(respondToJoinRequestParam: RespondToJoinRequestParam): Promise<{ response: DoLikeRsp }>;
-    updateAlbumMember(albumMemberParam: UpdateAlbumMember.AlbumMemberParam): Promise<{ response: DoLikeRsp }>;
-    removeAlbumMember(albumMemberParam: RemoveAlbumMember.AlbumMemberParam): Promise<{ response: DoLikeRsp }>;
-    quitSharedAlbum(topAlbumParam: TopAlbumParam): Promise<{ response: DoLikeRsp }>;
-    forwardAlbumToQzone(forwardAlbumToQzoneParam: ForwardAlbumToQzoneParam): Promise<{ response: DoLikeRsp }>;
-    moveBatchMedia(moveBatchMediaParam: MoveBatchMediaParam): Promise<{ response: DoLikeRsp }>;
-    cloneBatchMedia(cloneBatchMediaParam: CloneBatchMediaParam): Promise<{ response: DoLikeRsp }>;
+    respondToJoinRequest(respondToJoinRequestParam: RespondToJoinRequestParam): Promise<{ response: PersonalAlbumRsp }>;
+    updateAlbumMember(albumMemberParam: UpdateAlbumMember.AlbumMemberParam): Promise<{ response: PersonalAlbumRsp }>;
+    removeAlbumMember(albumMemberParam: RemoveAlbumMember.AlbumMemberParam): Promise<{ response: PersonalAlbumRsp }>;
+    quitSharedAlbum(albumParam: AlbumParam): Promise<{ response: PersonalAlbumRsp }>;
+    forwardAlbumToQzone(forwardAlbumToQzoneParam: ForwardAlbumToQzoneParam): Promise<{ response: PersonalAlbumRsp }>;
+    moveBatchMedia(moveBatchParam: MoveBatchParam): Promise<{ response: PersonalAlbumRsp }>;
+    cloneBatchMedia(cloneBatchMediaParam: CloneBatchMediaParam): Promise<{ response: PersonalAlbumRsp }>;
     editTravelAlbumScence(editTravelAlbumScenceParam: EditTravelAlbumScenceParam): Promise<{ response: EditTravelAlbumScenceRsp }>;
     editShareAlbumEvent(editShareAlbumEventParam: EditShareAlbumEventParam): Promise<{ response: EditShareAlbumEventRsp }>;
 }

@@ -2,11 +2,12 @@
 
 import type { Int64String } from "../common/primitives";
 
-export interface OnResultParam {
+export interface MarkdownPlainTextResult {
     msgId: Int64String;
     content: string;
 }
 
 export declare class NodeIGetMarkdownPlainTextCallback {
-    onResult(type: number, content: string, onResultParamList: OnResultParam[]): void;
+    private constructor();
+    onResult(id: number, content: string, markdownPlainTextResultList: MarkdownPlainTextResult[]): void;
 }

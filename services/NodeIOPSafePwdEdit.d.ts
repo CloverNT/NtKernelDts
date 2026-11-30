@@ -3,20 +3,21 @@
 import type { Int64String } from "../common/primitives";
 
 export interface NodeIOPSafePwdEditListener {
-    onPwdCtrlKeyEvent(type: number): void;
+    onPwdCtrlKeyEvent(action: number): void;
 }
 
 export declare class NodeIOPSafePwdEdit {
+    constructor();
     static get(): NodeIOPSafePwdEdit;
     addOPSafePwdEditListener(opSafePwdEditListener: NodeIOPSafePwdEditListener): void;
     removeOPSafePwdEditListener(opSafePwdEditListener: NodeIOPSafePwdEditListener): void;
-    init(type: Int64String): boolean;
+    init(id: Int64String): boolean;
     LoadPwdSafeEdit(): boolean;
     GetBufPwdHashOne(): Uint8Array;
     SetFocus(focus: number): void;
     KillFocus(): void;
     SetInputPos(inputPos: number): void;
-    Softkeyborad(type: number): void;
+    Softkeyborad(id: number): void;
     ClearAllInput(): void;
     UnLoadPwdSafeEdit(): void;
     IsSupportSafeEdit(): boolean;

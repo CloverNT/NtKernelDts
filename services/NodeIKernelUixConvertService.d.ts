@@ -3,6 +3,7 @@
 import type { Int64String } from "../common/primitives";
 
 export declare class NodeIKernelUixConvertService {
-    getUid(uid: Set<Int64String>): Promise<{ uidInfo: Map<Int64String, string> }>;
-    getUin(uin: Set<string>): Promise<{ uinInfo: Map<string, Int64String> }>;
+    private constructor();
+    getUid(uinSet: Set<Int64String>): Promise<{ uidInfo: Map<Int64String, string> }>;
+    getUin(uidSet: Set<string>): Promise<{ uinInfo: Map<string, Int64String> }>;
 }

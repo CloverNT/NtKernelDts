@@ -18,14 +18,14 @@ export interface AudioContent {
 }
 
 export interface CollectionContent {
-    textContent: TextContent | null;
-    linkContent: Record<string, never> | null;
-    galleryContent: Record<string, never> | null;
-    audioContent: AudioContent | null;
-    videoContent: Record<string, never> | null;
-    fileContent: Record<string, never> | null;
-    locationContent: Record<string, never> | null;
-    richMediaContent: RichMediaContent | null;
+    textContent?: TextContent | null;
+    linkContent?: LinkContent | null;
+    galleryContent?: GalleryContent | null;
+    audioContent?: AudioContent | null;
+    videoContent?: VideoContent | null;
+    fileContent?: FileContent | null;
+    locationContent?: LocationContent | null;
+    richMediaContent?: RichMediaContent | null;
 }
 
 export interface CollectionFileShareInfo {
@@ -53,6 +53,12 @@ export interface CollectionSearchInfo {
     source: number;
 }
 
+export interface CollectionSearchList {
+    collectionItemList: CollectionItem[];
+    hasMore: boolean;
+    bottomTimeStamp: Int64String;
+}
+
 export interface CommInfo {
     bid: number;
     category: number;
@@ -66,12 +72,6 @@ export interface CommInfo {
     customGroupId: number;
     modifyTime: Int64String;
     qzoneUgcKey: string;
-}
-
-export interface CreateNewCollectionItemSuccessInfo {
-    cid: string;
-    collectTime: string;
-    share_url: string;
 }
 
 export interface CustomGroupInfo {
@@ -96,6 +96,9 @@ export interface FileCollectionMsgReq {
     fileSummary: FileSummary;
 }
 
+export interface FileContent {
+}
+
 export interface ForwardFileRsp {
     ret_code: number;
     err_msg: string;
@@ -116,7 +119,16 @@ export interface ForwardOfflineRsp {
     ret_code: number;
     ret_msg: string;
     uuid: string;
-    total_space: string;
+    total_space: Int64String;
+}
+
+export interface GalleryContent {
+}
+
+export interface LinkContent {
+}
+
+export interface LocationContent {
 }
 
 export interface ModCollectionGroupMsgReq {
@@ -157,45 +169,59 @@ export interface TextContent {
 }
 
 export interface UserInfo {
-    totalSpace: string;
-    usedSpace: string;
+    totalSpace: Int64String;
+    usedSpace: Int64String;
 }
 
-export namespace GetCollectionItemList {
-    export interface CollectionSearchInfo {
-        collectionItemList: CollectionItem[];
-        hasMore: boolean;
-        bottomTimeStamp: string;
+export interface VideoContent {
+}
+
+export namespace Cid {
+    export interface CreateNewCollectionItemSuccessInfo {
+        cid: string;
+        collectTime: Int64String;
+        share_url: string;
+    }
+
+}
+
+export namespace CommInfo {
+    export interface CreateNewCollectionItemSuccessInfo {
+        commInfo: CommInfo;
+        richMediaSummary: RichMediaSummary;
+        richMediaContent: RichMediaContent;
+        need_share_url: boolean;
     }
 
 }
 
 export interface NodeIKernelCollectionListener {
-    onDownloadCollectionFileStart(fid: string, name: string, md5: string, sha1: string): void;
-    onDownloadCollectionFileProgress(fid: string, name: string, md5: string, sha1: string, ntUid: string, collectionFileProgress: string): void;
+    onDownloadCollectionFileStart(fid: string, uid: Int64String, size: Int64String, name: string): void;
+    onDownloadCollectionFileProgress(fid: string, uid: Int64String, size: Int64String, createTime: Int64String, modifyTime: Int64String, name: string): void;
     onDownloadCollectionFileComplete(fid: string, name: string): void;
     onEditCollectionItemSuccess(collectionItem: CollectionItem, collectionContent: CollectionContent | null): void;
-    onCreateNewCollectionItemSuccess(richMediaCollectionMsgReq: RichMediaCollectionMsgReq, createNewCollectionItemSuccessInfo: CreateNewCollectionItemSuccessInfo): void;
+    onCreateNewCollectionItemSuccess(commInfoCreateNewCollectionItemSuccessInfo: CommInfo.CreateNewCollectionItemSuccessInfo, cidCreateNewCollectionItemSuccessInfo: Cid.CreateNewCollectionItemSuccessInfo): void;
 }
 
 export declare class NodeIKernelCollectionService {
+    private constructor();
     addKernelCollectionListener(kernelCollectionListener: NodeIKernelCollectionListener): void;
     removeKernelCollectionListener(kernelCollectionListener: NodeIKernelCollectionListener): void;
-    getCollectionItemList(collectionSearchInfo: CollectionSearchInfo): Promise<{ errCode: number; errMsg: string; collectionSearchList: GetCollectionItemList.CollectionSearchInfo }>;
-    getCollectionContent(name: string, collectionType: CollectionType, createTime: Int64String, modifyTime: Int64String, hasMore: boolean): Promise<{ errCode: number; errMsg: string; contentInfo: CollectionContent | null }>;
+    getCollectionItemList(collectionSearchInfo: CollectionSearchInfo): Promise<{ errCode: number; errMsg: string; collectionSearchList: CollectionSearchList }>;
+    getCollectionContent(cid: string, collectionType: CollectionType, createTime: Int64String, modifyTime: Int64String, flag: boolean): Promise<{ errCode: number; errMsg: string; contentInfo: CollectionContent | null }>;
     getCollectionCustomGroupList(): Promise<{ errCode: number; errMsg: string; customGroupInfoList: CustomGroupInfo[] }>;
     getCollectionUserInfo(): Promise<{ errCode: number; errMsg: string; userInfo: UserInfo }>;
-    searchCollectionItemList(collectionItemList: string, collectionSearchInfo: CollectionSearchInfo): Promise<{ errCode: number; errMsg: string; collectionSearchList: GetCollectionItemList.CollectionSearchInfo }>;
-    searchCollectionItemListV2(collectionItemListV2: string, collectionSearchInfo: CollectionSearchInfo): Promise<{ errCode: number; errMsg: string; collectionSearchList: GetCollectionItemList.CollectionSearchInfo }>;
+    searchCollectionItemList(cid: string, collectionSearchInfo: CollectionSearchInfo): Promise<{ errCode: number; errMsg: string; collectionSearchList: CollectionSearchList }>;
+    searchCollectionItemListV2(cid: string, collectionSearchInfo: CollectionSearchInfo): Promise<{ errCode: number; errMsg: string; collectionSearchList: CollectionSearchList }>;
     addMsgToCollection(contact: Contact, msgIds: Int64String[]): Promise<{ errCode: number; errMsg: string }>;
     addLocalPicCollection(uri: string): Promise<{ result: number; errMsg: string }>;
     collectionArkShare(fid: string): Promise<{ errCode: number; errMsg: string; ark: string }>;
     collectionFileForward(collectionFileForwardType: CollectionFileForwardType, fid: string, collectionFileShareInfo: CollectionFileShareInfo): Promise<{ errCode: number; errMsg: string; forwardFileRsp: ForwardFileRsp | null }>;
     downloadCollectionFile(fid: string, uid: Int64String, collectionFileInfo: CollectionFileInfo, name: string): Promise<{ errCode: number; errMsg: string; downloadId: string; finalPath: string; isExist: boolean }>;
-    downloadCollectionFileThumbPic(uri: string, collectionFileThumbPic: Int64String, collectionFileInfo: CollectionFileInfo, collectionDownloadFormat: CollectionDownloadFormat): Promise<{ errCode: number; errMsg: string; finalPath: string; isExist: boolean }>;
-    downloadCollectionPic(uri: string, collectionPic: Int64String, collectionPicInfo: CollectionPicInfo): Promise<{ errCode: number; errMsg: string; finalPath: string; isExist: boolean }>;
+    downloadCollectionFileThumbPic(uri: string, createTime: Int64String, collectionFileInfo: CollectionFileInfo, collectionDownloadFormat: CollectionDownloadFormat): Promise<{ errCode: number; errMsg: string; finalPath: string; isExist: boolean }>;
+    downloadCollectionPic(uri: string, createTime: Int64String, collectionPicInfo: CollectionPicInfo): Promise<{ errCode: number; errMsg: string; finalPath: string; isExist: boolean }>;
     cancelDownloadCollectionFile(fid: string): Promise<{ errCode: number; errMsg: string }>;
-    setTopCollection(name: string, hasMore: boolean): void;
+    setTopCollection(topCollection: string, enable: boolean): void;
     deleteCollectionItemList(collectionItemList: string[]): Promise<{ errCode: number; errMsg: string; resultList: number[] }>;
     setFileSavePath(cid: string, fid: string, path: string): Promise<{ result: number; errMsg: string }>;
     editCollectionItem(collectionItem: CollectionItem, collectionContent: CollectionContent | null): Promise<{ result: number; errMsg: string }>;

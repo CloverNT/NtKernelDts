@@ -3,37 +3,37 @@
 import type { Int64String } from "../common/primitives";
 
 export interface EmailInfo {
-    totalSize: string;
-    usedSize: string;
+    totalSize: Int64String;
+    usedSize: Int64String;
     unread: number;
     newmail: number;
-    folderlist: Folderlist;
+    folderlist: FolderList;
     status: number;
     isNewLogin: number;
-    newmaillist: Newmaillist[];
+    newmaillist: NewMailList[];
     nextInterval: number;
 }
 
-export interface F {
+export interface FolderList {
+    desc: string;
+    title: string;
+    f: FolderlistF[];
+}
+
+export interface FolderlistF {
     n: string;
     nc: number;
 }
 
-export interface Folderlist {
-    desc: string;
-    title: string;
-    f: F[];
-}
-
-export interface NewMailInfoInfo {
-    uin: string;
+export interface NewMailInfo {
+    uin: Int64String;
     id: string;
     type: number;
     mailboxId: number;
     senderInfo: string;
     senderName: string;
     senderEmail: string;
-    senderTime: string;
+    senderTime: Int64String;
     senderZone: number;
     recverEmail: string;
     size: number;
@@ -46,15 +46,15 @@ export interface NewMailInfoInfo {
     readurlbycode: string;
 }
 
-export interface Newmaillist {
-    uin: string;
+export interface NewMailList {
+    uin: Int64String;
     id: string;
     type: number;
     mailboxid: number;
     senderinfo: string;
     sendername: string;
     senderemail: string;
-    sendertime: string;
+    sendertime: Int64String;
     senderzone: number;
     recveremail: string;
     size: number;
@@ -68,13 +68,14 @@ export interface Newmaillist {
 }
 
 export interface NodeIQQEmailListener {
-    onNewMailInfo(newMailInfoInfo: NewMailInfoInfo): void;
+    onNewMailInfo(newMailInfo: NewMailInfo): void;
 }
 
 export declare class NodeIQQEmailService {
-    addKernelShareListener(qqEmailListener: NodeIQQEmailListener): string;
+    private constructor();
+    addKernelShareListener(qqEmailListener: NodeIQQEmailListener): Int64String;
     removeKernelShareListener(id: Int64String): void;
-    getEmailInfo(type: Int64String, title: string): Promise<{ result: number; email_info: EmailInfo }>;
-    deleteEmail(type: Int64String, title: string, titleList: string[]): void;
-    markEmailNotified(type: Int64String, title: string, titleList: string[]): void;
+    getEmailInfo(id: Int64String, title: string): Promise<{ result: number; email_info: EmailInfo }>;
+    deleteEmail(id: Int64String, title: string, titleList: string[]): void;
+    markEmailNotified(id: Int64String, title: string, titleList: string[]): void;
 }

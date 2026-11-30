@@ -3,7 +3,7 @@
 export * from "./common/primitives";
 export * from "./common/enums";
 export * from "./common/shared-models";
-export type { AdInfo, AiCommentSummary, At, AtContent, BriefTagInfo, BusinessParam, Cache, Callback, CardContent, ChannelContent, ChannelShareInfo, ChannelSign, ChannelStatus, ChannelTopInfo, ChannelUserInfo, ClientIdentityBytes, ContentFeedTopic, ContentRecommendHotLive, ContentRecommendLive, ContentRecommendSchema, ContentRecommendSelectedGuild, ContentRecommendVoice, ContentWithStyle, Count, CountInfo, Cover, CustomFace, Emoji, EmojiReaction, EmotionReaction, Extra, FeedList, FeedRiskInfo, FeedStat, GProChannel, GProDirectMsgSession, GProDoPreferForFeedRsp, GProEssenceInfo, GProGetManageAgentInfoRequest, GProLocation, GProMediaLogicGetGuildFileQuotaReq, GProScheduleInfo, GProStDelFeedReq, GProUnreadCntInfo, GiftInfo, GroupContent, GroupGuild, GroupGuildEvent, GuessSearchWord, H5kuikly, HotEventFeedV2, HotEventFeedV3, HotEventV2, HotLive, Image, IndexItem, InteractionConfig, JumpInfo, LatestInteraction, MarketFace, Meta, Msg, NameIcon, Navigation, NodeInfo, OneToOne, Opinfo, OptInfo, OtherJumpAddress, Paragraph, PatternId, Permission, Poi, PoiInfo, Poster, RecomInfo, RecommendAskWord, RecommendCard, Reply, Robot, SelectedGuild, Share, ShareAttaData, ShareQzoneInfo, Sign, SourceData, StSysMsg, Sticker, StreamInfo, SysMsgGroup, TagInfo, Tags, Tail, TencentDocsContent, Text, ThirdBar, ThirdPlatform, ThumbImage, TimeDisplayInfo, TopInfo, Topic, TopicContent, TotalCollect, TotalLike, TotalPrefer, TransVideo, Url, UrlContent, UserTag, VecImageUrl, VecVideoUrl, VisitorInfo, VoiceLiveInfo, WeixinOffcialAccountsContent } from "./common/gpro-models";
+export type { AdInfo, AiCommentSummary, AtContent, BriefTagInfos, BusinessParam, Cache, CardContent, ChannelContent, ChannelInfo, ChannelShareInfo, ChannelSign, ChannelStatus, ChannelTopInfo, ChannelUserInfo, ClientIdentityBytes, ContentFeedTopic, ContentRecommendHotLive, ContentRecommendLive, ContentRecommendSchema, ContentRecommendSelectedGuild, ContentRecommendVoice, ContentWithStyle, Count, CountInfo, CustomFace, DirectSessionInfo, DoFeedPreferRsp, DynamicPageRecommendRsp, Emoji, EmojiContent, EmojiReaction, EmotionReaction, ExposeCallback, FeedList, FeedMeta, FeedRiskInfo, FeedService, FeedStat, GProChannel, GProDirectMsgSession, GProEssenceInfo, GProGuild, GProGuildInfo, GProLocation, GProScheduleInfo, GProUnreadCntInfo, GiftInfo, GroupContent, GroupGuild, GroupGuildEvent, GuessSearchWord, GuildInteractiveNotificationItem, H5kuikly, HasCard, HotEventFeed, HotEventFeedV2, HotEventFeedV3, HotEventV2, HotLive, IndexItem, InfoType, InteractionConfig, InteractiveComponent, JumpInfo, JumpSchemaUrl, LatestInteraction, MarketFace, Msg, Navigation, NavigationData, OneToOne, OptInfo, OtherJumpAddress, Paragraph, ParagraphElem, ParagraphElemAt, PlayUrl, Poi, PoiInfo, Poster, RecomInfo, RecommendAskWord, RecommendCard, RecommendExtra, Reply, RichContents, SelectedGuild, Share, ShareAttaData, ShareQzoneInfo, Sign, SourceData, StSysMsg, Sticker, StreamInfo, SysMsgGroup, TagInfos, Tail, TencentDocsContent, Text, ThirdBar, ThirdPlatform, ThirdShareInfo, ThirdVideoInfo, ThumbImage, TimeDisplayInfo, TinyidNick, TopInfo, Topic, TopicContent, TotalCollect, TotalLike, TotalPrefer, TransVideos, UrlContent, UserTag, VecImageUrl, VecVideoUrl, VisitorInfo, VoiceLiveInfo, WeixinOffcialAccountsContent } from "./common/gpro-models";
 export * as GPro from "./common/gpro-models";
 export * from "./listeners/shared-listeners";
 
@@ -95,7 +95,7 @@ export * as EmojiService from "./services/NodeIKernelEmojiService";
 import { NodeIKernelFeedService } from "./services/NodeIKernelFeedService";
 export { NodeIKernelFeedService };
 export type { NodeIKernelFeedListener } from "./services/NodeIKernelFeedService";
-export * as FeedService from "./services/NodeIKernelFeedService";
+export * as FeedServiceModule from "./services/NodeIKernelFeedService";
 import { NodeIKernelFileAssistantService } from "./services/NodeIKernelFileAssistantService";
 export { NodeIKernelFileAssistantService };
 export type { NodeIKernelFileAssistantListener } from "./services/NodeIKernelFileAssistantService";
@@ -335,7 +335,7 @@ export { NodeIKernelWiFiPhotoGetAlbumListCallback };
 export * as WiFiPhotoGetAlbumListCallback from "./services/NodeIKernelWiFiPhotoGetAlbumListCallback";
 import { NodeIKernelWiFiPhotoGetAllPhotoSimpleInfoCallback } from "./services/NodeIKernelWiFiPhotoGetAllPhotoSimpleInfoCallback";
 export { NodeIKernelWiFiPhotoGetAllPhotoSimpleInfoCallback };
-export * as WiFiPhotoGetAllPhotoSimpleInfoCallbackModule from "./services/NodeIKernelWiFiPhotoGetAllPhotoSimpleInfoCallback";
+export * as WiFiPhotoGetAllPhotoSimpleInfoCallback from "./services/NodeIKernelWiFiPhotoGetAllPhotoSimpleInfoCallback";
 import { NodeIKernelWiFiPhotoGetPhotoCallback } from "./services/NodeIKernelWiFiPhotoGetPhotoCallback";
 export { NodeIKernelWiFiPhotoGetPhotoCallback };
 export * as WiFiPhotoGetPhotoCallback from "./services/NodeIKernelWiFiPhotoGetPhotoCallback";

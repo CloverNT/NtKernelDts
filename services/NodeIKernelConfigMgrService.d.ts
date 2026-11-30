@@ -2,7 +2,7 @@
 
 import type { Int64String } from "../common/primitives";
 
-export interface ConfigMgrInfo {
+export interface ConfigContentItem {
     task_id: number;
     content: string;
 }
@@ -19,9 +19,10 @@ export interface NodeIKernelConfigMgrListener {
 }
 
 export declare class NodeIKernelConfigMgrService {
-    addKernelConfigMgrListener(kernelConfigMgrListener: NodeIKernelConfigMgrListener): string;
+    private constructor();
+    addKernelConfigMgrListener(kernelConfigMgrListener: NodeIKernelConfigMgrListener): Int64String;
     removeKernelConfigMgrListener(id: Int64String): void;
-    getConfigMgrInfo(type: number): Promise<{ result: number; errMsg: string; configContentItems: ConfigMgrInfo[] }>;
+    getConfigMgrInfo(type: number): Promise<{ result: number; errMsg: string; configContentItems: ConfigContentItem[] }>;
     getVoiceChannelMaxPeopleCount(): Promise<{ result: number; errMsg: string; maxPeopleCount: number }>;
     getConfigMgrInfoTaskId(type: number, taskId: number): Promise<{ result: number; errMsg: string; content: string }>;
     updateConfigMgrInfoTaskId(type: number, taskId: number): Promise<{ result: number; errMsg: string; content: string }>;

@@ -3,17 +3,17 @@
 import type { Int64String } from "../common/primitives";
 
 export interface C2cMsg {
-    msgSeq: number | null;
-    msgTime: number | null;
-    msgRandom: number | null;
+    msgSeq?: number | null;
+    msgTime?: number | null;
+    msgRandom?: number | null;
 }
 
 export interface GroupMsg {
-    msgSeq: number | null;
+    msgSeq?: number | null;
 }
 
 export interface LocalMsg {
-    localResId: string | null;
+    localResId?: string | null;
 }
 
 export interface TipOffReq {
@@ -34,17 +34,17 @@ export interface TipOffReq {
 
 export interface TipOffRsp {
     type: number | null;
-    destUin: string | null;
+    destUin: Int64String | null;
     destUid: string | null;
-    groupCode: string | null;
+    groupCode: Int64String | null;
     c2cMsgs: C2cMsg[] | null;
     groupMsgs: GroupMsg[] | null;
     resId: string | null;
     c2cType: number | null;
     serviceType: number | null;
     localMsg: LocalMsg | null;
-    guildId: string | null;
-    channelId: string | null;
+    guildId: Int64String | null;
+    channelId: Int64String | null;
     guildMsgs: GroupMsg[] | null;
 }
 
@@ -52,10 +52,11 @@ export interface NodeIKernelTipOffListener {
 }
 
 export declare class NodeIKernelTipOffService {
-    addKernelTipOffListener(kernelTipOffListener: NodeIKernelTipOffListener): string;
+    private constructor();
+    addKernelTipOffListener(kernelTipOffListener: NodeIKernelTipOffListener): Int64String;
     removeKernelTipOffListener(id: Int64String): void;
     tipOffMsgs(tipOffReq: TipOffReq | null): Promise<{ result: number; errMsg: string; rsp: TipOffRsp | null }>;
-    encodeUinAesInfo(type: Int64String, sig: string): string;
-    getPskey(sigList: string[], status: boolean): Promise<{ result: number; errMsg: string; domainPskeyMap: Map<string, string> }>;
-    tipOffSendJsData(destUid: string, name: Uint8Array): Promise<{ data: string }>;
+    encodeUinAesInfo(uin: Int64String, uid: string): string;
+    getPskey(sigList: string[], flag: boolean): Promise<{ result: number; errMsg: string; domainPskeyMap: Map<string, string> }>;
+    tipOffSendJsData(destUid: string, content: Uint8Array): Promise<{ data: string }>;
 }

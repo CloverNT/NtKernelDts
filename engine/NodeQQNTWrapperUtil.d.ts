@@ -2,7 +2,7 @@
 
 import type { ChatType, SendStatus } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { BaseEmojiPathByIdsReq, BaseEmojiPathInfo, CompareC2cMsgOrderParam, FriendParam, RecentContactInfo, SupportSize, ThumbConfig, TopLeft, UnregisterInfo } from "../common/shared-models";
+import type { BaseEmojiPathByIds, BaseEmojiPathInfo, CompareC2cMsgOrderParam, RecentContactInfo, RobotAddFriendRequest, SupportSize, ThumbConfigInfo, TopLeft, UnregisterInfo } from "../common/shared-models";
 import type { NodeISpan } from "./NodeISpan";
 
 export interface AppMainWindowBoundsInfo {
@@ -11,7 +11,7 @@ export interface AppMainWindowBoundsInfo {
     y: number;
     width: number;
     height: number;
-    windowId: string;
+    windowId: Int64String;
     pid: number;
 }
 
@@ -36,31 +36,28 @@ export interface OidbRspInfo {
     respData: Uint8Array;
 }
 
-export namespace FindSourceOfReplyMsgFrom {
-    namespace ClientSeq {
-        export interface FindSourceOfReplyMsgFromParam {
-            msgId: Int64String;
-            chatType: ChatType;
-            msgSeq: Int64String;
-            msgTime: number;
-            clientSeq: Int64String;
-            sendType: number;
-            sendStatus: SendStatus;
-        }
-
+export namespace ClientSeq {
+    export interface FindSourceOfReplyMsgFromParam {
+        msgId: Int64String;
+        chatType: ChatType;
+        msgSeq: Int64String;
+        msgTime: number;
+        clientSeq: Int64String;
+        sendType: number;
+        sendStatus: SendStatus;
     }
 
-    namespace ReplyMsgSeq {
-        export interface FindSourceOfReplyMsgFromParam {
-            msgId: Int64String;
-            chatType: ChatType;
-            msgSeq: Int64String;
-            msgTime: number;
-            replyMsgSeq: Int64String;
-            replyMsgTime: number;
-            replyClientSeq: Int64String;
-        }
+}
 
+export namespace ReplyMsgSeq {
+    export interface FindSourceOfReplyMsgFromParam {
+        msgId: Int64String;
+        chatType: ChatType;
+        msgSeq: Int64String;
+        msgTime: number;
+        replyMsgSeq: Int64String;
+        replyMsgTime: number;
+        replyClientSeq: Int64String;
     }
 
 }
@@ -77,80 +74,81 @@ export interface NodeFileDragEventListener {
     onDragExited(): void;
     onDragDropped(): void;
     onDragRawData(dragRawDataList: string[]): void;
-    onDragDetailData(dragDetailData: string): void;
+    onDragDetailData(id: string): void;
 }
 
 export declare class NodeQQNTWrapperUtil {
-    static getSsoCmdOfOidbReq(type: number, result: number): string;
-    static getSsoBufferOfOidbReq(type: number, result: number, name: Uint8Array): Uint8Array;
-    static getOidbRspInfo(oidbRspInfo: Uint8Array): OidbRspInfo;
-    static getFileSize(id: string): string;
-    static genFileMd5Buf(id: string): Uint8Array;
-    static genFileMd5Hex(id: string): string;
-    static genFileShaBuf(id: string): Uint8Array;
-    static genFileCumulateSha1(id: string): Uint8Array[];
-    static genFileShaHex(id: string): string;
-    static fileIsExist(id: string): boolean;
+    private constructor();
+    static getSsoCmdOfOidbReq(type: number, id: number): string;
+    static getSsoBufferOfOidbReq(type: number, id: number, content: Uint8Array): Uint8Array;
+    static getOidbRspInfo(content: Uint8Array): OidbRspInfo;
+    static getFileSize(filePath: string): Int64String;
+    static genFileMd5Buf(filePath: string): Uint8Array;
+    static genFileMd5Hex(filePath: string): string;
+    static genFileShaBuf(filePath: string): Uint8Array;
+    static genFileCumulateSha1(filePath: string): Uint8Array[];
+    static genFileShaHex(filePath: string): string;
+    static fileIsExist(filePath: string): boolean;
     static startTrace(trace: string): NodeISpan;
-    static copyFile(id: string, peerName: string): boolean;
-    static genFileShaAndMd5Hex(id: string, type: number): Map<number, string>;
-    static setTraceInfo(authInfo: FriendParam.AuthInfo): boolean;
+    static copyFile(srcPath: string, dstPath: string): boolean;
+    static genFileShaAndMd5Hex(filePath: string, type: number): Map<number, string>;
+    static setTraceInfo(authInfo: RobotAddFriendRequest.AuthInfo): boolean;
     static encodeOffLine(unregisterInfo: UnregisterInfo): Uint8Array;
     static decodeOffLine(offLine: Uint8Array): DecodeOffLineRsp;
-    static DecoderRecentInfo(name: Uint8Array): RecentContactInfo[];
-    static GetBaseEmojiPathByIds(baseEmojiPathByIdsReqList: BaseEmojiPathByIdsReq[]): Map<string, BaseEmojiPathInfo>;
-    static SetMobileBaseEmojiPath(emojiId: string, mobileBaseEmojiPath: string): string;
+    static DecoderRecentInfo(content: Uint8Array): RecentContactInfo[];
+    static GetBaseEmojiPathByIds(baseEmojiPathByIds: BaseEmojiPathByIds[]): Map<string, BaseEmojiPathInfo>;
+    static SetMobileBaseEmojiPath(emojiId: string, path: string): string;
     static GetMobileBaseEmojiPath(): string;
-    static getPinyin(id: string, status: boolean): string[];
-    static getPinyinExt(id: string, status: boolean): string[];
-    static matchInPinyin(idList: string[], id: string): boolean;
+    static getPinyin(text: string, flag: boolean): string[];
+    static getPinyinExt(text: string, flag: boolean): string[];
+    static matchInPinyin(wordList: string[], text: string): boolean;
     static makeDirByPath(path: string): boolean;
     static emptyWorkingSet(workingSet: number): void;
-    static runProcess(id: string, status: boolean): number;
-    static runProcessArgs(id: string, idList: string[], status: boolean): number;
-    static calcThumbSize(type: number, result: number, thumbConfig: ThumbConfig | null): CalcThumbSizeRsp;
-    static fullWordToHalfWord(id: string): string;
+    static runProcess(exePath: string, flag: boolean): number;
+    static runProcessArgs(exePath: string, args: string[], flag: boolean): number;
+    static calcThumbSize(scaleWidth: number, scaleHeight: number, thumbConfigInfo: ThumbConfigInfo | null): CalcThumbSizeRsp;
+    static fullWordToHalfWord(text: string): string;
     static getNTUserDataInfoConfig(): string;
-    static pathIsReadableAndWriteable(id: string, type: number): number;
+    static pathIsReadableAndWriteable(path: string, type: number): number;
     static resetUserDataSavePathToDocument(): void;
     static getSoBuildInfo(): string;
-    static registerCountInstruments(id: string, type: Set<string>, result: number, status: number): boolean;
-    static registerValueInstruments(id: string, type: Set<string>, result: number, status: number): boolean;
-    static registerValueInstrumentsWithBoundary(id: string, type: Set<string>, typeList: number[], y: number, boundary: number): boolean;
-    static reportCountIndicators(id: string, extInfo: Map<string, string>, peerName: string, type: number, status: boolean): boolean;
-    static reportValueIndicators(id: string, extInfo: Map<string, string>, peerName: string, type: number, status: boolean): boolean;
+    static registerCountInstruments(id: string, keySet: Set<string>, type: number, status: number): boolean;
+    static registerValueInstruments(id: string, keySet: Set<string>, type: number, status: number): boolean;
+    static registerValueInstrumentsWithBoundary(id: string, keySet: Set<string>, boundary: number[], type: number, status: number): boolean;
+    static reportCountIndicators(id: string, extInfo: Map<string, string>, uid: string, type: number, flag: boolean): boolean;
+    static reportValueIndicators(id: string, extInfo: Map<string, string>, uid: string, type: number, flag: boolean): boolean;
     static askForFullDiskAccess(): void;
     static getFullDiskAuthStatus(): boolean;
     static getHomePath(): string;
     static getAccessibilityAuthStatus(): boolean;
-    static getAppMainWindowBounds(windowId: string): AppMainWindowBoundsInfo;
-    static startListenAppMainWindowBounds(windowId: string, x: number, appMainWindowBoundsListener: NodeAppMainWindowBoundsListener): void;
+    static getAppMainWindowBounds(id: string): AppMainWindowBoundsInfo;
+    static startListenAppMainWindowBounds(listenAppMainWindowBounds: string, width: number, appMainWindowBoundsListener: NodeAppMainWindowBoundsListener): void;
     static stopListenAppMainWindowBounds(): void;
     static getSecurityScopedBookmarkData(token: string): string;
-    static stopAccessingSecurityScopedResource(accessingSecurityScopedResourceList: string[]): void;
-    static createThumbnailImage(id: string, peerName: string, peerUid: string, supportSize: SupportSize | null, peerUin: string | null, type: number | null): Promise<{ result: number; errMsg: string }>;
-    static setCreateThumbailSupportedFileExtensions(id: string, idList: string[]): void;
+    static stopAccessingSecurityScopedResource(idList: string[]): void;
+    static createThumbnailImage(id: string, uid: string, uin: string, supportSize: SupportSize | null, name: string | null, width: number | null): Promise<{ result: number; errMsg: string }>;
+    static setCreateThumbailSupportedFileExtensions(filePath: string, filePathList: string[]): void;
     static startListenFileDragEvent(fileDragEventListener: NodeFileDragEventListener): void;
     static ignoreNextDragEvent(): void;
     static stopListenFileDragEvent(): void;
     static startDebugFileDropNativeWindow(): void;
     static setFileDropWindowNativeWindowHandle(fileDropWindowNativeWindowHandle: Uint8Array): void;
     static updateFileDropWindowFrame(): void;
-    static setFileDropNativeWindowHide(fileDropNativeWindowHide: boolean): void;
-    static calculateDirectoryTotalSize(directoryTotalSize: string): Promise<{ result: number; jsonData: string; errMsg: string }>;
+    static setFileDropNativeWindowHide(enable: boolean): void;
+    static calculateDirectoryTotalSize(dirPath: string): Promise<{ result: number; jsonData: string; errMsg: string }>;
     static stopAllDirectoryTotalSizeCaculation(): void;
-    static checkNewUserDataSaveDirAvailable(uid: string): Promise<{ result: number; errMsg: string }>;
-    static copyUserData(uid: string, userData: string): Promise<{ result: number; errMsg: string }>;
-    static setUserDataSaveDirectory(uid: string): Promise<{ result: number; errMsg: string }>;
+    static checkNewUserDataSaveDirAvailable(dirPath: string): Promise<{ result: number; errMsg: string }>;
+    static copyUserData(srcDir: string, dstDir: string): Promise<{ result: number; errMsg: string }>;
+    static setUserDataSaveDirectory(dirPath: string): Promise<{ result: number; errMsg: string }>;
     static hasOtherRunningQQProcess(): boolean;
-    static quitAllRunningQQProcess(status: boolean): Promise<{ result: number; errMsg: string }>;
+    static quitAllRunningQQProcess(flag: boolean): Promise<{ result: number; errMsg: string }>;
     static checkNvidiaConfig(): Promise<{ result: number; errMsg: string }>;
     static repairNvidiaConfig(): Promise<{ result: number; errMsg: string }>;
     static checkAndRepairNvidiaConfig(): Promise<{ result: number; errMsg: string }>;
     static getNvidiaDriverVersion(): Promise<{ result: number; errMsg: string }>;
     static deletePath(path: string): Promise<{ result: number; errMsg: string }>;
     static getFuzzyStr(id: string, type: number): string;
-    static findSourceOfReplyMsgFrom(findSourceOfReplyMsgFromParamList: FindSourceOfReplyMsgFrom.ClientSeq.FindSourceOfReplyMsgFromParam[], findSourceOfReplyMsgFromParam: FindSourceOfReplyMsgFrom.ReplyMsgSeq.FindSourceOfReplyMsgFromParam): string;
-    static compareC2cMsgOrder(compareC2cMsgOrderParam1: CompareC2cMsgOrderParam, compareC2cMsgOrderParam2: CompareC2cMsgOrderParam): string;
-    static compareGroupMsgOrder(compareC2cMsgOrderParam1: CompareC2cMsgOrderParam, compareC2cMsgOrderParam2: CompareC2cMsgOrderParam): string;
+    static findSourceOfReplyMsgFrom(clientSeqFindSourceOfReplyMsgFromParamList: ClientSeq.FindSourceOfReplyMsgFromParam[], replyMsgSeqFindSourceOfReplyMsgFromParam: ReplyMsgSeq.FindSourceOfReplyMsgFromParam): Int64String;
+    static compareC2cMsgOrder(firstMsg: CompareC2cMsgOrderParam, secondMsg: CompareC2cMsgOrderParam): Int64String;
+    static compareGroupMsgOrder(firstMsg: CompareC2cMsgOrderParam, secondMsg: CompareC2cMsgOrderParam): Int64String;
 }

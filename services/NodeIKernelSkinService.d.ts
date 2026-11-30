@@ -4,7 +4,7 @@ import type { Int64String } from "../common/primitives";
 
 export interface AioInfo {
     color: number[];
-    texture: Texture | null;
+    texture?: Texture | null;
 }
 
 export interface BubbleInfo {
@@ -63,7 +63,7 @@ export interface Texture {
 
 export interface ThemeInfo {
     primaryColor: number[];
-    aioInfo: AioInfo | null;
+    aioInfo?: AioInfo | null;
     bubbleInfo: BubbleInfo;
 }
 
@@ -74,7 +74,7 @@ export interface TokenColor {
 
 export namespace GetThemeHistory {
     export interface ThemeInfo {
-        time: string;
+        time: Int64String;
         platform: number;
         themeInfo: ThemeInfo;
     }
@@ -87,7 +87,8 @@ export interface NodeIKernelSkinListener {
 }
 
 export declare class NodeIKernelSkinService {
-    addKernelSkinListener(kernelSkinListener: NodeIKernelSkinListener): string;
+    private constructor();
+    addKernelSkinListener(kernelSkinListener: NodeIKernelSkinListener): Int64String;
     removeKernelSkinListener(id: Int64String): void;
     getSystemThemeList(): Promise<{ systemThemeInfoList: SystemThemeInfo[] }>;
     getSystemThemePackageList(): Promise<{ systemThemePackageList: SystemThemePackage[] }>;
@@ -96,9 +97,9 @@ export declare class NodeIKernelSkinService {
     setThemeInfo(platform: number, templateThemeInfo: TemplateThemeInfo | null, themeInfo: ThemeInfo | null): Promise<{ result: number; errMsg: string }>;
     getThemeInfo(): Promise<{ result: number; errMsg: string }>;
     getThemeHistory(): Promise<{ themeList: GetThemeHistory.ThemeInfo[] }>;
-    previewTheme(total: number, templateThemeInfo: TemplateThemeInfo | null, themeInfo: ThemeInfo | null): Promise<{ tokenMap: Map<string, TokenColor> }>;
+    previewTheme(themeId: number, templateThemeInfo: TemplateThemeInfo | null, themeInfo: ThemeInfo | null): Promise<{ tokenMap: Map<string, TokenColor> }>;
     getThemeInfoFromImage(image: string): Promise<{ result: number; themeInfo: ThemeInfo | null }>;
     uploadImage(imagePath: string): Promise<{ result: number; url: string }>;
-    getRecommendAIOColor(cardType: number, recommendAioColor: number): number[];
-    getRecommendBubbleColor(platform: number, type: number): number[];
+    getRecommendAIOColor(cardType: number, platform: number): number[];
+    getRecommendBubbleColor(platform: number, id: number): number[];
 }

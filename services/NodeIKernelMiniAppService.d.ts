@@ -4,12 +4,13 @@ import type { ResourceType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
 
 export interface NodeIKernelMiniAppListener {
-    onRefreshMiniAppModule(appID: number): void;
-    onRefreshWXAuth(type: string, status: number): void;
+    onRefreshMiniAppModule(resourceType: ResourceType): void;
+    onRefreshWXAuth(wxAuth: string, resourceType: ResourceType): void;
 }
 
 export declare class NodeIKernelMiniAppService {
-    addKernelMiniAppListener(kernelMiniAppListener: NodeIKernelMiniAppListener): string;
+    private constructor();
+    addKernelMiniAppListener(kernelMiniAppListener: NodeIKernelMiniAppListener): Int64String;
     removeKernelMiniAppListener(id: Int64String): void;
     queryResourceAvailability(resourceType: ResourceType, id: string): Promise<{ availability: number }>;
     isAppidInWhitelist(id: string): Promise<{ result: boolean }>;

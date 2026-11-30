@@ -3,7 +3,7 @@
 import type { Int64String } from "../common/primitives";
 
 export interface StartDownloadRsp {
-    bid: string;
+    bid: Int64String;
     scid: string;
     errorCode: number;
     httpCode: number;
@@ -12,18 +12,19 @@ export interface StartDownloadRsp {
 }
 
 export interface NodeIKernelVasSystemUpdateListener {
-    onMaterialChangedByPush(materialChangedByPush: number, push: string): void;
+    onMaterialChangedByPush(push: number, md5: string): void;
 }
 
 export declare class NodeIKernelVasSystemUpdateService {
+    private constructor();
     Init(): void;
     Destroy(): void;
-    isExist(exist: string): boolean;
+    isExist(id: string): boolean;
     startDownload(download: string): Promise<{ info: StartDownloadRsp }>;
-    getResPath(bid: string): string;
-    isExistByBid(errorCode: number, from: string, bid: boolean): boolean;
-    startDownloadByBid(errorCode: number, from: string, status: boolean, bid: boolean): Promise<{ info: StartDownloadRsp }>;
-    getResPathByBid(type: number, bid: string): string;
-    addKernelVasSystemUpdateListener(kernelVasSystemUpdateListener: NodeIKernelVasSystemUpdateListener): string;
+    getResPath(path: string): string;
+    isExistByBid(bid: number, id: string, flag: boolean): boolean;
+    startDownloadByBid(bid: number, id: string, flag: boolean, filter: boolean): Promise<{ info: StartDownloadRsp }>;
+    getResPathByBid(bid: number, path: string): string;
+    addKernelVasSystemUpdateListener(kernelVasSystemUpdateListener: NodeIKernelVasSystemUpdateListener): Int64String;
     removeKernelVasSystemUpdateListener(id: Int64String): void;
 }

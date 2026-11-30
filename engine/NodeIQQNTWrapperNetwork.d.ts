@@ -3,14 +3,15 @@
 import type { Int64String } from "../common/primitives";
 
 export interface NodeIQQNTWrapperNetworkListener {
-    onNetworkStatusChanged(resultCode: number, extSourceType: number): void;
+    onNetworkStatusChanged(resultCode: number, networkStatus: number): void;
 }
 
 export declare class NodeIQQNTWrapperNetwork {
+    constructor();
     static openNetworkService(): NodeIQQNTWrapperNetwork;
     startGetNetworkStatus(): boolean;
     stopGetNetworkStatus(): void;
     getNetworkStatus(): number;
-    addNetworkServiceListener(qqntWrapperNetworkListener: NodeIQQNTWrapperNetworkListener): string;
+    addNetworkServiceListener(qqntWrapperNetworkListener: NodeIQQNTWrapperNetworkListener): Int64String;
     removedNetworkServiceListener(id: Int64String): void;
 }
