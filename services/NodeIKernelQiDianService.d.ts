@@ -21,8 +21,8 @@ export interface WpaCorpInfoRsp {
 }
 
 export interface WpaSignReqBody {
-    wapType: number;
-    sigT: string;
+    wapType?: number;
+    sigT?: string;
     assignId: Int64String;
     uin: Int64String;
     mainUin: Int64String;
@@ -47,7 +47,7 @@ export declare class NodeIKernelQiDianService {
     removeKernelQiDianListener(id: Int64String): void;
     requestWpaSigT(wpaSignReqBody: WpaSignReqBody, flag: boolean): Promise<{ result: number; rsp: QiDianRsp }>;
     requestQidianUidFromUin(uin: Int64String): Promise<{ result: number; rsp: QiDianRsp }>;
-    requestExtUinForRemoteControl(uin: Int64String, uid: string, bizType: number): Promise<{ result: number; uin: Int64String }>;
+    requestExtUinForRemoteControl(uin: Int64String, uid: string, extUin: number): Promise<{ result: number; uin: Int64String }>;
     requestMainUinForRemoteControl(uin: Int64String): Promise<{ result: number; uin: Int64String }>;
     requestNaviConfig(wpaSignReqBody: WpaSignReqBody): Promise<{ result: number; errMsg: string }>;
     requestWpaCorpInfo(vipNumber: Int64String): Promise<{ result: number; rsp: WpaCorpInfoRsp }>;

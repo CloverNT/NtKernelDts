@@ -2,7 +2,7 @@
 
 import type { SceneType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { Contact, FreqLimitInfo, MatchKey, MsgAbstract, MsgAttributeInfo, MsgElement, MsgRecord } from "../common/shared-models";
+import type { Contact, ContactInput, FreqLimitInfo, MatchKey, MatchKeyInput, MsgAbstract, MsgAttributeInfoInput, MsgElementInput, MsgRecord, MsgRecordInput } from "../common/shared-models";
 
 export interface BasicPoint {
     headUrl: Uint8Array;
@@ -74,34 +74,34 @@ export declare class NodeIKernelGuildMsgService {
     addKernelGuildMsgListener(kernelGuildMsgListener: NodeIKernelGuildMsgListener): Int64String;
     removeKernelGuildMsgListener(kernelGuildMsgListenerId: Int64String): void;
     startGuildMsgSync(): void;
-    isGuildChannelSync(matchKey: MatchKey): Promise<{ matchKey: MatchKey; isMatched: boolean }>;
+    isGuildChannelSync(matchKey: MatchKeyInput): Promise<{ matchKey: MatchKey; isMatched: boolean }>;
     setFocusOnGuild(enable: boolean): void;
-    getMsgsBySeqRange(contact: Contact, beginSeq: Int64String, endSeq: Int64String): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getMsgsBySeqList(contact: Contact, seqList: Int64String[]): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getMsgsBySeqRange(contact: ContactInput, beginSeq: Int64String, endSeq: Int64String): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getMsgsBySeqList(contact: ContactInput, seqList: Int64String[]): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
     onScenesChangeForSilenceMode(scenesChange: number): void;
     getAllJoinGuildCnt(): Promise<{ result: number; errMsg: string; number: number }>;
-    setGroupGuildMsgRead(contact: Contact, sceneInfoParamList: SceneInfoParam[], isHightLight: boolean, enable: boolean): Promise<{ result: number; errMsg: string }>;
-    getGuildGroupTransData(contact: Contact): Promise<{ result: number; errMsg: string; dataMap: Map<number, Uint8Array> }>;
-    setGroupGuildBubbleRead(contact: Contact): Promise<{ result: number; errMsg: string }>;
-    getGuildGroupBubble(contact: Contact, flag: boolean): Promise<{ result: number; errMsg: string; text: Uint8Array; schema: Uint8Array }>;
-    fetchGroupGuildUnread(contact: Contact, needSummary: boolean): Promise<{ result: number; errMsg: string }>;
+    setGroupGuildMsgRead(contact: ContactInput, sceneInfoParamList: SceneInfoParam[], isHightLight: boolean, enable: boolean): Promise<{ result: number; errMsg: string }>;
+    getGuildGroupTransData(contact: ContactInput): Promise<{ result: number; errMsg: string; dataMap: Map<number, Uint8Array> }>;
+    setGroupGuildBubbleRead(contact: ContactInput): Promise<{ result: number; errMsg: string }>;
+    getGuildGroupBubble(contact: ContactInput, flag: boolean): Promise<{ result: number; errMsg: string; text: Uint8Array; schema: Uint8Array }>;
+    fetchGroupGuildUnread(contact: ContactInput, needSummary: boolean): Promise<{ result: number; errMsg: string }>;
     setGroupGuildFlag(groupGuildSwitch: number): void;
     setGuildUDCFlag(guildUdcFlag: number): void;
     setGuildTabUserFlag(sourceType: number): void;
     setBuildMode(mode: number): void;
     setConfigurationServiceData(configurationServiceDataMap: Map<Int64String, string>): void;
-    getMsgAbstractList(contact: Contact, seqList: Int64String[]): Promise<{ result: number; errMsg: string; msgAbstracts: MsgAbstract[] }>;
-    getMsgAbstractListBySeqRange(contact: Contact, beginSeq: Int64String, endSeq: Int64String): Promise<{ result: number; errMsg: string; msgAbstracts: MsgAbstract[] }>;
+    getMsgAbstractList(contact: ContactInput, seqList: Int64String[]): Promise<{ result: number; errMsg: string; msgAbstracts: MsgAbstract[] }>;
+    getMsgAbstractListBySeqRange(contact: ContactInput, beginSeq: Int64String, endSeq: Int64String): Promise<{ result: number; errMsg: string; msgAbstracts: MsgAbstract[] }>;
     refreshMsgAbstracts(guildId: string, peerUid: string[]): void;
     refreshMsgAbstractsByGuildIds(guildIds: string[]): void;
-    getChannelFreqLimitInfo(contact: Contact): void;
-    insertGameResultAsMsgToDb(msgRecord: MsgRecord | null): Promise<{ result: number; errMsg: string }>;
+    getChannelFreqLimitInfo(contact: ContactInput): void;
+    insertGameResultAsMsgToDb(msgRecord: MsgRecordInput | null): Promise<{ result: number; errMsg: string }>;
     getGuestMsgAbstracts(guildId: string, peerUid: string[], cnt: number): Promise<{ result: number; errMsg: string; msgAbstracts: MsgAbstract[]; channelTimeInterval: Map<Int64String, number> }>;
-    getGuestMsgByRange(contact: Contact, beginSeq: Int64String, cnt: number, queryOrder: boolean, range: number): Promise<{ result: number; errMsg: string; msgList: MsgRecord[]; channelTimeInterval: Map<Int64String, number> }>;
-    getGuestMsgAbstractByRange(contact: Contact, beginSeq: Int64String, cnt: number, queryOrder: boolean, chatType: number): Promise<{ result: number; errMsg: string; msgAbstracts: MsgAbstract[]; channelTimeInterval: Map<Int64String, number> }>;
-    sendSummonMsg(contact: Contact, msgElementList: MsgElement[], msgAttributeInfoMap: Map<number, MsgAttributeInfo | null>): Promise<{ result: number; errMsg: string }>;
+    getGuestMsgByRange(contact: ContactInput, beginSeq: Int64String, cnt: number, queryOrder: boolean, range: number): Promise<{ result: number; errMsg: string; msgList: MsgRecord[]; channelTimeInterval: Map<Int64String, number> }>;
+    getGuestMsgAbstractByRange(contact: ContactInput, beginSeq: Int64String, cnt: number, queryOrder: boolean, chatType: number): Promise<{ result: number; errMsg: string; msgAbstracts: MsgAbstract[]; channelTimeInterval: Map<Int64String, number> }>;
+    sendSummonMsg(contact: ContactInput, msgElementList: MsgElementInput[], msgAttributeInfoMap: Map<number, MsgAttributeInfoInput | null>): Promise<{ result: number; errMsg: string }>;
     getGuildMsgAbFlag(): Promise<{ result: number; errMsg: string; flag: number }>;
     setAllGuildMsgRead(): Promise<{ result: number; errMsg: string }>;
-    getMsgAbstractByMsgRecord(msgRecord: MsgRecord | null): Promise<{ result: number; errMsg: string; msgAbstract: MsgAbstract }>;
-    getAioFirstViewLatestMsgsForAioPopup(contact: Contact, msgType: number): Promise<{ result: number; errMsg: string; msgList: MsgRecord[]; needContinueGetMsg: boolean }>;
+    getMsgAbstractByMsgRecord(msgRecord: MsgRecordInput | null): Promise<{ result: number; errMsg: string; msgAbstract: MsgAbstract }>;
+    getAioFirstViewLatestMsgsForAioPopup(contact: ContactInput, msgType: number): Promise<{ result: number; errMsg: string; msgList: MsgRecord[]; needContinueGetMsg: boolean }>;
 }

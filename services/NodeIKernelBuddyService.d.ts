@@ -2,7 +2,7 @@
 
 import type { BuddyListReqType, ChatType, ReqBuddySettingType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { AccountInfo, UserSimpleInfo } from "../common/shared-models";
+import type { AccountInfo, AccountInfoInput, UserSimpleInfo } from "../common/shared-models";
 
 export interface AIAssistantBuddyCategory {
     categoryId: number;
@@ -37,15 +37,15 @@ export interface AddFriendBlockedRedPointRsp {
 }
 
 export interface ApprovalBuddyRequest {
-    friendUid: string;
-    accept: boolean;
+    friendUid?: string;
+    accept?: boolean;
     refuseMsg?: string | null;
     reqTime: Int64String;
 }
 
 export interface BuddyCategorySortInfo {
-    categoryId: number;
-    categroyName: string;
+    categoryId?: number;
+    categroyName?: string;
 }
 
 export interface BuddyListInfo {
@@ -78,14 +78,14 @@ export interface DelBatchBuddyInfosInfo {
 }
 
 export interface DelBuddyInfo {
-    friendUid: string;
-    tempBlock: boolean;
-    tempBothDel: boolean;
+    friendUid?: string;
+    tempBlock?: boolean;
+    tempBothDel?: boolean;
 }
 
 export interface DelBuddyReqInfo {
-    isClearAll: boolean;
-    buddyReqs: DelBuddyReqInfo.BuddyReq[];
+    isClearAll?: boolean;
+    buddyReqs?: DelBuddyReqInfo.BuddyReq[];
 }
 
 export interface Doubt {
@@ -110,15 +110,15 @@ export interface DoubtBuddyReqInfo {
 
 export interface FriendPermission {
     friendUin: Int64String;
-    friendUid: string;
+    friendUid?: string;
     onlyChat?: boolean | null;
     qzoneNotWatch?: boolean | null;
     qzoneNotWatched?: boolean | null;
 }
 
 export interface RemarkParams {
-    uid: string;
-    remark: string;
+    uid?: string;
+    remark?: string;
     signInfo?: SignInfo | null;
 }
 
@@ -129,46 +129,53 @@ export interface ReportBlockReq {
     sourceSubId: number;
 }
 
+export interface ReportBlockReqInput {
+    targetInfo?: AccountInfoInput | null;
+    troopUin?: Int64String | null;
+    sourceId?: number;
+    sourceSubId?: number;
+}
+
 export interface ReqToFriend {
     buddyUin: Int64String;
-    buddyUid: string;
-    phoneNumber: string;
-    addFriendSetting: number;
+    buddyUid?: string;
+    phoneNumber?: string;
+    addFriendSetting?: number;
     answer?: string | null;
     remark?: string | null;
     defaultCatgory?: number | null;
     verifyInfo?: string | null;
     securityVerify?: SecurityVerify | null;
-    sourceID: number;
-    sourceSubID: number;
-    qzoneNotWatch: boolean;
-    qzoneNotWatched: boolean;
-    onlyChat: boolean;
+    sourceID?: number;
+    sourceSubID?: number;
+    qzoneNotWatch?: boolean;
+    qzoneNotWatched?: boolean;
+    onlyChat?: boolean;
 }
 
 export interface SecurityVerify {
-    type: number;
-    ticket: string;
-    randStr: string;
-    token: string;
+    type?: number;
+    ticket?: string;
+    randStr?: string;
+    token?: string;
 }
 
 export interface SetSpacePermissionReq {
-    friendPermissionList: FriendPermission[];
+    friendPermissionList?: FriendPermission[];
     domain?: number | null;
 }
 
 export interface SignInfo {
-    sceneId: number;
+    sceneId?: number;
     chatType?: ChatType | null;
     groupCode?: Int64String | null;
-    sig: Uint8Array;
+    sig?: Uint8Array;
 }
 
 export interface SpecialCareSetting {
-    isRingOn: boolean;
-    isZoneOn: boolean;
-    isOn: boolean;
+    isRingOn?: boolean;
+    isZoneOn?: boolean;
+    isOn?: boolean;
 }
 
 export namespace BuddyReqChangeInfo {
@@ -203,10 +210,10 @@ export namespace BuddyReqChangeInfo {
 
 export namespace DelBuddyReqInfo {
     export interface BuddyReq {
-        isDecide: boolean;
-        isInitiator: boolean;
-        friendUid: string;
-        reqType: number;
+        isDecide?: boolean;
+        isInitiator?: boolean;
+        friendUid?: string;
+        reqType?: number;
         reqTime: Int64String;
     }
 
@@ -284,7 +291,7 @@ export declare class NodeIKernelBuddyService {
     getAddFriendBlockedRedPoint(uid: string, context: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; rsp: AddFriendBlockedRedPointRsp | null }>;
     getAddFriendBlockedList(uid: string, context: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; blockedList: AddFriendBlockedListInfo[] }>;
     clearAddFriendBlockedList(uid: string): Promise<{ result: number; errMsg: string }>;
-    reportAddFriendBlocked(uid: string, reportBlockReq: ReportBlockReq | null, reqInfo: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; req: ReportBlockReq | null; isSuc: boolean }>;
+    reportAddFriendBlocked(uid: string, reportBlockReq: ReportBlockReqInput | null, reqInfo: Uint8Array): Promise<{ result: number; errMsg: string; context: Uint8Array; req: ReportBlockReq | null; isSuc: boolean }>;
     getBuddyRecommendContactArkJson(uin: Int64String, uid: string): Promise<{ errCode: number; errMsg: string; arkMsg: string }>;
     getBuddyListV2(uid: string, flag: boolean, buddyListReqType: BuddyListReqType): Promise<{ result: number; errMsg: string; data: BuddyListInfo[] }>;
     getBuddyListFromCache(cache: string, reqType: number): BuddyListInfo[];

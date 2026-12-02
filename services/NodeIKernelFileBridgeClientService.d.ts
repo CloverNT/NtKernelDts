@@ -23,7 +23,7 @@ export interface NodeIKernelFileBridgeClientListener {
     onFileDownloadProgress(fileId: string, fileSize: Int64String, creationTime: Int64String): void;
     onFileDownloadComplete(fileId: string, fileType: number, name: string, fileSize: Int64String): void;
     onThumbDownloadComplete(tags: string, fileType: number, fileId: string): void;
-    onSearchFolderForFiles(folder: Int64String, timeStamp: number, fileList: File[]): void;
+    onSearchFolderForFiles(creationTime: Int64String, fileType: number, fileList: File[]): void;
     onSearchFilesByName(name: Int64String, files: number, fileList: File[]): void;
     onSearchFilesByContent(content: Int64String, files: number, fileList: File[]): void;
     onPcAuthConfirmed(fileType: number, fileId: string): void;

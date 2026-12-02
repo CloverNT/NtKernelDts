@@ -9,12 +9,12 @@ import type { NodeIKernelGuildService } from "../services/NodeIKernelGuildServic
 
 export interface InitParam {
     selfUin: Int64String;
-    selfUid: string;
+    selfUid?: string;
     gproDBName?: string | null;
-    clientVer: string;
-    a2: string;
-    d2: string;
-    d2Key: string;
+    clientVer?: string;
+    a2?: string;
+    d2?: string;
+    d2Key?: string;
 }
 
 export interface NodeIGProDependsAdapter {

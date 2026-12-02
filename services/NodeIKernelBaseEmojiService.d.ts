@@ -5,19 +5,19 @@ import type { Int64String } from "../common/primitives";
 import type { BaseEmojiPathByIds, BaseEmojiPathInfo } from "../common/shared-models";
 
 export interface DownloadBaseEmojiByIdReq {
-    emojiId: string;
-    qzoneCode: string;
+    emojiId?: string;
+    qzoneCode?: string;
     emojiInfo?: EmojiInfo | null;
     groupName?: string | null;
     panelCategory?: number | null;
 }
 
 export interface DownloadBaseEmojiByUrlReq {
-    emojiId: string;
+    emojiId?: string;
     emojiInfo?: EmojiInfo | null;
-    groupName: string;
-    panelCategory: number;
-    downloadInfo: DownloadInfo;
+    groupName?: string;
+    panelCategory?: number;
+    downloadInfo: DownloadInfoInput;
 }
 
 export interface DownloadInfo {
@@ -25,15 +25,20 @@ export interface DownloadInfo {
     advancedResDownloadUrl: string;
 }
 
+export interface DownloadInfoInput {
+    baseResDownloadUrl?: string;
+    advancedResDownloadUrl?: string;
+}
+
 export interface EmojiInfo {
-    idType: number;
-    emojiId: string;
-    qzoneCode: string;
+    idType?: number;
+    emojiId?: string;
+    qzoneCode?: string;
     interactEmojiId?: InteractEmojiId | null;
 }
 
 export interface ExpInfo {
-    expQqfaceEmojiTabExpKey: string;
+    expQqfaceEmojiTabExpKey?: string;
 }
 
 export interface ExtButtonInfo {
@@ -51,8 +56,8 @@ export interface FullSysEmojisRsp {
 }
 
 export interface InteractEmojiId {
-    interactStickerPackId: number;
-    interactStickerId: number;
+    interactStickerPackId?: number;
+    interactStickerId?: number;
 }
 
 export interface OtherPanelResult {
@@ -61,12 +66,12 @@ export interface OtherPanelResult {
 }
 
 export interface PullSysEmojisReq {
-    pullMoment: number;
-    pullType: number;
-    refresh: boolean;
-    fetchBaseSource: boolean;
-    fetchAdvaceSource: boolean;
-    thresholdValue: number;
+    pullMoment?: number;
+    pullType?: number;
+    refresh?: boolean;
+    fetchBaseSource?: boolean;
+    fetchAdvaceSource?: boolean;
+    thresholdValue?: number;
     expInfo: ExpInfo;
 }
 

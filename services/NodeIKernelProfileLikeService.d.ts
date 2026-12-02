@@ -9,21 +9,21 @@ export interface BuddyProfileLikeInfo {
 }
 
 export interface Comm {
-    plat: number;
-    qver: string;
-    osrelease: string;
-    network: number;
-    from: string;
+    plat?: number;
+    qver?: string;
+    osrelease?: string;
+    network?: number;
+    from?: string;
     cookie: Int64String;
-    appid: number;
+    appid?: number;
     uid: Int64String;
 }
 
 export interface DoLikeProfileUserInfo {
-    friendUid: string;
-    sourceId: number;
-    doLikeCount: number;
-    doLikeTollCount: number;
+    friendUid?: string;
+    sourceId?: number;
+    doLikeCount?: number;
+    doLikeTollCount?: number;
 }
 
 export interface FavoriteInfo {
@@ -34,18 +34,18 @@ export interface FavoriteInfo {
 }
 
 export interface ProfileLikeInfoReq {
-    friendUids: string[];
-    basic: number;
-    vote: number;
-    favorite: number;
-    userProfile: number;
-    type: number;
-    start: number;
-    limit: number;
+    friendUids?: string[];
+    basic?: number;
+    vote?: number;
+    favorite?: number;
+    userProfile?: number;
+    type?: number;
+    start?: number;
+    limit?: number;
 }
 
 export interface ProfileLikeScidReq {
-    command: number;
+    command?: number;
     comm: Comm;
     req2: Req2;
 }
@@ -58,17 +58,17 @@ export interface ProfileLikeScidResourceInfo {
 }
 
 export interface Req2 {
-    deltaMode: number;
-    storageMode: number;
-    compressMode: number;
-    items: Req2Item[];
+    deltaMode?: number;
+    storageMode?: number;
+    compressMode?: number;
+    items?: Req2Item[];
 }
 
 export interface Req2Item {
-    bid: number;
-    scid: string;
-    version: string;
-    flag: number;
+    bid?: number;
+    scid?: string;
+    version?: string;
+    flag?: number;
 }
 
 export interface UserInfos {

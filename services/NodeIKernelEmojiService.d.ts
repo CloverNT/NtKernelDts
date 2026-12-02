@@ -3,11 +3,11 @@
 import type { Int64String } from "../common/primitives";
 
 export interface AigcEmojiListReq {
-    packId: string;
-    pageSize: number;
-    pageSession: Uint8Array;
+    packId?: string;
+    pageSize?: number;
+    pageSession?: Uint8Array;
     timestamp: Int64String;
-    sortMode: number;
+    sortMode?: number;
 }
 
 export interface Emoji {
@@ -39,12 +39,23 @@ export interface PicMaterial {
     md5: string;
 }
 
+export interface PicMaterialInput {
+    picStyle?: number;
+    styleInfo: StyleInfoInput;
+    url?: string;
+    md5?: string;
+}
+
 export interface StyleInfo {
     figureGender: number;
+}
+
+export interface StyleInfoInput {
+    figureGender?: number;
 }
 
 export declare class NodeIKernelEmojiService {
     private constructor();
     getAIGCEmojiList(aigcEmojiListReq: AigcEmojiListReq, flag: boolean): Promise<{ emojiListInfo: EmojiListInfo }>;
-    checkImage(picMaterialList: PicMaterial[]): Promise<{ result: ImageRsp }>;
+    checkImage(picMaterialList: PicMaterialInput[]): Promise<{ result: ImageRsp }>;
 }

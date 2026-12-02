@@ -14,6 +14,13 @@ export interface SideBarConfig {
     forceVersion: number;
 }
 
+export interface SideBarConfigInput {
+    barId?: number;
+    status?: number;
+    weight?: number;
+    forceVersion?: number;
+}
+
 export interface NodeIKernelConfigMgrListener {
     onSideBarChanged(sideBarConfigList: SideBarConfig[], barId: number): void;
 }
@@ -26,6 +33,6 @@ export declare class NodeIKernelConfigMgrService {
     getVoiceChannelMaxPeopleCount(): Promise<{ result: number; errMsg: string; maxPeopleCount: number }>;
     getConfigMgrInfoTaskId(type: number, taskId: number): Promise<{ result: number; errMsg: string; content: string }>;
     updateConfigMgrInfoTaskId(type: number, taskId: number): Promise<{ result: number; errMsg: string; content: string }>;
-    saveSideBarConfig(sideBarConfigList: SideBarConfig[], task: number): Promise<{ result: number; errMsg: string }>;
+    saveSideBarConfig(sideBarConfigList: SideBarConfigInput[], task: number): Promise<{ result: number; errMsg: string }>;
     loadSideBarConfig(): Promise<{ result: number; errMsg: string; config: SideBarConfig[] }>;
 }

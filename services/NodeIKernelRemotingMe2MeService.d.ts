@@ -40,20 +40,20 @@ export interface DisplayListInfo {
 }
 
 export interface RelayBenchConfig {
-    roomRole: number;
-    trafficRole: number;
-    echoMode: number;
+    roomRole?: number;
+    trafficRole?: number;
+    echoMode?: number;
     peerAppid: Int64String;
     startBps: Int64String;
     stepBps: Int64String;
     maxBps: Int64String;
-    stepSecs: number;
-    pktSize: number;
+    stepSecs?: number;
+    pktSize?: number;
 }
 
 export interface RemotingClientSessionParam {
-    preferredCodec: number;
-    relayOnly: boolean;
+    preferredCodec?: number;
+    relayOnly?: boolean;
 }
 
 export interface SessionStatsInfo {
@@ -71,13 +71,13 @@ export interface SessionStatsInfo {
 }
 
 export interface TouchEventParam {
-    id: number;
-    x: number;
-    y: number;
-    radiusX: number;
-    radiusY: number;
-    angle: number;
-    pressure: number;
+    id?: number;
+    x?: number;
+    y?: number;
+    radiusX?: number;
+    radiusY?: number;
+    angle?: number;
+    pressure?: number;
 }
 
 export interface NodeAudioDataListener {
@@ -90,7 +90,7 @@ export interface NodeFrameDataListener {
 
 export interface NodeIKernelRemotingMe2MeListener {
     onSessionStateChanged(sessionState: number): void;
-    onSessionEnded(status: number, sessionEnded: number, sessionId: string): void;
+    onSessionEnded(status: number, type: number, sessionId: string): void;
     onFirstFrameReceived(): void;
     onSessionStats(sessionStatsInfo: SessionStatsInfo): void;
     onDisplayList(displayListInfoList: DisplayListInfo[], flag: boolean): void;
@@ -112,7 +112,7 @@ export declare class NodeIKernelRemotingMe2MeService {
     stopSession(): void;
     sendKeyEvent(id: number, keyEvent: boolean): void;
     sendMouseMove(mouseMove: number, remotingVideoCodec: RemotingVideoCodec): void;
-    sendMouseButton(type: number, mouseButton: boolean): void;
+    sendMouseButton(type: number, flag: boolean): void;
     sendMouseWheel(type: number, id: number, status: number, count: number): void;
     sendTextEvent(textEvent: string): void;
     sendTouchEvent(type: number, touchEventParamList: TouchEventParam[]): void;

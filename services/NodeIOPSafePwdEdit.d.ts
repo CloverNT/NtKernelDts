@@ -3,7 +3,7 @@
 import type { Int64String } from "../common/primitives";
 
 export interface NodeIOPSafePwdEditListener {
-    onPwdCtrlKeyEvent(action: number): void;
+    onPwdCtrlKeyEvent(id: number): void;
 }
 
 export declare class NodeIOPSafePwdEdit {

@@ -3,7 +3,7 @@
 export declare class NodeIQQNTStartupSessionWrapper {
     constructor();
     static create(): NodeIQQNTStartupSessionWrapper;
-    static createWithModuleList(keySet: Set<string>): NodeIQQNTStartupSessionWrapper;
+    static createWithModuleList(keySet: Set<string> | string[]): NodeIQQNTStartupSessionWrapper;
     getSessionIdList(): Map<string, string>;
     start(): number;
     stop(): number;

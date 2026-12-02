@@ -2,10 +2,10 @@
 
 import type { CollectionDownloadFormat, CollectionFileForwardType, CollectionType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { Author, CollectionFileInfo, CollectionItem, CollectionPicInfo, Contact, FileSummary, RichMediaSummary } from "../common/shared-models";
+import type { Author, AuthorInput, CollectionFileInfo, CollectionFileInfoInput, CollectionItem, CollectionItemInput, CollectionPicInfo, CollectionPicInfoInput, ContactInput, FileSummaryInput, RichMediaSummary, RichMediaSummaryInput } from "../common/shared-models";
 
 export interface AddCustomGroupMsgReq {
-    name: string;
+    name?: string;
 }
 
 export interface AddCustomGroupRsp {
@@ -15,6 +15,10 @@ export interface AddCustomGroupRsp {
 
 export interface AudioContent {
     filePath: string;
+}
+
+export interface AudioContentInput {
+    filePath?: string;
 }
 
 export interface CollectionContent {
@@ -28,13 +32,24 @@ export interface CollectionContent {
     richMediaContent?: RichMediaContent | null;
 }
 
+export interface CollectionContentInput {
+    textContent?: TextContentInput | null;
+    linkContent?: LinkContent | null;
+    galleryContent?: GalleryContent | null;
+    audioContent?: AudioContentInput | null;
+    videoContent?: VideoContent | null;
+    fileContent?: FileContent | null;
+    locationContent?: LocationContent | null;
+    richMediaContent?: RichMediaContentInput | null;
+}
+
 export interface CollectionFileShareInfo {
-    filePath: string;
-    fid: string;
-    md5: string;
-    cid: string;
-    fileName: string;
-    fileSize: number;
+    filePath?: string;
+    fid?: string;
+    md5?: string;
+    cid?: string;
+    fileName?: string;
+    fileSize?: number;
 }
 
 export interface CollectionPicsAndFilesInfo {
@@ -42,15 +57,20 @@ export interface CollectionPicsAndFilesInfo {
     fileList: CollectionFileInfo[];
 }
 
+export interface CollectionPicsAndFilesInfoInput {
+    picList?: CollectionPicInfoInput[];
+    fileList?: CollectionFileInfoInput[];
+}
+
 export interface CollectionSearchInfo {
-    forceFromDb: boolean;
-    forceSync: boolean;
+    forceFromDb?: boolean;
+    forceSync?: boolean;
     timeStamp: Int64String;
-    category: number;
-    groupId: number;
-    count: number;
-    searchDown: boolean;
-    source: number;
+    category?: number;
+    groupId?: number;
+    count?: number;
+    searchDown?: boolean;
+    source?: number;
 }
 
 export interface CollectionSearchList {
@@ -74,6 +94,21 @@ export interface CommInfo {
     qzoneUgcKey: string;
 }
 
+export interface CommInfoInput {
+    bid?: number;
+    category?: number;
+    author: AuthorInput;
+    createTime: Int64String;
+    sequence: Int64String;
+    bizkey?: string;
+    bizDataList?: string[];
+    shareUrl?: string;
+    appId?: number;
+    customGroupId?: number;
+    modifyTime: Int64String;
+    qzoneUgcKey?: string;
+}
+
 export interface CustomGroupInfo {
     customGroupId: number;
     name: string;
@@ -83,7 +118,7 @@ export interface CustomGroupInfo {
 }
 
 export interface DelCustomGroupMsgReq {
-    customGroupIdList: number[];
+    customGroupIdList?: number[];
 }
 
 export interface DeleteCustomGroupRsp {
@@ -92,8 +127,8 @@ export interface DeleteCustomGroupRsp {
 }
 
 export interface FileCollectionMsgReq {
-    commInfo: CommInfo;
-    fileSummary: FileSummary;
+    commInfo: CommInfoInput;
+    fileSummary: FileSummaryInput;
 }
 
 export interface FileContent {
@@ -132,13 +167,13 @@ export interface LocationContent {
 }
 
 export interface ModCollectionGroupMsgReq {
-    cidList: string[];
-    customGroupId: number;
+    cidList?: string[];
+    customGroupId?: number;
 }
 
 export interface ModCustomGroupMsgReq {
-    customGroupId: number;
-    name: string;
+    customGroupId?: number;
+    name?: string;
 }
 
 export interface ModifyCustomGroupRsp {
@@ -150,10 +185,10 @@ export interface MoveToCustomGroupRsp {
 }
 
 export interface RichMediaCollectionMsgReq {
-    commInfo: CommInfo;
-    richMediaSummary: RichMediaSummary;
-    richMediaContent: RichMediaContent;
-    need_share_url: boolean;
+    commInfo: CommInfoInput;
+    richMediaSummary: RichMediaSummaryInput;
+    richMediaContent: RichMediaContentInput;
+    need_share_url?: boolean;
 }
 
 export interface RichMediaContent {
@@ -163,9 +198,21 @@ export interface RichMediaContent {
     fileList: CollectionFileInfo[];
 }
 
+export interface RichMediaContentInput {
+    rawData?: string;
+    bizDataList?: string[];
+    picList?: CollectionPicInfoInput[];
+    fileList?: CollectionFileInfoInput[];
+}
+
 export interface TextContent {
     data: string;
     hasEmoji: boolean;
+}
+
+export interface TextContentInput {
+    data?: string;
+    hasEmoji?: boolean;
 }
 
 export interface UserInfo {
@@ -213,21 +260,21 @@ export declare class NodeIKernelCollectionService {
     getCollectionUserInfo(): Promise<{ errCode: number; errMsg: string; userInfo: UserInfo }>;
     searchCollectionItemList(cid: string, collectionSearchInfo: CollectionSearchInfo): Promise<{ errCode: number; errMsg: string; collectionSearchList: CollectionSearchList }>;
     searchCollectionItemListV2(cid: string, collectionSearchInfo: CollectionSearchInfo): Promise<{ errCode: number; errMsg: string; collectionSearchList: CollectionSearchList }>;
-    addMsgToCollection(contact: Contact, msgIds: Int64String[]): Promise<{ errCode: number; errMsg: string }>;
+    addMsgToCollection(contact: ContactInput, msgIds: Int64String[]): Promise<{ errCode: number; errMsg: string }>;
     addLocalPicCollection(uri: string): Promise<{ result: number; errMsg: string }>;
     collectionArkShare(fid: string): Promise<{ errCode: number; errMsg: string; ark: string }>;
     collectionFileForward(collectionFileForwardType: CollectionFileForwardType, fid: string, collectionFileShareInfo: CollectionFileShareInfo): Promise<{ errCode: number; errMsg: string; forwardFileRsp: ForwardFileRsp | null }>;
-    downloadCollectionFile(fid: string, uid: Int64String, collectionFileInfo: CollectionFileInfo, name: string): Promise<{ errCode: number; errMsg: string; downloadId: string; finalPath: string; isExist: boolean }>;
-    downloadCollectionFileThumbPic(uri: string, createTime: Int64String, collectionFileInfo: CollectionFileInfo, collectionDownloadFormat: CollectionDownloadFormat): Promise<{ errCode: number; errMsg: string; finalPath: string; isExist: boolean }>;
-    downloadCollectionPic(uri: string, createTime: Int64String, collectionPicInfo: CollectionPicInfo): Promise<{ errCode: number; errMsg: string; finalPath: string; isExist: boolean }>;
+    downloadCollectionFile(fid: string, uid: Int64String, collectionFileInfo: CollectionFileInfoInput, name: string): Promise<{ errCode: number; errMsg: string; downloadId: string; finalPath: string; isExist: boolean }>;
+    downloadCollectionFileThumbPic(uri: string, createTime: Int64String, collectionFileInfo: CollectionFileInfoInput, collectionDownloadFormat: CollectionDownloadFormat): Promise<{ errCode: number; errMsg: string; finalPath: string; isExist: boolean }>;
+    downloadCollectionPic(uri: string, createTime: Int64String, collectionPicInfo: CollectionPicInfoInput): Promise<{ errCode: number; errMsg: string; finalPath: string; isExist: boolean }>;
     cancelDownloadCollectionFile(fid: string): Promise<{ errCode: number; errMsg: string }>;
     setTopCollection(topCollection: string, enable: boolean): void;
     deleteCollectionItemList(collectionItemList: string[]): Promise<{ errCode: number; errMsg: string; resultList: number[] }>;
     setFileSavePath(cid: string, fid: string, path: string): Promise<{ result: number; errMsg: string }>;
-    editCollectionItem(collectionItem: CollectionItem, collectionContent: CollectionContent | null): Promise<{ result: number; errMsg: string }>;
-    getEditPicInfoByPath(collectionPicInfo: CollectionPicInfo): Promise<{ errCode: number; errMsg: string; picInfo: CollectionPicInfo }>;
-    collectionFastUpload(collectionPicsAndFilesInfo: CollectionPicsAndFilesInfo): Promise<{ errCode: number; errMsg: string; info: CollectionPicsAndFilesInfo }>;
-    editCollectionItemAfterFastUpload(collectionItem: CollectionItem, collectionContent: CollectionContent | null): Promise<{ result: number; errMsg: string }>;
+    editCollectionItem(collectionItem: CollectionItemInput, collectionContent: CollectionContentInput | null): Promise<{ result: number; errMsg: string }>;
+    getEditPicInfoByPath(collectionPicInfo: CollectionPicInfoInput): Promise<{ errCode: number; errMsg: string; picInfo: CollectionPicInfo }>;
+    collectionFastUpload(collectionPicsAndFilesInfo: CollectionPicsAndFilesInfoInput): Promise<{ errCode: number; errMsg: string; info: CollectionPicsAndFilesInfo }>;
+    editCollectionItemAfterFastUpload(collectionItem: CollectionItemInput, collectionContent: CollectionContentInput | null): Promise<{ result: number; errMsg: string }>;
     createNewCollectionItem(richMediaCollectionMsgReq: RichMediaCollectionMsgReq): Promise<{ result: number; errMsg: string }>;
     createFileCollectionItem(fileCollectionMsgReq: FileCollectionMsgReq): Promise<{ result: number; errMsg: string }>;
     addCustomGroup(addCustomGroupMsgReq: AddCustomGroupMsgReq): Promise<{ errCode: number; errMsg: string; rsp: AddCustomGroupRsp }>;

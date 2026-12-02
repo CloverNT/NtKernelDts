@@ -11,8 +11,8 @@ export interface BdhCompleteInfo {
 
 export interface BdhUploadReq {
     commandId: Int64String;
-    filePath: string;
-    bizInfo: Uint8Array;
+    filePath?: string;
+    bizInfo?: Uint8Array;
     priority?: number | null;
     uploadTimeout?: Int64String | null;
     uuid?: string | null;
@@ -22,11 +22,11 @@ export interface BdhUploadReq {
 
 export interface UploadSmartPttSliceParam {
     chatType: ChatType;
-    sliceIndex: number;
-    filePath: string;
-    voiceOffset: number;
-    isEnd: boolean;
-    removePeriod: boolean;
+    sliceIndex?: number;
+    filePath?: string;
+    voiceOffset?: number;
+    isEnd?: boolean;
+    removePeriod?: boolean;
 }
 
 export interface NodeIKernelBdhUploadListener {
@@ -44,6 +44,6 @@ export declare class NodeIKernelBdhUploadService {
     setBdhTestEnv(bdhTestIp: string, bdhTestPort: number): void;
     uploadFile(bdhUploadReq: BdhUploadReq | null): Int64String;
     cancelUpload(id: Int64String): void;
-    processForTask(seq: Int64String): number;
+    processForTask(process: Int64String): number;
     uploadSmartPttSlice(smartPttSlice: string, uploadSmartPttSliceParam: UploadSmartPttSliceParam): void;
 }

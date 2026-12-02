@@ -3,7 +3,7 @@
 import type * as SharedModels from "../common/shared-models";
 import type { ChatType, JumpType, LiteBusinessType, SendStatus, SessionType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { BotCommonInfo, Contact, ExtAttr, GuildContactInfo, SenderInfo, SpecificEventTypeInfoInMsgBox, VasMsgInfo, VasPersonalInfo } from "../common/shared-models";
+import type { AbstractContentInput, BotCommonInfo, Contact, ContactInput, ExtAttrInput, GuildContactInfoInput, SenderInfoInput, SpecificEventTypeInfoInMsgBoxInput, VasMsgInfo, VasPersonalInfoInput } from "../common/shared-models";
 
 export interface AIRecentContactListUnreadInfo {
     listType: number;
@@ -12,7 +12,7 @@ export interface AIRecentContactListUnreadInfo {
 }
 
 export interface AbstractContent {
-    elementType: number;
+    elementType?: number;
     content?: string | null;
     custom_content?: string | null;
     index?: number | null;
@@ -22,7 +22,7 @@ export interface AbstractContent {
 export interface AnchorPointContact {
     contactId: Int64String;
     sortField: Int64String;
-    pos: number;
+    pos?: number;
 }
 
 export interface ContactInfo {
@@ -32,14 +32,14 @@ export interface ContactInfo {
 }
 
 export interface ContactThirdPartyBusinessInfos {
-    contact: Contact;
-    infos: ContactThirdPartyBusinessInfos.Infos[];
+    contact: ContactInput;
+    infos?: ContactThirdPartyBusinessInfos.Infos[];
 }
 
 export interface ContactTopData {
     chatType: ChatType;
     uin: Int64String;
-    uid: string;
+    uid?: string;
     groupCode: Int64String;
 }
 
@@ -51,19 +51,19 @@ export interface DeletedContactsNotifyInfo {
 }
 
 export interface EnterOrExitMsgListInfo {
-    msgListType: number;
-    option: number;
+    msgListType?: number;
+    option?: number;
 }
 
 export interface GameMsgBoxConfig {
     appId: Int64String;
-    appName: string;
-    notificationType: number;
-    authPromptType: number;
-    gameFriendNotifyType: number;
-    gameStrangerNotifyType: number;
-    partnerFriendNotifyType: number;
-    partnerStrangerNotifyType: number;
+    appName?: string;
+    notificationType?: number;
+    authPromptType?: number;
+    gameFriendNotifyType?: number;
+    gameStrangerNotifyType?: number;
+    partnerFriendNotifyType?: number;
+    partnerStrangerNotifyType?: number;
 }
 
 export interface Infos {
@@ -76,108 +76,108 @@ export interface Infos {
 
 export interface MergeWindowOperationFlow {
     mergeWindowId: Int64String;
-    contact: Contact;
-    commandType: number;
+    contact: ContactInput;
+    commandType?: number;
 }
 
 export interface RecentContactData {
-    peerUid: string;
+    peerUid?: string;
     peerUin: Int64String;
-    peerName: string;
-    chatType: ChatType;
+    peerName?: string;
+    chatType?: ChatType;
     unreadCnt: Int64String;
-    avatarUrl: string;
-    avatarPath: string;
-    sendStatus: SendStatus;
-    abstractContent: AbstractContent[];
+    avatarUrl?: string;
+    avatarPath?: string;
+    sendStatus?: SendStatus;
+    abstractContent?: AbstractContent[];
     msgTime: Int64String;
-    listOfSpecificEventTypeInfosInMsgBox?: SpecificEventTypeInfoInMsgBox[] | null;
+    listOfSpecificEventTypeInfosInMsgBox?: SpecificEventTypeInfoInMsgBoxInput[] | null;
     extBuffer?: Uint8Array | null;
-    extAttrs: ExtAttr[];
-    forceInsert: boolean;
+    extAttrs?: ExtAttrInput[];
+    forceInsert?: boolean;
 }
 
 export interface RecentContactFetchParam {
-    listType: number;
-    fetchOld: boolean;
-    count: number;
+    listType?: number;
+    fetchOld?: boolean;
+    count?: number;
     anchorPointContact: AnchorPointContact;
 }
 
 export interface RecentContactInfo {
-    id: string;
+    id?: string;
     contactId: Int64String;
     sortField: Int64String;
-    chatType: ChatType;
-    senderUid: string;
+    chatType?: ChatType;
+    senderUid?: string;
     senderUin: Int64String;
-    peerUid: string;
+    peerUid?: string;
     peerUin: Int64String;
     msgSeq: Int64String;
     c2cClientMsgSeq: Int64String;
     msgUid: Int64String;
     msgRandom: Int64String;
     msgTime: Int64String;
-    sendRemarkName: string;
-    sendMemberName: string;
-    sendNickName: string;
-    peerName: string;
-    remark: string;
+    sendRemarkName?: string;
+    sendMemberName?: string;
+    sendNickName?: string;
+    peerName?: string;
+    remark?: string;
     memberName?: string | null;
-    avatarUrl: string;
-    avatarPath: string;
-    abstractContent: SharedModels.AbstractContent[];
-    sendStatus: SendStatus;
-    topFlag: number;
+    avatarUrl?: string;
+    avatarPath?: string;
+    abstractContent?: AbstractContentInput[];
+    sendStatus?: SendStatus;
+    topFlag?: number;
     topFlagTime: Int64String;
-    draftFlag: number;
+    draftFlag?: number;
     draftTime: Int64String;
-    specialCareFlag: number;
-    sessionType: SessionType;
+    specialCareFlag?: number;
+    sessionType?: SessionType;
     shieldFlag: Int64String;
-    atType: number;
-    draft: SharedModels.AbstractContent[];
-    hiddenFlag: number;
-    keepHiddenFlag: number;
-    isMsgDisturb: boolean;
-    nestedSortedContactList: Int64String[];
-    nestedChangedList: RecentContactInfo[];
+    atType?: number;
+    draft?: AbstractContentInput[];
+    hiddenFlag?: number;
+    keepHiddenFlag?: number;
+    isMsgDisturb?: boolean;
+    nestedSortedContactList?: Int64String[];
+    nestedChangedList?: RecentContactInfo[];
     unreadCnt: Int64String;
-    unreadChatCnt: number;
+    unreadChatCnt?: number;
     unreadFlag: Int64String;
-    isBeat: boolean;
-    isOnlineMsg: boolean;
+    isBeat?: boolean;
+    isOnlineMsg?: boolean;
     msgId: Int64String;
-    notifiedType: number;
-    isBlock: boolean;
-    listOfSpecificEventTypeInfosInMsgBox?: SpecificEventTypeInfoInMsgBox[] | null;
-    guildContactInfo?: GuildContactInfo | null;
-    vasPersonalInfo?: VasPersonalInfo | null;
+    notifiedType?: number;
+    isBlock?: boolean;
+    listOfSpecificEventTypeInfosInMsgBox?: SpecificEventTypeInfoInMsgBoxInput[] | null;
+    guildContactInfo?: GuildContactInfoInput | null;
+    vasPersonalInfo?: VasPersonalInfoInput | null;
     vasMsgInfo?: VasMsgInfo | null;
     anonymousFlag?: number | null;
     extBuffer?: Uint8Array | null;
-    extAttrs: ExtAttr[];
+    extAttrs?: ExtAttrInput[];
     liteBusiness: Map<LiteBusinessType, string>;
     mergeWindowId?: Int64String[] | null;
     msgUniqueId?: Int64String | null;
     botCommonInfo?: BotCommonInfo | null;
-    chatInfo?: SharedModels.RecentContactInfo.ChatInfo | null;
-    senderInfo?: SenderInfo | null;
+    chatInfo?: SharedModels.RecentContactInfo.ChatInfoInput | null;
+    senderInfo?: SenderInfoInput | null;
 }
 
 export interface RecentContactJumpInfo {
-    peerUid: string;
-    guildId: string;
-    chatType: ChatType;
-    jumpType: JumpType;
+    peerUid?: string;
+    guildId?: string;
+    chatType?: ChatType;
+    jumpType?: JumpType;
 }
 
 export interface RecentContactJumpInfoVer2 {
-    peerUid: string;
-    guildId: string;
-    chatType: ChatType;
-    jumpType: JumpType;
-    insertWhenNotExist: boolean;
+    peerUid?: string;
+    guildId?: string;
+    chatType?: ChatType;
+    jumpType?: JumpType;
+    insertWhenNotExist?: boolean;
 }
 
 export interface RecentContactListChangedInfo {
@@ -219,18 +219,18 @@ export interface UnreadTotalCntDetail {
 }
 
 export interface UpInsertModuleParam {
-    uid: string;
-    uin: string;
-    chat_type: number;
-    isShow: boolean;
-    module: number;
+    uid?: string;
+    uin?: string;
+    chat_type?: number;
+    isShow?: boolean;
+    module?: number;
 }
 
 export namespace ContactThirdPartyBusinessInfos {
     export interface Infos {
-        type: number;
-        info: string;
-        isPersistence: boolean;
+        type?: number;
+        info?: string;
+        isPersistence?: boolean;
     }
 
 }
@@ -254,20 +254,20 @@ export declare class NodeIKernelRecentContactService {
     getRecentContactListSnapShot(listType: number): Promise<{ result: number; errMsg: string; info: RecentContactListSyncInfo | null }>;
     getMsgUnreadCount(): Map<string, number>;
     deleteRecentContacts(recentContactInfoList: RecentContactInfo[]): Promise<{ result: number; errMsg: string }>;
-    deleteRecentContactsVer2(contactList: Contact[]): Promise<{ result: number; errMsg: string }>;
-    deleteAIRecentContacts(contactList: Contact[]): Promise<{ result: number; errMsg: string; successContacts: Contact[]; failedContacts: Contact[] }>;
+    deleteRecentContactsVer2(contactList: ContactInput[]): Promise<{ result: number; errMsg: string }>;
+    deleteAIRecentContacts(contactList: ContactInput[]): Promise<{ result: number; errMsg: string; successContacts: Contact[]; failedContacts: Contact[] }>;
     clearRecentContacts(): Promise<{ result: number; errMsg: string }>;
     clearRecentContactsByChatType(chatType: ChatType): Promise<{ result: number; errMsg: string }>;
     clearMsgUnreadCount(appName: string): Promise<{ result: number; errMsg: string }>;
-    addRecentContact(contact: Contact): Promise<{ result: number; errMsg: string }>;
+    addRecentContact(contact: ContactInput): Promise<{ result: number; errMsg: string }>;
     upsertRecentContactManually(recentContactData: RecentContactData | null): Promise<{ result: number; errMsg: string }>;
     upInsertModule(upInsertModuleParamList: UpInsertModuleParam[]): void;
     cleanAllModule(): void;
     jumpToSpecifyRecentContact(recentContactJumpInfo: RecentContactJumpInfo): Promise<{ result: number; errMsg: string; curSpecifyInfo: SharedModels.RecentContactInfo | null }>;
     jumpToSpecifyRecentContactVer2(recentContactJumpInfoVer2: RecentContactJumpInfoVer2): Promise<{ result: number; errMsg: string; curSpecifyInfo: SharedModels.RecentContactInfo | null }>;
-    updateRecentContactExtBufForUI(contact: Contact, recentContactExtBuf: Uint8Array): Promise<{ result: number; errMsg: string }>;
+    updateRecentContactExtBufForUI(contact: ContactInput, recentContactExtBuf: Uint8Array): Promise<{ result: number; errMsg: string }>;
     setContactListTop(contactListTop: boolean, contactTopDataList: ContactTopData[]): Promise<{ result: number; errMsg: string }>;
-    getContacts(contactList: Contact[]): Promise<{ result: number; errMsg: string; foundContacts: SharedModels.RecentContactInfo[]; unFound: ContactInfo[] }>;
+    getContacts(contactList: ContactInput[]): Promise<{ result: number; errMsg: string; foundContacts: SharedModels.RecentContactInfo[]; unFound: ContactInfo[] }>;
     updateGameMsgConfigs(gameMsgBoxConfigList: GameMsgBoxConfig[]): Promise<{ result: number; errMsg: string }>;
     setAllGameMsgRead(): Promise<{ result: number; errMsg: string }>;
     setGameMsgStrangerBoxReadTime(appId: Int64String): Promise<{ result: number; errMsg: string }>;

@@ -3,7 +3,7 @@
 import type { Int64String } from "../common/primitives";
 
 export interface NodeIQQNTWrapperNetworkListener {
-    onNetworkStatusChanged(resultCode: number, networkStatus: number): void;
+    onNetworkStatusChanged(id: number, type: number): void;
 }
 
 export declare class NodeIQQNTWrapperNetwork {

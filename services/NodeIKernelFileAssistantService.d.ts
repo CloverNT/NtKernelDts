@@ -2,50 +2,50 @@
 
 import type { ChatType, FileAssistantRecentOperationType, FileAssistantSource, FileAssistantStatus, MigrationStrategyType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { Contact, FileAssistantModel, FileAssistantSession, MsgElement } from "../common/shared-models";
+import type { ContactInput, FileAssistantModel, FileAssistantModelInput, FileAssistantSession, MsgElementInput } from "../common/shared-models";
 
 export interface FileAssistantGenericQueryParams {
-    elemId: Int64String[];
-    uuid: string[];
-    weiyunUuid: string[];
-    source: FileAssistantSource[];
-    zipRelativeId: string[];
-    jobId: Int64String[];
-    peerUin: Int64String[];
-    fileTime: Int64String[];
-    msgSeq: Int64String[];
+    elemId?: Int64String[];
+    uuid?: string[];
+    weiyunUuid?: string[];
+    source?: FileAssistantSource[];
+    zipRelativeId?: string[];
+    jobId?: Int64String[];
+    peerUin?: Int64String[];
+    fileTime?: Int64String[];
+    msgSeq?: Int64String[];
     maxTime: Int64String;
-    range: number[];
+    range?: number[];
     orderByTimeASC?: boolean | null;
     orderByFileAssistantIdASC?: boolean | null;
 }
 
 export interface FileAssistantListParams {
-    reqType: number;
-    order: number;
-    count: number;
+    reqType?: number;
+    order?: number;
+    count?: number;
     uid?: string | null;
     groupCode?: Int64String | null;
     fileType?: number | null;
-    fileTypes: number[];
-    batchCallbackCountPerTimes: number;
-    tag: string;
-    fileAssistantIdList: string[];
-    chatTypes: number[];
-    sources: FileAssistantSource[];
+    fileTypes?: number[];
+    batchCallbackCountPerTimes?: number;
+    tag?: string;
+    fileAssistantIdList?: string[];
+    chatTypes?: number[];
+    sources?: FileAssistantSource[];
     lastFileTime: Int64String;
-    lastFileAssistantId: string;
+    lastFileAssistantId?: string;
     lastRecentUseTime: Int64String;
     lastFileSize: Int64String;
-    isFirstPage: boolean;
+    isFirstPage?: boolean;
     sendUid?: string | null;
     peerUid?: string | null;
-    recentOperationTypes: FileAssistantRecentOperationType[];
+    recentOperationTypes?: FileAssistantRecentOperationType[];
 }
 
 export interface FileAssistantSearchParams {
-    resultSortType: number;
-    pageLimit: number;
+    resultSortType?: number;
+    pageLimit?: number;
 }
 
 export interface FilePathCountInfo {
@@ -62,8 +62,8 @@ export interface FileSearchBaseInfo {
 
 export interface FileSearchBaseInfoParam {
     msgId: Int64String;
-    chatType: ChatType;
-    peerUid: string;
+    chatType?: ChatType;
+    peerUid?: string;
 }
 
 export interface FileSearchInfo {
@@ -131,21 +131,21 @@ export declare class NodeIKernelFileAssistantService {
     searchMoreFile(id: number): void;
     cancelSearchFile(count: number, page: number, id: string): void;
     downloadFile(filePathList: string[]): Promise<{ result: number; errMsg: string }>;
-    forwardFile(id: string[], contactList: Contact[], msgElementList: MsgElement[]): Promise<{ result: number; errMsg: string }>;
+    forwardFile(id: string[], contactList: ContactInput[], msgElementList: MsgElementInput[]): Promise<{ result: number; errMsg: string }>;
     cancelFileAction(id: string): Promise<{ result: number; errMsg: string }>;
     retryFileAction(id: string): Promise<{ result: number; errMsg: string }>;
     deleteFile(id: string[]): Promise<{ result: number; errMsg: string }>;
     saveAs(id: string[], uid: string): Promise<{ result: number; errMsg: string }>;
     saveAsWithRename(id: string, uid: string, peerUid: string): Promise<{ result: number; errMsg: string }>;
-    modifyFileInfo(fileAssistantModel: FileAssistantModel | null): Promise<{ result: number; errMsg: string }>;
+    modifyFileInfo(fileAssistantModel: FileAssistantModelInput | null): Promise<{ result: number; errMsg: string }>;
     getFullFileAssistantList(fileAssistantListParams: FileAssistantListParams | null): Promise<{ result: number; errMsg: string }>;
     getFileSearchBaseInfo(fileSearchBaseInfoParam: FileSearchBaseInfoParam): Promise<{ errCode: number; errMsg: string; rsp: FileSearchBaseInfo }>;
-    updateRecentOperate(id: string, fileAssistantRecentOperationType: FileAssistantRecentOperationType): Promise<{ result: number; errMsg: string }>;
+    updateRecentOperate(recentOperate: string, fileAssistantRecentOperationType: FileAssistantRecentOperationType): Promise<{ result: number; errMsg: string }>;
     updateRecentOperateForMsg(elementId: Int64String, recentOperate: Int64String, operateType: number): Promise<{ result: number; errMsg: string }>;
     updateTencentDocFileName(creationTime: Int64String, photoId: string): Promise<{ result: number; errMsg: string }>;
-    downloadThumbPic(fileAssistantModel: FileAssistantModel | null): Promise<{ result: number; errMsg: string }>;
+    downloadThumbPic(fileAssistantModel: FileAssistantModelInput | null): Promise<{ result: number; errMsg: string }>;
     updateRecentUseTimeForHistoryData(): Promise<{ result: number; errMsg: string }>;
-    insertOrUpdateFARecord(fileAssistantModel: FileAssistantModel | null): Promise<{ result: number; errMsg: string }>;
+    insertOrUpdateFARecord(fileAssistantModel: FileAssistantModelInput | null): Promise<{ result: number; errMsg: string }>;
     getFilePathCount(filePathList: string[]): Promise<{ errCode: number; errMsg: string; filePathCountInfoList: FilePathCountInfo[] }>;
     startMigration(migrationStrategyType: MigrationStrategyType, flag: boolean): Promise<{ result: number; errMsg: string }>;
     isMigrationComplete(migrationStrategyType: MigrationStrategyType): Promise<{ result: number; errMsg: string }>;

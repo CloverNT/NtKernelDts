@@ -2,7 +2,7 @@
 
 import type { JumpType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { AlbumInfo, Batch, BatchExt, BlackList, CellComment, Content, Lbs, Medias, RequestTimeLine, Sharer, StComment, StCommonExt, StReply } from "../common/shared-models";
+import type { AlbumInfo, AlbumInfoInput, Batch, BatchExt, BatchExtInput, BlackList, BlackListInput, CellComment, Content, ContentInput, Lbs, LbsInput, Medias, RequestTimeLine, Sharer, SharerInput, StComment, StCommonExt, StReply } from "../common/shared-models";
 
 export interface AddAlbumPermissionsRsp {
     seq: number;
@@ -34,12 +34,12 @@ export interface AddReplyRsp {
 }
 
 export interface AlbumInvitationParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    receivers: BlackList[];
-    groupList: string[];
-    albumId: string;
-    albumOwner?: BlackList | null;
+    receivers?: BlackListInput[];
+    groupList?: string[];
+    albumId?: string;
+    albumOwner?: BlackListInput | null;
 }
 
 export interface AlbumInviteJoinPageInfo {
@@ -58,11 +58,11 @@ export interface AlbumInviteJoinPageInfo {
 }
 
 export interface AlbumInviteJoinPageReq {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumId: string;
-    albumOwner?: BlackList | null;
-    inviteAttachInfo: string;
+    albumId?: string;
+    albumOwner?: BlackListInput | null;
+    inviteAttachInfo?: string;
 }
 
 export interface AlbumJoinApprovalPageInfo {
@@ -80,26 +80,26 @@ export interface AlbumJoinApprovalPageInfo {
 }
 
 export interface AlbumJoinApprovalPageReq {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumId: string;
-    albumOwner?: BlackList | null;
-    joinAttachInfo: string;
+    albumId?: string;
+    albumOwner?: BlackListInput | null;
+    joinAttachInfo?: string;
 }
 
 export interface AlbumListPageInfo {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumOwner?: BlackList | null;
+    albumOwner?: BlackListInput | null;
 }
 
 export interface AlbumMediaParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumId: string;
-    picidList: string[];
-    vids: string[];
-    recycleNotVisible: boolean;
+    albumId?: string;
+    picidList?: string[];
+    vids?: string[];
+    recycleNotVisible?: boolean;
 }
 
 export interface AlbumMemberListInfo {
@@ -113,17 +113,17 @@ export interface AlbumMemberListInfo {
 }
 
 export interface AlbumParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumId: string;
+    albumId?: string;
 }
 
 export interface AlbumPermissionsParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumId: string;
-    addUsers: BlackList[];
-    albumOwner?: BlackList | null;
+    albumId?: string;
+    addUsers?: BlackListInput[];
+    albumOwner?: BlackListInput | null;
 }
 
 export interface AlbumTimeLineListInfo {
@@ -143,12 +143,12 @@ export interface Ark {
 }
 
 export interface CloneBatchMediaParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    srcAlbumid: string;
-    srcMediaIds: string[];
-    dstAlbumid: string;
-    albumOwner?: BlackList | null;
+    srcAlbumid?: string;
+    srcMediaIds?: string[];
+    dstAlbumid?: string;
+    albumOwner?: BlackListInput | null;
 }
 
 export interface CommentListInfo {
@@ -164,39 +164,39 @@ export interface CommentListInfo {
 }
 
 export interface CommentListReq {
-    seq: number;
-    enableCache: boolean;
-    canReadCache: boolean;
+    seq?: number;
+    enableCache?: boolean;
+    canReadCache?: boolean;
     requestTimeLine: RequestTimeLine;
-    owner?: BlackList | null;
-    albumId: string;
-    batchId: string;
-    lloc: string;
-    attachInfo: string;
+    owner?: BlackListInput | null;
+    albumId?: string;
+    batchId?: string;
+    lloc?: string;
+    attachInfo?: string;
 }
 
 export interface DelBatchPhotoParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumId: string;
-    picidList: string[];
-    appid: number;
-    vids: string[];
+    albumId?: string;
+    picidList?: string[];
+    appid?: number;
+    vids?: string[];
 }
 
 export interface EditAlbumParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    album?: AlbumInfo | null;
+    album?: AlbumInfoInput | null;
     modifyDesc: ModifyDesc;
 }
 
 export interface EditBatchMediaParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumId: string;
-    operations: number[];
-    editPhotoList: EditBatchMediaParam.Photos[];
+    albumId?: string;
+    operations?: number[];
+    editPhotoList?: EditBatchMediaParam.Photos[];
 }
 
 export interface EditBatchMediaRsp {
@@ -219,12 +219,12 @@ export interface EditScenceResult {
 }
 
 export interface EditShareAlbumEventParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumId: string;
-    albumOwner?: BlackList | null;
-    desc: string;
-    batchInfoExt: BatchExt[];
+    albumId?: string;
+    albumOwner?: BlackListInput | null;
+    desc?: string;
+    batchInfoExt?: BatchExtInput[];
 }
 
 export interface EditShareAlbumEventRsp {
@@ -238,11 +238,11 @@ export interface EditShareAlbumEventRsp {
 }
 
 export interface EditTravelAlbumScenceParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    album?: AlbumInfo | null;
-    scences: Scence[];
-    photos: EditBatchMediaParam.Photos[];
+    album?: AlbumInfoInput | null;
+    scences?: Scence[];
+    photos?: EditBatchMediaParam.Photos[];
 }
 
 export interface EditTravelAlbumScenceRsp {
@@ -283,13 +283,27 @@ export interface Event {
     nodeAttr: number[];
 }
 
+export interface EventInput {
+    type?: number;
+    title?: string;
+    content?: string;
+    attachInfo?: string;
+    beginTime: Int64String;
+    endTime: Int64String;
+    bindingType?: number;
+    disable?: boolean;
+    itemCount?: number;
+    isSpecialDayNode?: boolean;
+    nodeAttr?: number[];
+}
+
 export interface ForwardAlbumToQzoneParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumId: string;
-    coverUrl: string;
-    albumOwner?: BlackList | null;
-    reason: string;
+    albumId?: string;
+    coverUrl?: string;
+    albumOwner?: BlackListInput | null;
+    reason?: string;
 }
 
 export interface InfoPhotosNo {
@@ -325,11 +339,11 @@ export interface InviteCheckForLoversAlbumRsp {
 }
 
 export interface JoinShareAlbumParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumId: string;
-    familyRole: number;
-    albumOwner?: BlackList | null;
+    albumId?: string;
+    familyRole?: number;
+    albumOwner?: BlackListInput | null;
 }
 
 export interface JoinShareAlbumRsp {
@@ -362,17 +376,17 @@ export interface LayerTailpageRecommendInfo {
 }
 
 export interface LayerTailpageRecommendReq {
-    seq: number;
-    enableCache: boolean;
-    canReadCache: boolean;
+    seq?: number;
+    enableCache?: boolean;
+    canReadCache?: boolean;
     requestTimeLine: RequestTimeLine;
-    currentAlbumId: string;
-    owner?: BlackList | null;
-    lloc: string;
-    feedActionDomainType: number;
-    entryLloc: string;
-    entryIsContinueBrowsing: boolean;
-    entrySceneType: number;
+    currentAlbumId?: string;
+    owner?: BlackListInput | null;
+    lloc?: string;
+    feedActionDomainType?: number;
+    entryLloc?: string;
+    entryIsContinueBrowsing?: boolean;
+    entrySceneType?: number;
 }
 
 export interface LbsArea {
@@ -386,14 +400,25 @@ export interface LbsArea {
     userConfirmed: boolean;
 }
 
+export interface LbsAreaInput {
+    photoNum?: number;
+    lbsPhotoNum?: number;
+    startShootTime: Int64String;
+    endShootTime: Int64String;
+    lbsInfo: LbsInput;
+    desc?: string;
+    sceneryName?: string;
+    userConfirmed?: boolean;
+}
+
 export interface LikeParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumId: string;
-    mediaId: string;
-    albumOwner?: BlackList | null;
-    likeKey: string;
-    likeType: number;
+    albumId?: string;
+    mediaId?: string;
+    albumOwner?: BlackListInput | null;
+    likeKey?: string;
+    likeType?: number;
 }
 
 export interface MediaLbsAreaList {
@@ -405,26 +430,26 @@ export interface MediaLbsAreaList {
 }
 
 export interface ModifyDesc {
-    modifyTypes: number[];
+    modifyTypes?: number[];
 }
 
 export interface MoveBatchParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    srcAlbumid: string;
-    srcPicidList: string[];
-    dstAlbumid: string;
+    srcAlbumid?: string;
+    srcPicidList?: string[];
+    dstAlbumid?: string;
 }
 
 export interface NTGetAlbumListReq {
-    seq: number;
-    enableCache: boolean;
-    canReadCache: boolean;
+    seq?: number;
+    enableCache?: boolean;
+    canReadCache?: boolean;
     requestTimeLine: RequestTimeLine;
-    user?: BlackList | null;
-    count: number;
-    attachInfo: string;
-    scene: number;
+    user?: BlackListInput | null;
+    count?: number;
+    attachInfo?: string;
+    scene?: number;
 }
 
 export interface NTGetAlbumListRsp {
@@ -474,32 +499,32 @@ export interface PhotoListByTimeLineInfo {
 }
 
 export interface PhotoListByTimeLineReq {
-    seq: number;
-    enableCache: boolean;
-    canReadCache: boolean;
+    seq?: number;
+    enableCache?: boolean;
+    canReadCache?: boolean;
     requestTimeLine: RequestTimeLine;
-    owner?: BlackList | null;
-    albumId: string;
-    attachInfo: string;
+    owner?: BlackListInput | null;
+    albumId?: string;
+    attachInfo?: string;
     timeLineParam: TimeLineParam;
-    sortType: number;
-    timeLineParamBase16: string;
+    sortType?: number;
+    timeLineParamBase16?: string;
 }
 
 export interface PhotoListReq {
-    seq: number;
-    enableCache: boolean;
-    canReadCache: boolean;
+    seq?: number;
+    enableCache?: boolean;
+    canReadCache?: boolean;
     requestTimeLine: RequestTimeLine;
-    owner?: BlackList | null;
-    albumId: string;
-    attachInfo: string;
-    curLloc: string;
-    reqUrl: string;
-    scene: number;
-    sortType: number;
-    sharer?: BlackList | null;
-    needPos: boolean;
+    owner?: BlackListInput | null;
+    albumId?: string;
+    attachInfo?: string;
+    curLloc?: string;
+    reqUrl?: string;
+    scene?: number;
+    sortType?: number;
+    sharer?: BlackListInput | null;
+    needPos?: boolean;
     questionAnswer: QuestionAnswer;
 }
 
@@ -541,60 +566,60 @@ export interface Photos {
 }
 
 export interface PhotosNoLocationParam {
-    reqType: number;
+    reqType?: number;
     batchLinkId: Int64String;
-    batchExt: BatchExt[];
-    timeLineParam: Event;
+    batchExt?: BatchExtInput[];
+    timeLineParam: EventInput;
 }
 
 export interface PhotosNoLocationReq {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumOwner?: BlackList | null;
-    albumId: string;
-    attachInfo: string;
+    albumOwner?: BlackListInput | null;
+    albumId?: string;
+    attachInfo?: string;
     param: PhotosNoLocationParam;
-    sortType: number;
+    sortType?: number;
 }
 
 export interface PhotosNoShootTimeReq {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumOwner?: BlackList | null;
-    albumId: string;
-    attachInfo: string;
+    albumOwner?: BlackListInput | null;
+    albumId?: string;
+    attachInfo?: string;
 }
 
 export interface QueryAlbumListParams {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumId: string;
-    albumOwner?: BlackList | null;
+    albumId?: string;
+    albumOwner?: BlackListInput | null;
 }
 
 export interface QueryTabByTimeLineParams {
-    seq: number;
-    enableCache: boolean;
-    canReadCache: boolean;
+    seq?: number;
+    enableCache?: boolean;
+    canReadCache?: boolean;
     requestTimeLine: RequestTimeLine;
-    owner?: BlackList | null;
-    attachInfo: string;
+    owner?: BlackListInput | null;
+    attachInfo?: string;
     timeLineParam: TimeLineParam;
 }
 
 export interface QueryTabParams {
-    seq: number;
-    enableCache: boolean;
-    canReadCache: boolean;
+    seq?: number;
+    enableCache?: boolean;
+    canReadCache?: boolean;
     requestTimeLine: RequestTimeLine;
-    owner?: BlackList | null;
-    attachInfo: string;
+    owner?: BlackListInput | null;
+    attachInfo?: string;
 }
 
 export interface QuestionAnswer {
-    questionId: number;
-    questionText: string;
-    answer: string;
+    questionId?: number;
+    questionText?: string;
+    answer?: string;
 }
 
 export interface Qzone {
@@ -613,13 +638,13 @@ export interface RecommendMedia {
 }
 
 export interface RespondToJoinRequestParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    joinSource: number;
-    albumId: string;
-    pendingUsers: BlackList[];
-    albumOwner?: BlackList | null;
-    action: number;
+    joinSource?: number;
+    albumId?: string;
+    pendingUsers?: BlackListInput[];
+    albumOwner?: BlackListInput | null;
+    action?: number;
 }
 
 export interface ResultEntry {
@@ -634,8 +659,8 @@ export interface SameAlbumInfo {
 }
 
 export interface Scence {
-    operation: number;
-    lbsArea: LbsArea;
+    operation?: number;
+    lbsArea: LbsAreaInput;
     lbsAreaStartTime: Int64String;
 }
 
@@ -676,10 +701,10 @@ export interface ShareOutside {
 }
 
 export interface SortPicParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumId: string;
-    sortType: number;
+    albumId?: string;
+    sortType?: number;
 }
 
 export interface TimeLine {
@@ -687,8 +712,8 @@ export interface TimeLine {
 }
 
 export interface TimeLineParam {
-    type: number;
-    event: Event;
+    type?: number;
+    event: EventInput;
 }
 
 export interface Toast {
@@ -712,11 +737,11 @@ export interface UpdateAlbumListPageInfoRsp {
 }
 
 export interface VerifyAlbumQuestionParam {
-    seq: number;
+    seq?: number;
     requestTimeLine: RequestTimeLine;
-    albumId: string;
+    albumId?: string;
     questionAnswer: QuestionAnswer;
-    albumOwner?: BlackList | null;
+    albumOwner?: BlackListInput | null;
 }
 
 export interface VerifyAlbumQuestionRsp {
@@ -765,31 +790,31 @@ export interface WxMiniapp {
 
 export namespace AddComment {
     export interface CommentParam {
-        seq: number;
+        seq?: number;
         requestTimeLine: RequestTimeLine;
-        albumId: string;
-        mediaId: string;
+        albumId?: string;
+        mediaId?: string;
         batchId: Int64String;
-        content: Content[];
-        commentType: number;
-        albumOwner?: BlackList | null;
+        content?: ContentInput[];
+        commentType?: number;
+        albumOwner?: BlackListInput | null;
     }
 
 }
 
 export namespace AddReply {
     export interface ReplyParam {
-        seq: number;
+        seq?: number;
         requestTimeLine: RequestTimeLine;
-        albumId: string;
-        mediaId: string;
+        albumId?: string;
+        mediaId?: string;
         batchId: Int64String;
-        commentId: string;
-        content: Content[];
-        commentType: number;
-        albumOwner?: BlackList | null;
-        momentTime: number;
-        targetUser?: BlackList | null;
+        commentId?: string;
+        content?: ContentInput[];
+        commentType?: number;
+        albumOwner?: BlackListInput | null;
+        momentTime?: number;
+        targetUser?: BlackListInput | null;
     }
 
 }
@@ -811,102 +836,102 @@ export namespace CreateAlbum {
 
 export namespace DeleteAlbum {
     export interface AlbumInfo {
-        seq: number;
+        seq?: number;
         requestTimeLine: RequestTimeLine;
-        album?: AlbumInfo | null;
-        recycleNotVisible: boolean;
+        album?: AlbumInfoInput | null;
+        recycleNotVisible?: boolean;
     }
 
 }
 
 export namespace DeleteComment {
     export interface CommentParam {
-        seq: number;
+        seq?: number;
         requestTimeLine: RequestTimeLine;
-        albumId: string;
-        mediaId: string;
+        albumId?: string;
+        mediaId?: string;
         batchId: Int64String;
-        commentId: string;
-        commentType: number;
-        albumOwner?: BlackList | null;
+        commentId?: string;
+        commentType?: number;
+        albumOwner?: BlackListInput | null;
     }
 
 }
 
 export namespace DeleteReply {
     export interface ReplyParam {
-        seq: number;
+        seq?: number;
         requestTimeLine: RequestTimeLine;
-        albumId: string;
-        mediaId: string;
+        albumId?: string;
+        mediaId?: string;
         batchId: Int64String;
-        commentId: string;
-        replyId: string;
-        commentType: number;
-        albumOwner?: BlackList | null;
+        commentId?: string;
+        replyId?: string;
+        commentType?: number;
+        albumOwner?: BlackListInput | null;
     }
 
 }
 
 export namespace EditBatchMediaParam {
     export interface Photos {
-        picId: string;
-        name: string;
-        desc: string;
+        picId?: string;
+        name?: string;
+        desc?: string;
         shootTime: Int64String;
-        opmask: Int64String[];
-        lbs: Lbs;
+        opmask?: Int64String[];
+        lbs: LbsInput;
     }
 
 }
 
 export namespace EnableCache {
     export interface AlbumInfo {
-        seq: number;
-        enableCache: boolean;
-        canReadCache: boolean;
+        seq?: number;
+        enableCache?: boolean;
+        canReadCache?: boolean;
         requestTimeLine: RequestTimeLine;
-        albumId: string;
-        reqType: number;
-        owner?: BlackList | null;
-        accessKey: string;
-        shareCiphertext: string;
-        reqSharedAlbum: number;
+        albumId?: string;
+        reqType?: number;
+        owner?: BlackListInput | null;
+        accessKey?: string;
+        shareCiphertext?: string;
+        reqSharedAlbum?: number;
     }
 
 }
 
 export namespace FamilyRole {
     export interface AlbumInfo {
-        seq: number;
+        seq?: number;
         requestTimeLine: RequestTimeLine;
-        album?: AlbumInfo | null;
-        familyRole: number;
+        album?: AlbumInfoInput | null;
+        familyRole?: number;
     }
 
 }
 
 export namespace GetShareInfo {
     export interface ShareInfo {
-        seq: number;
-        enableCache: boolean;
-        canReadCache: boolean;
+        seq?: number;
+        enableCache?: boolean;
+        canReadCache?: boolean;
         requestTimeLine: RequestTimeLine;
-        owner?: BlackList | null;
-        scene: number;
-        albumId: string;
-        lloc: string;
-        vid: string;
+        owner?: BlackListInput | null;
+        scene?: number;
+        albumId?: string;
+        lloc?: string;
+        vid?: string;
     }
 
 }
 
 export namespace RemoveAlbumMember {
     export interface AlbumMemberParam {
-        seq: number;
+        seq?: number;
         requestTimeLine: RequestTimeLine;
-        albumId: string;
-        removeUser: Sharer;
+        albumId?: string;
+        removeUser: SharerInput;
     }
 
 }
@@ -926,12 +951,12 @@ export namespace Result {
 
 export namespace UpdateAlbumMember {
     export interface AlbumMemberParam {
-        seq: number;
+        seq?: number;
         requestTimeLine: RequestTimeLine;
-        updateDesc: number;
-        albumId: string;
-        changeUser: Sharer;
-        albumOwner?: BlackList | null;
+        updateDesc?: number;
+        albumId?: string;
+        changeUser: SharerInput;
+        albumOwner?: BlackListInput | null;
     }
 
 }

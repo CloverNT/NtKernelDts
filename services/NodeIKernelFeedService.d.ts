@@ -2,9 +2,9 @@
 
 import type * as GProModels from "../common/gpro-models";
 import type { NoticeType, SceneType } from "../common/enums";
-import type { BusinessParam, ChannelSign, Comment, DoFeedPreferRsp, EmotionReaction, Feed, FeedService, GuildInteractiveNotificationItem, Like, Msg, Navigation, PicInfo, Recommend, Reply, RichContents, ShareAttaData, SourceData, Tail } from "../common/gpro-models";
+import type { BusinessParam, ChannelSign, Comment, CommentInput, DoFeedPreferRsp, EmotionReaction, EmotionReactionInput, ExtInfoInput, Feed, FeedInput, FeedService, GuildInteractiveNotificationItem, Like, LikeInput, Msg, Navigation, PicInfo, PicInfoInput, Recommend, Reply, ReplyInput, RichContents, RichContentsInput, ShareAttaData, SourceData, Tail } from "../common/gpro-models";
 import type { Int64String } from "../common/primitives";
-import type { FeedData, Item, MapInfo, Result, ShareInfo, ShareRsp, TextContent } from "../common/shared-models";
+import type { FeedData, Item, MapInfo, MapInfoInput, Result, ShareInfoInput, ShareRsp, TextContent, TextContentInput } from "../common/shared-models";
 
 export interface AuthorFansWriteAuthRsp {
     postPublish: number;
@@ -26,20 +26,25 @@ export interface Capsule {
     text: string;
 }
 
+export interface CapsuleInput {
+    avatarMetaList?: string[];
+    text?: string;
+}
+
 export interface CardInfo {
     channelId: Int64String;
     scheduleId: Int64String;
 }
 
 export interface ClientContent {
-    clientImageContents: ClientImageContent[];
-    clientVideoContents: ClientVideoContent[];
+    clientImageContents?: ClientImageContent[];
+    clientVideoContents?: ClientVideoContent[];
 }
 
 export interface ClientImageContent {
-    taskId: string;
-    picId: string;
-    url: string;
+    taskId?: string;
+    picId?: string;
+    url?: string;
     isOrig?: boolean | null;
     origSize?: number | null;
     isGif?: boolean | null;
@@ -47,10 +52,10 @@ export interface ClientImageContent {
 }
 
 export interface ClientVideoContent {
-    taskId: string;
-    videoId: string;
-    videoUrl: string;
-    coverUrl: string;
+    taskId?: string;
+    videoId?: string;
+    videoUrl?: string;
+    coverUrl?: string;
 }
 
 export interface CommentSummary {
@@ -59,8 +64,8 @@ export interface CommentSummary {
 }
 
 export interface Count {
-    beforeTargetFeed: number;
-    afterTargetFeed: number;
+    beforeTargetFeed?: number;
+    afterTargetFeed?: number;
 }
 
 export interface DecodeBusiDataRsp {
@@ -117,6 +122,14 @@ export interface Divider {
     icon: string;
 }
 
+export interface DividerInput {
+    need?: boolean;
+    text?: string;
+    schemaText?: string;
+    schema?: string;
+    icon?: string;
+}
+
 export interface DoCollectRsp {
     totalCollectCount: Int64String;
 }
@@ -153,18 +166,18 @@ export interface DynamicPageRecommendRsp {
 export interface EncodeArkCommonInfo {
     guildId: Int64String;
     channelId: Int64String;
-    from: string;
-    biz: string;
+    from?: string;
+    biz?: string;
     shareData: ShareData;
-    ntGuildId: string;
-    ntChannelId: string;
+    ntGuildId?: string;
+    ntChannelId?: string;
     businessParam: BusinessParam;
 }
 
 export interface ExtInfo {
-    streamPginSourceName: string;
-    visitFrom: string;
-    sessionId: string;
+    streamPginSourceName?: string;
+    visitFrom?: string;
+    sessionId?: string;
 }
 
 export interface ExternalCommentsRsp {
@@ -174,6 +187,11 @@ export interface ExternalCommentsRsp {
 export interface FeedAbstract {
     title: string;
     thumbnail: Thumbnail;
+}
+
+export interface FeedAbstractInput {
+    title?: string;
+    thumbnail: ThumbnailInput;
 }
 
 export interface FeedCommentsRsp {
@@ -215,20 +233,20 @@ export interface FeedNoticesInfo {
 }
 
 export interface FeedParam {
-    userId: string;
-    feedId: string;
+    userId?: string;
+    feedId?: string;
     createTime: Int64String;
 }
 
 export interface FeedRichMediaDownloadReq {
-    feed_id: string;
+    feed_id?: string;
     sub_id?: string | null;
-    file_id: string;
-    file_type: number;
+    file_id?: string;
+    file_type?: number;
     level_type?: number | null;
-    save_path: string;
+    save_path?: string;
     feeds_type?: number | null;
-    url: string;
+    url?: string;
 }
 
 export interface FeedRichMediaInfo {
@@ -262,17 +280,23 @@ export interface FeedsInfos {
     postInteraction: number;
 }
 
+export interface FeedsInfosInput {
+    tinyId: Int64String;
+    feedId?: string;
+    postInteraction?: number;
+}
+
 export interface Filter {
-    needLive: boolean;
-    needVoice: boolean;
-    needScheduler: boolean;
-    needSysMsg: boolean;
-    needSum: boolean;
+    needLive?: boolean;
+    needVoice?: boolean;
+    needScheduler?: boolean;
+    needSysMsg?: boolean;
+    needSum?: boolean;
 }
 
 export interface FilterCondition {
     guildId: Int64String;
-    channelIds: Int64String[];
+    channelIds?: Int64String[];
 }
 
 export interface FoldRegionInfo {
@@ -281,51 +305,51 @@ export interface FoldRegionInfo {
 }
 
 export interface GProAppealFeedProcessReq {
-    feedId: string;
+    feedId?: string;
     guildId: Int64String;
     channelId: Int64String;
 }
 
 export interface GProAuthorFansWriteAuthReq {
-    postPublishFilter: number;
-    postInteractionFilter: number;
-    feedsInfos: FeedsInfos[];
+    postPublishFilter?: number;
+    postInteractionFilter?: number;
+    feedsInfos?: FeedsInfosInput[];
 }
 
 export interface GProBatchEssenceReq {
-    feedIds: string[];
-    action: number;
-    extInfo: GProModels.ExtInfo;
+    feedIds?: string[];
+    action?: number;
+    extInfo: ExtInfoInput;
     guildId: Int64String;
-    channelIds: Int64String[];
+    channelIds?: Int64String[];
 }
 
 export interface GProBatchGetFeedDetailReq {
-    extInfo: GProModels.ExtInfo;
-    from: number;
-    feedParamList: FeedParam[];
-    detailType: number;
+    extInfo: ExtInfoInput;
+    from?: number;
+    feedParamList?: FeedParam[];
+    detailType?: number;
     channelSign?: ChannelSign | null;
 }
 
 export interface GProBatchManageOperateExclude {
-    feedIds: string[];
-    selectChannel: boolean;
-    searchWord: string;
+    feedIds?: string[];
+    selectChannel?: boolean;
+    searchWord?: string;
 }
 
 export interface GProBatchManageOperateReq {
     guildId: Int64String;
     orgChannelId: Int64String;
-    operateType: number;
+    operateType?: number;
     include: GProBatchManageOperateExclude;
     exclude: GProBatchManageOperateExclude;
     channelId: Int64String;
-    removePoster: boolean;
+    removePoster?: boolean;
 }
 
 export interface GProBatchTransThirdPlatformURLReq {
-    urls: string[];
+    urls?: string[];
 }
 
 export interface GProChannel {
@@ -334,74 +358,80 @@ export interface GProChannel {
     hiddenPostChannel: number;
 }
 
+export interface GProChannelInput {
+    channelId: Int64String;
+    name?: string;
+    hiddenPostChannel?: number;
+}
+
 export interface GProCreateShareReq {
-    info: ShareInfo;
+    info: ShareInfoInput;
 }
 
 export interface GProDeleteInteractReq {
-    psvFeedId: string;
+    psvFeedId?: string;
     guildId: Int64String;
     channelId: Int64String;
 }
 
 export interface GProDoCollectReq {
-    feedId: string;
-    action: number;
+    feedId?: string;
+    action?: number;
     stCommonExt: StCommonExt;
 }
 
 export interface GProDoFeedPreferReq {
-    feedId: string;
-    action: number;
+    feedId?: string;
+    action?: number;
     guildId: Int64String;
     channelId: Int64String;
-    extInfo: GProModels.ExtInfo;
-    from: number;
+    extInfo: ExtInfoInput;
+    from?: number;
 }
 
 export interface GProFeedGetGraySwitchReq {
-    appid: number;
+    appid?: number;
     param: Tail.GProGuildInfo;
 }
 
 export interface GProFeedLikeUserListReq {
-    feedId: string;
-    attachInfo: string;
-    pageLimit: number;
+    feedId?: string;
+    attachInfo?: string;
+    pageLimit?: number;
     guildId: Int64String;
-    needInsertList: UserInfo[];
+    needInsertList?: UserInfoInput[];
 }
 
 export interface GProFeedListViewContext {
-    feedListType: number;
+    feedListType?: number;
     guildId: Int64String;
     channelId: Int64String;
-    feedId: string;
+    feedId?: string;
     expireTime: Int64String;
-    extBuf: Uint8Array;
+    extBuf?: Uint8Array;
     count?: Count | null;
 }
 
 export interface GProFollowshipGetFeedsByIndexReq {
-    indexType: number;
+    indexType?: number;
     indexParam: IndexParam;
-    cookie: Uint8Array;
-    count: number;
+    cookie?: Uint8Array;
+    count?: number;
 }
 
 export interface GProGetCategoryAggregationReq {
     categoryType: Int64String;
-    count: number;
-    feedAttchInfo: string;
+    count?: number;
+    feedAttchInfo?: string;
     guildId: Int64String;
 }
 
 export interface GProGetChannelTimelineFeedsParam {
     req?: GProGetGuildFeedsReq | null;
-    needCache: boolean;
-    source: number;
-    checkShouldNavigateToLastViewedFeed: boolean;
-    transBuf: Uint8Array;
+    needCache?: boolean;
+    source?: number;
+    checkShouldNavigateToLastViewedFeed?: boolean;
+    transBuf?: Uint8Array;
 }
 
 export interface GProGetChannelTimelineFeedsResult {
@@ -412,33 +442,33 @@ export interface GProGetChannelTimelineFeedsResult {
 }
 
 export interface GProGetCommentSummaryReq {
-    feedId: string;
+    feedId?: string;
 }
 
 export interface GProGetDetailRecommendFeedsReq {
-    feedId: string;
-    count: number;
-    attachInfo: Uint8Array;
+    feedId?: string;
+    count?: number;
+    attachInfo?: Uint8Array;
     guildId: Int64String;
 }
 
 export interface GProGetDynamicPageRecommendReq {
     source: SourceData;
-    cookies: Uint8Array;
-    direction: number;
-    refreshNum: number;
-    sessionId: string;
-    busiInfo: string;
-    visitorMsg: Uint8Array;
-    userRecommendType: number;
-    navigationVersion: string;
-    tabType: number;
+    cookies?: Uint8Array;
+    direction?: number;
+    refreshNum?: number;
+    sessionId?: string;
+    busiInfo?: string;
+    visitorMsg?: Uint8Array;
+    userRecommendType?: number;
+    navigationVersion?: string;
+    tabType?: number;
 }
 
 export interface GProGetExternalCommentsReq {
-    feed?: Feed | null;
-    renderSticker: boolean;
-    from: number;
+    feed?: FeedInput | null;
+    renderSticker?: boolean;
+    from?: number;
 }
 
 export interface GProGetFeedCountReq {
@@ -447,31 +477,31 @@ export interface GProGetFeedCountReq {
 }
 
 export interface GProGetFeedNoticesReq {
-    pageNum: number;
-    attachInfo: string;
+    pageNum?: number;
+    attachInfo?: string;
     guildID: Int64String;
     channelID: Int64String;
-    serviceType: number;
-    reqScene: number;
+    serviceType?: number;
+    reqScene?: number;
 }
 
 export interface GProGetFeedsByIndexReq {
-    indexType: number;
+    indexType?: number;
     indexParam: IndexParam;
-    cookie: Uint8Array;
-    count: number;
+    cookie?: Uint8Array;
+    count?: number;
 }
 
 export interface GProGetFeedsReq {
-    feedIds: string[];
+    feedIds?: string[];
 }
 
 export interface GProGetGuildEssenceFeedsParam {
     req?: GProGetGuildFeedsReq | null;
-    needCache: boolean;
-    source: number;
-    checkShouldNavigateToLastViewedFeed: boolean;
-    transBuf: Uint8Array;
+    needCache?: boolean;
+    source?: number;
+    checkShouldNavigateToLastViewedFeed?: boolean;
+    transBuf?: Uint8Array;
 }
 
 export interface GProGetGuildEssenceFeedsResult {
@@ -484,23 +514,23 @@ export interface GProGetGuildEssenceFeedsResult {
 
 export interface GProGetGuildFeedsParam {
     req?: GProGetGuildFeedsReq | null;
-    needCache: boolean;
-    source: number;
-    checkShouldNavigateToLastViewedFeed: boolean;
-    transBuf: Uint8Array;
+    needCache?: boolean;
+    source?: number;
+    checkShouldNavigateToLastViewedFeed?: boolean;
+    transBuf?: Uint8Array;
 }
 
 export interface GProGetGuildFeedsReq {
-    extInfo?: GProModels.ExtInfo | null;
-    count: number;
-    from: number;
+    extInfo?: ExtInfoInput | null;
+    count?: number;
+    from?: number;
     channelSign?: ChannelSign | null;
-    feedAttchInfo: string;
+    feedAttchInfo?: string;
     sortOption?: number | null;
     groupTransDataList?: Uint8Array[] | null;
     needChannelList?: boolean | null;
-    contentType: number;
-    renderSticker: boolean;
+    contentType?: number;
+    renderSticker?: boolean;
 }
 
 export interface GProGetGuildFeedsResult {
@@ -530,34 +560,53 @@ export interface GProGetGuildFeedsResultRsp {
     msgSumV2: Uint8Array;
 }
 
+export interface GProGetGuildFeedsResultRspInput {
+    vecFeedList?: FeedInput[];
+    isFinish?: number;
+    feedAttchInfo?: string;
+    traceId?: string;
+    topFeeds?: TopFeedInput[];
+    channels?: GProChannelInput[];
+    advInfo?: Uint8Array;
+    msgSum?: Uint8Array;
+    token?: Uint8Array;
+    hasFeed?: boolean;
+    msgSumType?: number;
+    isFrontFinish?: number;
+    frontFeedAttachInfo?: Uint8Array;
+    forceInsertedFeeds?: FeedInput[];
+    divider: DividerInput;
+    msgSumV2?: Uint8Array;
+}
+
 export interface GProGetImmersiveFeedsReq {
-    from: number;
+    from?: number;
     guildId: Int64String;
     channelId: Int64String;
-    count: number;
-    attachInfo: Uint8Array;
-    feedId: string;
-    visitorMsg: Uint8Array;
+    count?: number;
+    attachInfo?: Uint8Array;
+    feedId?: string;
+    visitorMsg?: Uint8Array;
     topicId: Int64String;
-    sessionId: string;
-    categoryId: number;
-    showedVideoNum: number;
-    adGetReqNew: Uint8Array;
+    sessionId?: string;
+    categoryId?: number;
+    showedVideoNum?: number;
+    adGetReqNew?: Uint8Array;
     uid: Int64String;
-    forceFeedIds: string[];
+    forceFeedIds?: string[];
     startScore: Int64String;
 }
 
 export interface GProGetJoinedRecommendItemsReq {
-    transInfo: string;
-    sessionId: string;
-    moduleIds: number[];
-    cookies: Uint8Array;
+    transInfo?: string;
+    sessionId?: string;
+    moduleIds?: number[];
+    cookies?: Uint8Array;
 }
 
 export interface GProGetMultiChannelFeedsReq {
-    limit: number;
-    feedAttachInfo: string;
+    limit?: number;
+    feedAttachInfo?: string;
     filterCondition: FilterCondition;
 }
 
@@ -566,28 +615,28 @@ export interface GProGetMyJoinGuildReq {
 }
 
 export interface GProGetNextPageRepliesReq {
-    feedId: string;
-    commentId: string;
-    pageSize: number;
-    attachInfo: string;
+    feedId?: string;
+    commentId?: string;
+    pageSize?: number;
+    attachInfo?: string;
     channelSign?: ChannelSign | null;
-    renderSticker: boolean;
+    renderSticker?: boolean;
 }
 
 export interface GProGetNoticesReq {
-    extInfo: GProModels.ExtInfo;
-    pageNum: number;
-    attachInfo: string;
+    extInfo: ExtInfoInput;
+    pageNum?: number;
+    attachInfo?: string;
     guildID: Int64String;
     channelID: Int64String;
-    serviceType: number;
+    serviceType?: number;
 }
 
 export interface GProGetProfileFeedsReq {
-    count: number;
-    from: number;
-    feedAttchInfo: string;
-    listType: number;
+    count?: number;
+    from?: number;
+    feedAttchInfo?: string;
+    listType?: number;
     guildId: Int64String;
     uid: Int64String;
     uin: Int64String;
@@ -595,23 +644,23 @@ export interface GProGetProfileFeedsReq {
 
 export interface GProGetTopFeedConfigReq {
     guildId: Int64String;
-    sceneType: SceneType;
+    sceneType?: SceneType;
 }
 
 export interface GProGetTopFeedsReq {
     guildId: Int64String;
     channelId: Int64String;
-    serviceType: number;
+    serviceType?: number;
 }
 
 export interface GProGetTopicFeedsReq {
     topicId: Int64String;
-    count: number;
-    getType: number;
-    attachInfo: Uint8Array;
-    topFeedId: string;
+    count?: number;
+    getType?: number;
+    attachInfo?: Uint8Array;
+    topFeedId?: string;
     guildId: Int64String;
-    renderSticker: boolean;
+    renderSticker?: boolean;
 }
 
 export interface GProGetUserPageDigestContentListReq {
@@ -619,22 +668,22 @@ export interface GProGetUserPageDigestContentListReq {
 }
 
 export interface GProImpeachReq {
-    extInfo?: GProModels.ExtInfo | null;
-    impeachType: number;
-    feed?: Feed | null;
-    comment?: Comment | null;
-    reply?: Reply | null;
+    extInfo?: ExtInfoInput | null;
+    impeachType?: number;
+    feed?: FeedInput | null;
+    comment?: CommentInput | null;
+    reply?: ReplyInput | null;
 }
 
 export interface GProMediaLogicGetGuildFileQuotaReq {
-    extInfo: GProModels.ExtInfo;
+    extInfo: ExtInfoInput;
 }
 
 export interface GProMoveFeedReq {
     guildId: Int64String;
     channelId: Int64String;
     originalChannelId: Int64String;
-    feedId: string;
+    feedId?: string;
 }
 
 export interface GProMoveFeedRsp {
@@ -642,12 +691,12 @@ export interface GProMoveFeedRsp {
 
 export interface GProPreloadGuildFeedsReq {
     guildId: Int64String;
-    latestFeedId: string;
+    latestFeedId?: string;
     latestContentTime: Int64String;
     filter: Filter;
-    token: Uint8Array;
-    getType: number;
-    sortOption: number;
+    token?: Uint8Array;
+    getType?: number;
+    sortOption?: number;
 }
 
 export interface GProPreloadGuildFeedsRsp {
@@ -661,161 +710,161 @@ export interface GProPreloadGuildFeedsRsp {
 }
 
 export interface GProPushEssenceFeedReq {
-    feedId: string;
-    extInfoList: MapInfo[];
+    feedId?: string;
+    extInfoList?: MapInfoInput[];
 }
 
 export interface GProRemoveRecommendReq {
-    feedId: string;
+    feedId?: string;
     operateType: Int64String;
     guildId: Int64String;
 }
 
 export interface GProReportRecentViewFeedReq {
-    reportType: number;
-    feedId: string;
+    reportType?: number;
+    feedId?: string;
 }
 
 export interface GProSearchTopicReq {
-    keyWord: string;
-    cookie: Uint8Array;
+    keyWord?: string;
+    cookie?: Uint8Array;
 }
 
 export interface GProSetFeedDislikesReq {
-    feedId: string;
-    operateType: number;
+    feedId?: string;
+    operateType?: number;
     extInfo: ExtInfo;
 }
 
 export interface GProSetTopCommentReq {
     guildId: Int64String;
     channelId: Int64String;
-    feedId: string;
-    commentId: string;
-    setType: number;
-    extInfoList: MapInfo[];
+    feedId?: string;
+    commentId?: string;
+    setType?: number;
+    extInfoList?: MapInfoInput[];
 }
 
 export interface GProSetTopCommentRsp {
 }
 
 export interface GProStAlterFeedReq {
-    extInfo?: GProModels.ExtInfo | null;
-    feed?: Feed | null;
+    extInfo?: ExtInfoInput | null;
+    feed?: FeedInput | null;
     busiReqData?: Uint8Array | null;
     mBitmap?: Int64String | null;
     from?: number | null;
     src?: number | null;
-    alterFeedExtInfoList?: MapInfo[] | null;
-    jsonFeed: string;
+    alterFeedExtInfoList?: MapInfoInput[] | null;
+    jsonFeed?: string;
     clientContent: ClientContent;
-    updateTopStatus: number;
+    updateTopStatus?: number;
     httpReqInfo: HttpReqInfo;
 }
 
 export interface GProStDataReportData {
-    tableID: number;
-    reportDataList: ReportData[];
-    extInfoList: MapInfo[];
-    byteExtInfoList: MapInfo[];
+    tableID?: number;
+    reportDataList?: ReportData[];
+    extInfoList?: MapInfoInput[];
+    byteExtInfoList?: MapInfoInput[];
 }
 
 export interface GProStDataReportReq {
-    dataList: GProStDataReportData[];
+    dataList?: GProStDataReportData[];
 }
 
 export interface GProStDelFeedReq {
-    extInfo: GProModels.ExtInfo;
-    feed?: Feed | null;
-    from: number;
-    src: number;
-    scene: number;
-    operateFeedOwner: number;
+    extInfo: ExtInfoInput;
+    feed?: FeedInput | null;
+    from?: number;
+    src?: number;
+    scene?: number;
+    operateFeedOwner?: number;
 }
 
 export interface GProStDoCommentReq {
-    extInfo?: GProModels.ExtInfo | null;
-    commentType: number;
-    comment?: Comment | null;
-    feed?: Feed | null;
+    extInfo?: ExtInfoInput | null;
+    commentType?: number;
+    comment?: CommentInput | null;
+    feed?: FeedInput | null;
     from?: number | null;
     busiReqData?: Uint8Array | null;
     src?: number | null;
-    commentContent?: RichContents | null;
-    jsonComment: string;
+    commentContent?: RichContentsInput | null;
+    jsonComment?: string;
     needSyncGroup?: boolean | null;
 }
 
 export interface GProStDoLikeReq {
-    extInfo?: GProModels.ExtInfo | null;
-    likeType: number;
-    like?: Like | null;
-    feed?: Feed | null;
+    extInfo?: ExtInfoInput | null;
+    likeType?: number;
+    like?: LikeInput | null;
+    feed?: FeedInput | null;
     busiReqData?: Uint8Array | null;
-    comment?: Comment | null;
-    reply?: Reply | null;
+    comment?: CommentInput | null;
+    reply?: ReplyInput | null;
     from?: number | null;
     src?: number | null;
-    emotionReaction?: EmotionReaction | null;
+    emotionReaction?: EmotionReactionInput | null;
 }
 
 export interface GProStDoReplyReq {
-    extInfo?: GProModels.ExtInfo | null;
-    replyType: number;
-    reply?: Reply | null;
-    comment?: Comment | null;
-    feed?: Feed | null;
+    extInfo?: ExtInfoInput | null;
+    replyType?: number;
+    reply?: ReplyInput | null;
+    comment?: CommentInput | null;
+    feed?: FeedInput | null;
     from?: number | null;
     busiReqData?: Uint8Array | null;
     src?: number | null;
-    replyContent?: RichContents | null;
-    jsonReply: string;
+    replyContent?: RichContentsInput | null;
+    jsonReply?: string;
     needSyncGroup?: boolean | null;
 }
 
 export interface GProStGetChannelFeedsReq {
-    extInfo?: GProModels.ExtInfo | null;
-    count: number;
-    from: number;
+    extInfo?: ExtInfoInput | null;
+    count?: number;
+    from?: number;
     channelSign?: ChannelSign | null;
-    feedAttchInfo: string;
+    feedAttchInfo?: string;
     sortOption?: number | null;
     groupTransDataList?: Uint8Array[] | null;
     needChannelList?: boolean | null;
-    contentType: number;
-    renderSticker: boolean;
+    contentType?: number;
+    renderSticker?: boolean;
 }
 
 export interface GProStGetFeedCommentsReq {
-    extInfo?: GProModels.ExtInfo | null;
-    userId: string;
-    feedId: string;
-    listNum: number;
-    from: number;
-    attchInfo: string;
+    extInfo?: ExtInfoInput | null;
+    userId?: string;
+    feedId?: string;
+    listNum?: number;
+    from?: number;
+    attchInfo?: string;
     entrySchema?: string | null;
     needInsertCommentID?: string | null;
     needInsertReplyID?: string | null;
     channelSign?: ChannelSign | null;
-    rankingType: number;
-    replyListNum: number;
-    needInsertCommentList: Comment[];
-    renderSticker: boolean;
+    rankingType?: number;
+    replyListNum?: number;
+    needInsertCommentList?: CommentInput[];
+    renderSticker?: boolean;
 }
 
 export interface GProStGetFeedDetailReq {
-    extInfo?: GProModels.ExtInfo | null;
-    from: number;
-    userId: string;
-    feedId: string;
+    extInfo?: ExtInfoInput | null;
+    from?: number;
+    userId?: string;
+    feedId?: string;
     createTime: Int64String;
-    detailType: number;
+    detailType?: number;
     channelSign?: ChannelSign | null;
-    disableReport: boolean;
-    contentType: number;
-    needExternalComment: boolean;
-    notReportReadCnt: boolean;
-    renderSticker: boolean;
+    disableReport?: boolean;
+    contentType?: number;
+    needExternalComment?: boolean;
+    notReportReadCnt?: boolean;
+    renderSticker?: boolean;
 }
 
 export interface GProStGetFeedDetailRsp {
@@ -828,16 +877,16 @@ export interface GProStGetFeedDetailRsp {
 }
 
 export interface GProStPublishFeedReq {
-    extInfo?: GProModels.ExtInfo | null;
-    feed?: Feed | null;
+    extInfo?: ExtInfoInput | null;
+    feed?: FeedInput | null;
     busiReqData?: Uint8Array | null;
     from?: number | null;
     src?: number | null;
-    storeFeedExtInfoList?: MapInfo[] | null;
-    jsonFeed: string;
+    storeFeedExtInfoList?: MapInfoInput[] | null;
+    jsonFeed?: string;
     clientContent?: ClientContent | null;
     needSyncGroup?: boolean | null;
-    needCreateOwnGuild: boolean;
+    needCreateOwnGuild?: boolean;
     httpReqInfo: HttpReqInfo;
 }
 
@@ -845,10 +894,10 @@ export interface GProTopChannelFeedReq {
     sceneType: SceneType;
     guildId: Int64String;
     channelId: Int64String;
-    feedId: string;
+    feedId?: string;
     cancelTime: Int64String;
-    pginSourceName: string;
-    visitFrom: string;
+    pginSourceName?: string;
+    visitFrom?: string;
 }
 
 export interface GProTopChannelFeedRsp {
@@ -857,33 +906,33 @@ export interface GProTopChannelFeedRsp {
 export interface GProTopFeedActionReq {
     guildId: Int64String;
     channelId: Int64String;
-    feedId: string;
-    userId: string;
+    feedId?: string;
+    userId?: string;
     createTime: Int64String;
-    action: number;
-    labelId: number;
+    action?: number;
+    labelId?: number;
     cancelTime: Int64String;
-    needNotify: boolean;
-    roleIds: Int64String[];
-    cardType: number;
-    topType: number;
-    extInfo: GProModels.ExtInfo;
+    needNotify?: boolean;
+    roleIds?: Int64String[];
+    cardType?: number;
+    topType?: number;
+    extInfo: ExtInfoInput;
 }
 
 export interface GProTopFeedActionRsp {
 }
 
 export interface GProUnDoDelFeedReq {
-    feedId: string;
+    feedId?: string;
     createTime: Int64String;
-    userId: string;
+    userId?: string;
     guildId: Int64String;
     channelId: Int64String;
 }
 
 export interface GProUpdateFeedInteractSwitchReq {
-    feedId: string;
-    operateType: number;
+    feedId?: string;
+    operateType?: number;
     guildId: Int64String;
     channelId: Int64String;
 }
@@ -900,6 +949,20 @@ export interface GproGetChannelFeedsRspInfo {
     capsule: Capsule;
     traceId: string;
     channels: GProChannel[];
+}
+
+export interface GproGetChannelFeedsRspInfoInput {
+    extInfo: ExtInfoInput;
+    vecFeedList?: FeedInput[];
+    isFinish?: number;
+    user?: FeedService.UserInfoInput | null;
+    feedAttchInfo?: string;
+    refreshToast: TextContentInput;
+    headInfo: HeadInfoInput;
+    topFeeds?: TopFeedInput[];
+    capsule: CapsuleInput;
+    traceId?: string;
+    channels?: GProChannelInput[];
 }
 
 export interface GraySwitchRsp {
@@ -928,11 +991,17 @@ export interface HeadInfo {
     joinDesc: string;
 }
 
+export interface HeadInfoInput {
+    headPic?: PicInfoInput | null;
+    feedCountDesc?: string;
+    joinDesc?: string;
+}
+
 export interface HttpReqInfo {
-    pskey: string;
-    appid: string;
-    env: number;
-    routeId: string;
+    pskey?: string;
+    appid?: string;
+    env?: number;
+    routeId?: string;
 }
 
 export interface ImmersiveFeedsRsp {
@@ -984,6 +1053,12 @@ export interface LabelInfo {
     id: number;
     text: string;
     color: number;
+}
+
+export interface LabelInfoInput {
+    id?: number;
+    text?: string;
+    color?: number;
 }
 
 export interface LocalFeelJumpInfo {
@@ -1039,9 +1114,9 @@ export interface Operation {
 }
 
 export interface Page {
-    businessTypeFilterList: number[];
+    businessTypeFilterList?: number[];
     count: Int64String;
-    cookie: string;
+    cookie?: string;
 }
 
 export interface PattonInfo {
@@ -1078,24 +1153,29 @@ export interface RecentViewData {
 }
 
 export interface ReportData {
-    key: string;
-    value: Uint8Array;
+    key?: string;
+    value?: Uint8Array;
 }
 
 export interface ShareData {
-    sessionId: string;
-    list: Msg[];
+    sessionId?: string;
+    list?: Msg[];
 }
 
 export interface StCommonExt {
-    mapInfoList: MapInfo[];
-    attachInfo: string;
-    mapBytesInfoList: MapInfo[];
+    mapInfoList?: MapInfoInput[];
+    attachInfo?: string;
+    mapBytesInfoList?: MapInfoInput[];
 }
 
 export interface Thumbnail {
     url: string;
     type: number;
+}
+
+export interface ThumbnailInput {
+    url?: string;
+    type?: number;
 }
 
 export interface TopFeed {
@@ -1113,6 +1193,24 @@ export interface TopFeed {
     feedDetailTitle: string;
     roleIds: Int64String[];
     cardType: number;
+    cardInfo: CardInfo;
+}
+
+export interface TopFeedInput {
+    feedId?: string;
+    userId?: string;
+    createTime: Int64String;
+    feedAbstract: FeedAbstractInput;
+    topTimestamp: Int64String;
+    operatorTinyid: Int64String;
+    channelSign?: ChannelSign | null;
+    label: LabelInfoInput;
+    readTime: Int64String;
+    needNotify?: boolean;
+    feed?: Uint8Array;
+    feedDetailTitle?: string;
+    roleIds?: Int64String[];
+    cardType?: number;
     cardInfo: CardInfo;
 }
 
@@ -1167,10 +1265,10 @@ export interface UpdateFeedEssenceStatusRsp {
 }
 
 export interface UserFeedListReq {
-    indexType: number;
+    indexType?: number;
     indexParam: IndexParam;
-    cookie: Uint8Array;
-    count: number;
+    cookie?: Uint8Array;
+    count?: number;
 }
 
 export interface UserInfo {
@@ -1178,6 +1276,13 @@ export interface UserInfo {
     nick: string;
     avatar: string;
     avatarPendant: string;
+}
+
+export interface UserInfoInput {
+    idd: Int64String;
+    nick?: string;
+    avatar?: string;
+    avatarPendant?: string;
 }
 
 export interface UserPageDigestContentListRsp {
@@ -1252,7 +1357,7 @@ export declare class NodeIKernelFeedService {
     static decodeRecommendCardPosAdvertise(adContent: Uint8Array): DecodeRecommendCardPosAdvertiseRsp;
     decodeStFeed(stFeed: Uint8Array): Feed | null;
     decodeBusiData(busiData: Uint8Array): DecodeBusiDataRsp;
-    encodeStFeed(feed: Feed | null): Uint8Array;
+    encodeStFeed(feed: FeedInput | null): Uint8Array;
     getChannelDraft(name: string, count: number): Promise<{ result: number; errMsg: string; draft: string }>;
     setChannelDraft(name: string, channelId: string, channelDraft: number): Promise<{ result: number; errMsg: string }>;
     getGuildFeeds(gproGetGuildFeedsParam: GProGetGuildFeedsParam): Promise<{ result: number; errMsg: string; getResult: GProGetGuildFeedsResult }>;
@@ -1268,9 +1373,9 @@ export declare class NodeIKernelFeedService {
     getJoinedRecommendItems(gproGetJoinedRecommendItemsReq: GProGetJoinedRecommendItemsReq, flag: boolean): Promise<{ result: number; errMsg: string; isDbCache: boolean; rsp: JoinedRecommendItemsRsp }>;
     getMyJoinGuild(gproGetMyJoinGuildReq: GProGetMyJoinGuildReq, flag: boolean): Promise<{ result: number; errMsg: string; isDbCache: boolean; rsp: MyJoinGuildRsp }>;
     getUserPageDigestContentList(gproGetUserPageDigestContentListReq: GProGetUserPageDigestContentListReq): Promise<{ result: number; errMsg: string; rsp: UserPageDigestContentListRsp }>;
-    encodeGProTopFeed(topFeed: TopFeed): Uint8Array;
-    encodeGProGetGuildFeedsRsp(gproGetGuildFeedsResultRsp: GProGetGuildFeedsResultRsp): Uint8Array;
-    encodeGProStGetChannelFeedsRsp(gproGetChannelFeedsRspInfo: GproGetChannelFeedsRspInfo): Uint8Array;
+    encodeGProTopFeed(topFeed: TopFeedInput): Uint8Array;
+    encodeGProGetGuildFeedsRsp(gproGetGuildFeedsResultRsp: GProGetGuildFeedsResultRspInput): Uint8Array;
+    encodeGProStGetChannelFeedsRsp(gproGetChannelFeedsRspInfo: GproGetChannelFeedsRspInfoInput): Uint8Array;
     getNotices(gproGetNoticesReq: GProGetNoticesReq, flag: boolean): Promise<{ result: number; errMsg: string; isDbCache: boolean; rsp: NoticesRsp }>;
     getFeedNotices(gproGetFeedNoticesReq: GProGetFeedNoticesReq, isFinish: boolean): Promise<{ result: number; errMsg: string; isDbCache: boolean; unreadCnt: number; rsp: FeedNoticesInfo }>;
     getAllFeedNotices(gproGetFeedNoticesReq: GProGetFeedNoticesReq, isFinish: boolean): Promise<{ result: number; errMsg: string; isDbCache: boolean; unreadCnt: number; rsp: FeedNoticesInfo }>;

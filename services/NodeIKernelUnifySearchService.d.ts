@@ -3,7 +3,7 @@
 import type * as SharedModels from "../common/shared-models";
 import type { JumpType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { AuthInfo, Banner, EmptyPageExtraInfo, FunctionItem, GProGuildSearchSearchReq, HotEvent, InteractiveComponents, JumpButton, LabelBar, MapInfo, NetSugInfos, NotifyBanner, ReportInfo, RichText, SearchAppendingList, Tab, TextContent, UserInfo } from "../common/shared-models";
+import type { AuthInfo, Banner, EmptyPageExtraInfo, FunctionItem, GProGuildSearchSearchReq, HotEvent, InteractiveComponents, JumpButton, LabelBar, MapInfo, NetSugInfos, NotifyBanner, ReportInfo, RichText, SearchAppendingList, Tab, TabInput, TextContent, UserInfo } from "../common/shared-models";
 
 export interface AiCard {
     title: Title;
@@ -58,8 +58,8 @@ export interface ButtonLayout {
 }
 
 export interface ChannelConditionFilter {
-    rankType: number;
-    contentType: number;
+    rankType?: number;
+    contentType?: number;
 }
 
 export interface City {
@@ -70,7 +70,7 @@ export interface City {
 }
 
 export interface CommParams {
-    requestId: string;
+    requestId?: string;
     qqUin?: string | null;
 }
 
@@ -92,18 +92,18 @@ export interface EmotionList {
 }
 
 export interface ExtensionRequestInfo {
-    action: Uint8Array;
-    latitude: number;
-    longitude: number;
-    radius: number;
-    city: Uint8Array;
-    region: Uint8Array;
-    keyWordSrc: number;
-    pubaccLocalResultList: Int64String[];
-    adcode: number;
-    traceId: Uint8Array;
-    lbs: string;
-    studyMode: boolean;
+    action?: Uint8Array;
+    latitude?: number;
+    longitude?: number;
+    radius?: number;
+    city?: Uint8Array;
+    region?: Uint8Array;
+    keyWordSrc?: number;
+    pubaccLocalResultList?: Int64String[];
+    adcode?: number;
+    traceId?: Uint8Array;
+    lbs?: string;
+    studyMode?: boolean;
 }
 
 export interface FeedCollection {
@@ -126,8 +126,8 @@ export interface FeedSummary {
 }
 
 export interface FileConditionFilter {
-    sortType: number;
-    fileCategory: number;
+    sortType?: number;
+    fileCategory?: number;
 }
 
 export interface FileFilterCondition {
@@ -159,8 +159,8 @@ export interface GameCenterCard {
 }
 
 export interface GroupConditionFilter {
-    groupRankType: number;
-    tags: string[];
+    groupRankType?: number;
+    tags?: string[];
     geoInfo: GroupConditionFilter.GeoInfo;
 }
 
@@ -414,6 +414,15 @@ export interface MiniAppConditionFilter {
     type: number;
 }
 
+export interface MiniAppConditionFilterInput {
+    paramKey?: string;
+    paramValue?: string;
+    reportId?: string;
+    selected?: number;
+    title?: string;
+    type?: number;
+}
+
 export interface MiniAppDetail {
     icon: Icon;
     title: Title;
@@ -554,24 +563,24 @@ export interface ReferenceList {
 }
 
 export interface ReqTopic {
-    business: number;
-    pageSize: number;
-    busiMaskList: Int64String[];
-    cookie: Uint8Array;
-    oceanData: Uint8Array;
-    useAllMask: number;
-    queryCateList: string[];
-    queryRewrite: number;
-    qua: Uint8Array;
-    jsonData: Uint8Array;
-    queryFlag: number;
-    userDataList: UserData[];
+    business?: number;
+    pageSize?: number;
+    busiMaskList?: Int64String[];
+    cookie?: Uint8Array;
+    oceanData?: Uint8Array;
+    useAllMask?: number;
+    queryCateList?: string[];
+    queryRewrite?: number;
+    qua?: Uint8Array;
+    jsonData?: Uint8Array;
+    queryFlag?: number;
+    userDataList?: UserData[];
     requestBusiMask: RequestBusiMask;
 }
 
 export interface RequestBusiMask {
     groupMask: Int64String;
-    sessionInfo: Uint8Array;
+    sessionInfo?: Uint8Array;
 }
 
 export interface ResultItem {
@@ -610,17 +619,17 @@ export interface SearchAppendingInfo {
 }
 
 export interface SearchAppendingInfoItem {
-    cardInfoId: string;
-    itemType: number;
-    docId: string;
+    cardInfoId?: string;
+    itemType?: number;
+    docId?: string;
 }
 
 export interface SearchAppendingInfoReq {
-    items: SearchAppendingInfoItem[];
-    stringExtension: string;
-    tabInfo: Tab;
-    version: string;
-    keyword: string;
+    items?: SearchAppendingInfoItem[];
+    stringExtension?: string;
+    tabInfo: TabInput;
+    version?: string;
+    keyword?: string;
 }
 
 export interface SearchBusiSortInfos {
@@ -657,33 +666,33 @@ export interface SearchMiniAppLayoutContent {
 }
 
 export interface SearchNetResultTabsReq {
-    version: string;
+    version?: string;
     deviceInfo: GProGuildSearchSearchReq.DeviceInfo;
-    geoInfoVersion: number;
-    bytesExtension: Uint8Array;
+    geoInfoVersion?: number;
+    bytesExtension?: Uint8Array;
 }
 
 export interface SearchNetSugWordsReq {
-    keyWord: string;
-    sugWordScene: number;
-    tab: Tab;
-    bytesExtension: Uint8Array;
+    keyWord?: string;
+    sugWordScene?: number;
+    tab: TabInput;
+    bytesExtension?: Uint8Array;
 }
 
 export interface SearchReqBody {
-    keyWord: string;
-    version: string;
-    tabs: Tab;
-    sessionInfo: Uint8Array;
-    firstPage: boolean;
+    keyWord?: string;
+    version?: string;
+    tabs: TabInput;
+    sessionInfo?: Uint8Array;
+    firstPage?: boolean;
     deviceInfo?: GProGuildSearchSearchReq.DeviceInfo | null;
     groupConditionFilter?: GroupConditionFilter | null;
     lbs?: string | null;
     channelConditionFilter?: ChannelConditionFilter | null;
     busiSessionInfo?: string | null;
-    disableCorrectionQuery: boolean;
-    usePbSerialization: boolean;
-    miniAppConditionFilter: MiniAppConditionFilter;
+    disableCorrectionQuery?: boolean;
+    usePbSerialization?: boolean;
+    miniAppConditionFilter: MiniAppConditionFilterInput;
     fileConditionFilter: FileConditionFilter;
     bytesExtension?: string | null;
 }
@@ -924,9 +933,9 @@ export interface TuxCard {
 }
 
 export interface UfsCheckAIAuthReq {
-    questionId: string;
-    query: string;
-    sign: string;
+    questionId?: string;
+    query?: string;
+    sign?: string;
     timestamp: Int64String;
     robotUin: Int64String;
 }
@@ -935,10 +944,10 @@ export interface UfsCheckAIAuthRsp {
 }
 
 export interface UfsDisReqBody {
-    fromType: number;
-    version: Uint8Array;
-    business: number;
-    ignoreGender: number;
+    fromType?: number;
+    version?: Uint8Array;
+    business?: number;
+    ignoreGender?: number;
 }
 
 export interface UfsDisRspBody {
@@ -954,7 +963,7 @@ export interface UfsDisRspBody {
 }
 
 export interface UfsGetSugWordsReq {
-    source: number;
+    source?: number;
 }
 
 export interface UfsGetSugWordsRsp {
@@ -963,14 +972,14 @@ export interface UfsGetSugWordsRsp {
 }
 
 export interface UfsReqBody {
-    keyWord: string;
-    version: string;
+    keyWord?: string;
+    version?: string;
     reqEntity?: ReqTopic | null;
     reqTopic?: ReqTopic | null;
     fromAction?: number | null;
     clientHasPeopleAndQun?: number | null;
     fromTabbarIndex?: number | null;
-    source: number;
+    source?: number;
     locateResultCount?: number | null;
     useReqMaskOnly?: number | null;
     extensionRequestInfo?: ExtensionRequestInfo | null;
@@ -981,7 +990,7 @@ export interface UfsWxaSearchReportReq {
     commParams?: CommParams | null;
     reqActionType?: number | null;
     reqJson?: string | null;
-    wxFuncToken: string;
+    wxFuncToken?: string;
 }
 
 export interface UnifySearchRsp {
@@ -1002,7 +1011,7 @@ export interface UnifySearchRsp {
 
 export interface UserData {
     rptBusiMask: Int64String;
-    userData: Uint8Array;
+    userData?: Uint8Array;
 }
 
 export interface VerticalDetail {
@@ -1031,10 +1040,10 @@ export interface WxSearchReportRsp {
 
 export namespace GroupConditionFilter {
     export interface GeoInfo {
-        province: string;
-        city: string;
-        district: string;
-        cityId: number;
+        province?: string;
+        city?: string;
+        district?: string;
+        cityId?: number;
     }
 
 }

@@ -3,9 +3,9 @@
 import type * as GProModels from "../common/gpro-models";
 import type * as SharedModels from "../common/shared-models";
 import type { FileAssistantSource, JumpType, MemberRole, NoticeType, SceneType, UserType } from "../common/enums";
-import type { BusinessParam, DoFeedPreferRsp, DynamicPageRecommendRsp, ExposeCallback, GProDirectMsgSession, GProUnreadCntInfo, OtherJumpAddress, Recommend, RecommendAskWord, ShareAttaData, SourceData, Tag } from "../common/gpro-models";
+import type { BusinessParam, DoFeedPreferRsp, DynamicPageRecommendRsp, ExposeCallback, ExposeCallbackInput, GProDirectMsgSession, GProScheduleInfoInput, GProUnreadCntInfo, OtherJumpAddress, Recommend, RecommendAskWord, ShareAttaDataInput, SourceData, Tag } from "../common/gpro-models";
 import type { Int64String } from "../common/primitives";
-import type { Answer, BotFeatureNextPage, ClientInfo, EmptyPageExtraInfo, Event, GProClientIdentity, GProFeedReportData, GProScheduleSendArkGuildInfo, Image, InfoGroup, InteractiveComponents, Item, Jump, LabelBar, MapInfo, Medal, MsgAbstract, NetSugInfos, PostTeamUpRsp, ReportInfo, RichText, RomTag, RspInfos, SearchAppendingList, Tab, Tags, TextContent, UserIdentity } from "../common/shared-models";
+import type { AnswerInput, BotFeatureNextPage, ClientInfo, EmptyPageExtraInfo, Event, GProClientIdentity, GProFeedReportDataInput, GProScheduleSendArkGuildInfo, Image, InfoGroup, InfoGroupInput, InteractiveComponents, Item, ItemInput, Jump, JumpInput, LabelBar, MapInfo, MapInfoInput, Medal, MedalInput, MsgAbstract, NetSugInfos, PostTeamUpRsp, ReportInfo, RichText, RomTag, RspInfos, SearchAppendingList, Tab, TabInput, Tags, TagsInput, TextContent, UserIdentity } from "../common/shared-models";
 
 export interface AVChannelConfig {
     themeInfo: ThemeInfo;
@@ -39,6 +39,12 @@ export interface Action {
     style: number;
     title: string;
     actionId: string;
+}
+
+export interface ActionInput {
+    style?: number;
+    title?: string;
+    actionId?: string;
 }
 
 export interface ActiveChannel {
@@ -100,11 +106,11 @@ export interface AdInfo {
 }
 
 export interface AdminChangeDetails {
-    addTinyids: Int64String[];
-    removeTinyids: Int64String[];
-    addToBlackList: number;
-    removeGuild: number;
-    addToGuildBlackList: number;
+    addTinyids?: Int64String[];
+    removeTinyids?: Int64String[];
+    addToBlackList?: number;
+    removeGuild?: number;
+    addToGuildBlackList?: number;
 }
 
 export interface AdvInfo {
@@ -188,6 +194,11 @@ export interface AllowPermission {
     permissionList: Permission[];
 }
 
+export interface AllowPermissionInput {
+    hasRolePermission?: boolean;
+    permissionList?: PermissionInput[];
+}
+
 export interface AlreadyEnteredChannelInfo {
     guildId: Int64String;
     channelId: Int64String;
@@ -208,6 +219,13 @@ export interface AnchorPoint {
     text: string;
     scheme: string;
     url: string;
+}
+
+export interface AnchorPointInput {
+    type?: number;
+    text?: string;
+    scheme?: string;
+    url?: string;
 }
 
 export interface AppChannelPreInfo {
@@ -259,10 +277,14 @@ export interface ArkJsonMessage {
     arkJson: Uint8Array;
 }
 
+export interface ArkJsonMessageInput {
+    arkJson?: Uint8Array;
+}
+
 export interface ArkMessage {
-    arkMessageType: number;
+    arkMessageType?: number;
     mobaPremadesTeamMessage: PostTeamUpRsp;
-    arkJsonMessage: ArkJsonMessage;
+    arkJsonMessage: ArkJsonMessageInput;
     feedSyncGroup: FeedSyncGroup;
     commentSyncGroup: CommentSyncGroup;
 }
@@ -308,8 +330,8 @@ export interface AuthControlStatusList {
 }
 
 export interface AuthControlSwitchInfoList {
-    auth_control_switch_type: number;
-    change_permission: number;
+    auth_control_switch_type?: number;
+    change_permission?: number;
 }
 
 export interface BannedRet {
@@ -381,13 +403,13 @@ export interface BeginRoomNoticeTime {
 }
 
 export interface BindMembersList {
-    auth_control_switch_type: number;
-    member_ids: Int64String[];
+    auth_control_switch_type?: number;
+    member_ids?: Int64String[];
 }
 
 export interface BindRoleGroupsList {
-    auth_control_switch_type: number;
-    role_group_ids: Int64String[];
+    auth_control_switch_type?: number;
+    role_group_ids?: Int64String[];
 }
 
 export interface BizId {
@@ -436,8 +458,8 @@ export interface BroadcastHelperInfo {
 
 export interface BrowseInfo {
     guildId: Int64String;
-    channelIds: Int64String[];
-    isBanOnlineMsg: boolean;
+    channelIds?: Int64String[];
+    isBanOnlineMsg?: boolean;
 }
 
 export interface Bubble {
@@ -534,14 +556,14 @@ export interface ChannelExtendInfo {
 }
 
 export interface ChannelFilter {
-    needShow: number;
+    needShow?: number;
 }
 
 export interface ChannelHeartBeatSceneParam {
     guildId: Int64String;
     channelId: Int64String;
     roomInstanceId: Int64String;
-    reportScene: number;
+    reportScene?: number;
 }
 
 export interface ChannelHeartbeatInfo {
@@ -558,6 +580,20 @@ export interface ChannelHeartbeatInfo {
     reportScene: number;
 }
 
+export interface ChannelHeartbeatInfoInput {
+    guildId: Int64String;
+    channelId: Int64String;
+    authMeta?: string;
+    roomIdList?: string[];
+    streamType?: number;
+    userDevState: UserDevStateInput;
+    kvInfoList?: MapInfoInput[];
+    channelType?: number;
+    channelDataVersion: Int64String;
+    roomInstanceId: Int64String;
+    reportScene?: number;
+}
+
 export interface ChannelIdMember {
     channelId: Int64String;
     channelMember: ChannelMember;
@@ -565,8 +601,8 @@ export interface ChannelIdMember {
 }
 
 export interface ChannelIdsWithGuildIdsFromCacheReq {
-    guildIds: Int64String[];
-    validChannelTypes: number[];
+    guildIds?: Int64String[];
+    validChannelTypes?: number[];
 }
 
 export interface ChannelInfo {
@@ -574,18 +610,18 @@ export interface ChannelInfo {
 }
 
 export interface ChannelInfoFilter {
-    category_info: number;
-    my_speak_permission_type: number;
-    is_channel_admin: number;
-    application_channel_qyy_flag: number;
-    my_qq_msg_list_setting: number;
-    msg_notify_info: number;
-    meta_channel_info: number;
-    guild_essence: number;
-    my_read_seq: number;
-    my_read_seq_response_err: number;
-    no_cache: number;
-    essence_feeds_unread: number;
+    category_info?: number;
+    my_speak_permission_type?: number;
+    is_channel_admin?: number;
+    application_channel_qyy_flag?: number;
+    my_qq_msg_list_setting?: number;
+    msg_notify_info?: number;
+    meta_channel_info?: number;
+    guild_essence?: number;
+    my_read_seq?: number;
+    my_read_seq_response_err?: number;
+    no_cache?: number;
+    essence_feeds_unread?: number;
 }
 
 export interface ChannelMember {
@@ -662,10 +698,22 @@ export interface ChoiceQuestion {
     items: ChoiceQuestionItem[];
 }
 
+export interface ChoiceQuestionInput {
+    needAnswerNum?: number;
+    passCorrectNum?: number;
+    items?: ChoiceQuestionItemInput[];
+}
+
 export interface ChoiceQuestionItem {
     question: string;
     correctAnswer: string;
     answers: string[];
+}
+
+export interface ChoiceQuestionItemInput {
+    question?: string;
+    correctAnswer?: string;
+    answers?: string[];
 }
 
 export interface ClientAccount {
@@ -705,65 +753,65 @@ export interface ClientPresence {
 export interface Cmd0x10a0Req {
     guildId: Int64String;
     channelId: Int64String;
-    addRoleGroupIds: Int64String[];
-    removeRoleGroupIds: Int64String[];
-    authControlType: number;
-    authSetScopeType: number;
+    addRoleGroupIds?: Int64String[];
+    removeRoleGroupIds?: Int64String[];
+    authControlType?: number;
+    authSetScopeType?: number;
 }
 
 export interface Cmd0x10a2Req {
     guildId: Int64String;
     channelId: Int64String;
-    addTinyids: Int64String[];
-    removeTinyids: Int64String[];
-    authControlType: number;
-    authSetScopeType: number;
+    addTinyids?: Int64String[];
+    removeTinyids?: Int64String[];
+    authControlType?: number;
+    authSetScopeType?: number;
 }
 
 export interface Cmd0xf6eReq {
     guildId: Int64String;
     channelId: Int64String;
-    permissionType: number;
-    scopeType: number;
-    allowOtherRaiseHand: number;
-    needShow: number;
+    permissionType?: number;
+    scopeType?: number;
+    allowOtherRaiseHand?: number;
+    needShow?: number;
 }
 
 export interface CmdUinInfoFilter {
-    join_time: number;
-    role: number;
-    type: number;
-    is_top: number;
-    be_admin_time: number;
-    tinyid: number;
-    channel_change_seq: number;
-    my_roles: number;
-    roles_change_seq: number;
-    weak_notify_display: number;
-    comm_info_change_seq: number;
-    shutup_expire_time: number;
-    post_sort: number;
-    uin32_is_open_message_push: number;
-    qq_msg_list_channel: number;
-    follow_admin_msg_notify: number;
-    new_channel_msg_notify: number;
-    auth_channel_change_seq: number;
-    my_guild_permission_change_seq: number;
-    is_allowed_sharing_screen: number;
-    need_hidden_role: number;
-    qq_msg_subscribe: number;
-    rpt_live_banned_speak: number;
-    is_banned: number;
-    guild_unnotify_flag: number;
-    feed_interaction_notify: number;
-    guild_management_notify: number;
-    post_feed_notify: number;
-    guild_msg_common_notify: number;
-    my_guild_global_auth: number;
-    guild_msg_notify_ds_set_time: number;
-    guild_msg_notify_change_time: number;
-    my_manage_channel: number;
-    message_notify: number;
+    join_time?: number;
+    role?: number;
+    type?: number;
+    is_top?: number;
+    be_admin_time?: number;
+    tinyid?: number;
+    channel_change_seq?: number;
+    my_roles?: number;
+    roles_change_seq?: number;
+    weak_notify_display?: number;
+    comm_info_change_seq?: number;
+    shutup_expire_time?: number;
+    post_sort?: number;
+    uin32_is_open_message_push?: number;
+    qq_msg_list_channel?: number;
+    follow_admin_msg_notify?: number;
+    new_channel_msg_notify?: number;
+    auth_channel_change_seq?: number;
+    my_guild_permission_change_seq?: number;
+    is_allowed_sharing_screen?: number;
+    need_hidden_role?: number;
+    qq_msg_subscribe?: number;
+    rpt_live_banned_speak?: number;
+    is_banned?: number;
+    guild_unnotify_flag?: number;
+    feed_interaction_notify?: number;
+    guild_management_notify?: number;
+    post_feed_notify?: number;
+    guild_msg_common_notify?: number;
+    my_guild_global_auth?: number;
+    guild_msg_notify_ds_set_time?: number;
+    guild_msg_notify_change_time?: number;
+    my_manage_channel?: number;
+    message_notify?: number;
 }
 
 export interface CollapsibleCard {
@@ -787,7 +835,7 @@ export interface Comment {
 }
 
 export interface CommentSyncGroup {
-    feedId: string;
+    feedId?: string;
     comment: CommentSyncGroup.Comment;
 }
 
@@ -798,14 +846,14 @@ export interface CommonInfo {
 }
 
 export interface CommonReq {
-    direction: number;
-    refreshNum: number;
-    visitorMsg: Uint8Array;
-    cookies: Uint8Array;
-    reqCookies: ReqCooky[];
-    sessionId: string;
-    adCookies: Uint8Array;
-    renderSticker: boolean;
+    direction?: number;
+    refreshNum?: number;
+    visitorMsg?: Uint8Array;
+    cookies?: Uint8Array;
+    reqCookies?: ReqCooky[];
+    sessionId?: string;
+    adCookies?: Uint8Array;
+    renderSticker?: boolean;
 }
 
 export interface CommonRsp {
@@ -868,6 +916,11 @@ export interface Contributions {
 export interface Cookie {
     pageNum: number;
     pageSize: number;
+}
+
+export interface CookieInput {
+    pageNum?: number;
+    pageSize?: number;
 }
 
 export interface Cover {
@@ -941,6 +994,12 @@ export interface DevOpt {
     screenOpt: number;
 }
 
+export interface DevOptInput {
+    micOpt?: number;
+    cameraOpt?: number;
+    screenOpt?: number;
+}
+
 export interface Dimension {
     key: number;
     direction: number;
@@ -973,7 +1032,7 @@ export interface DocHit {
 }
 
 export interface DynamicExtendFilter {
-    openPrivateSwitchLimit: number;
+    openPrivateSwitchLimit?: number;
     frequencyFilter: FrequencyFilter;
     realtimeFilter: RealtimeFilter;
     realtimeInfo: RealtimeInfo;
@@ -1000,18 +1059,18 @@ export interface EndPageDataInfo {
 }
 
 export interface EssenceFeedsReq {
-    count: number;
-    from: number;
+    count?: number;
+    from?: number;
     guildId: Int64String;
-    guildNum: string;
-    attachInfo: string;
-    digestToken: Uint8Array;
-    renderSticker: boolean;
+    guildNum?: string;
+    attachInfo?: string;
+    digestToken?: Uint8Array;
+    renderSticker?: boolean;
 }
 
 export interface ExposeItem {
-    id: string;
-    callback: ExposeCallback;
+    id?: string;
+    callback: ExposeCallbackInput;
 }
 
 export interface ExtInfo {
@@ -1019,8 +1078,8 @@ export interface ExtInfo {
 }
 
 export interface ExtInfos {
-    key: string;
-    val: string;
+    key?: string;
+    val?: string;
 }
 
 export interface ExtendData {
@@ -1028,9 +1087,9 @@ export interface ExtendData {
 }
 
 export interface ExtendInfoFilter {
-    guildFeedNum: number;
-    inviterName: number;
-    needBanGuildInfo: number;
+    guildFeedNum?: number;
+    inviterName?: number;
+    needBanGuildInfo?: number;
     essenceFeedsReq: EssenceFeedsReq;
 }
 
@@ -1080,7 +1139,7 @@ export interface FeedChannelState {
 }
 
 export interface FeedConditionFilter {
-    rankType: number;
+    rankType?: number;
 }
 
 export interface FeedGroup {
@@ -1116,7 +1175,7 @@ export interface FeedSummary {
 }
 
 export interface FeedSyncGroup {
-    feedId: string;
+    feedId?: string;
 }
 
 export interface FeedThumbnail {
@@ -1139,9 +1198,9 @@ export interface FieldFilter {
     channelInfoListFilter: ChannelInfoFilter;
     channelInfoFilter: FieldFilter.ChannelInfoFilter;
     extendInfoFilter: ExtendInfoFilter;
-    notCacheFilter: number;
+    notCacheFilter?: number;
     guildRankFilter: GuildRankFilter;
-    needGuildBanShowInfoFilter: number;
+    needGuildBanShowInfoFilter?: number;
 }
 
 export interface File {
@@ -1196,7 +1255,7 @@ export interface Footprints {
 export interface ForAdminParam {
     commonInfo: CommonInfo;
     tinyId: Int64String;
-    avDevOptInfo: DevOpt;
+    avDevOptInfo: DevOptInput;
 }
 
 export interface ForumChannelInfo {
@@ -1214,14 +1273,14 @@ export interface Forums {
 
 export interface ForwardArkMessageParam {
     arkMessage: ArkMessage;
-    guildInfoList: ForwardArkMessageParam.GProGuildInfo[];
-    leaveMessage: string;
-    uins: Int64String[];
-    groupCodes: Int64String[];
+    guildInfoList?: ForwardArkMessageParam.GProGuildInfo[];
+    leaveMessage?: string;
+    uins?: Int64String[];
+    groupCodes?: Int64String[];
     fromGuildInfos: ForwardArkMessageParam.GProGuildInfo;
-    shareType: number;
-    feedId: string;
-    isPrivateMsg: boolean;
+    shareType?: number;
+    feedId?: string;
+    isPrivateMsg?: boolean;
 }
 
 export interface Frame {
@@ -1232,24 +1291,24 @@ export interface Frame {
 }
 
 export interface FrequencyFilter {
-    queryTypes: number[];
+    queryTypes?: number[];
 }
 
 export interface GProAISearchBatchDeleteSessionReq {
-    deleteSessionIds: string[];
-    reserveSessionIds: string[];
-    isAllSelect: boolean;
+    deleteSessionIds?: string[];
+    reserveSessionIds?: string[];
+    isAllSelect?: boolean;
 }
 
 export interface GProAISearchDeleteSessionReq {
-    sessionId: string;
+    sessionId?: string;
 }
 
 export interface GProAISearchDeleteSessionRsp {
 }
 
 export interface GProAISearchGetRecommendWordsReq {
-    recommendWordsScene: number;
+    recommendWordsScene?: number;
     guildId: Int64String;
 }
 
@@ -1261,7 +1320,7 @@ export interface GProAISearchGetRecommendWordsRsp {
 
 export interface GProAISearchGetSessionListReq {
     cookie: Int64String;
-    scene: number;
+    scene?: number;
     guildId: Int64String;
 }
 
@@ -1273,7 +1332,7 @@ export interface GProAISearchGetSessionListRsp {
 }
 
 export interface GProAISearchGetSessionMsgListReq {
-    fromType: number;
+    fromType?: number;
     sessionTimeLine: SessionTimeLine;
     shareMsgPull: ShareMsgPull;
 }
@@ -1287,41 +1346,41 @@ export interface GProAISearchGetSessionMsgListRsp {
 }
 
 export interface GProAISearchInterruptSessionReq {
-    sessionId: string;
-    msgId: string;
-    offset: number;
+    sessionId?: string;
+    msgId?: string;
+    offset?: number;
 }
 
 export interface GProAISearchSetMsgFeedbackStatusReq {
-    msgId: string;
-    status: number;
+    msgId?: string;
+    status?: number;
 }
 
 export interface GProAISearchWordsReportReq {
-    guildWordIds: string[];
-    reportType: number;
+    guildWordIds?: string[];
+    reportType?: number;
     timestamp: Int64String;
 }
 
 export interface GProAVMemberGroupListReq {
     guildId: Int64String;
     channelId: Int64String;
-    groupTypes: GroupType[];
+    groupTypes?: GroupType[];
 }
 
 export interface GProAVReportReqInfo {
     commonInfo: CommonInfo;
     tinyId: Int64String;
-    userDevState: UserDevState;
-    extInfos: ExtInfos[];
+    userDevState: UserDevStateInput;
+    extInfos?: ExtInfos[];
 }
 
 export interface GProAddGuildWithOptionReq {
     guildId: Int64String;
     sourceId: GProSourceId;
-    sig: string;
-    comment: string;
-    answers: Answer[];
+    sig?: string;
+    comment?: string;
+    answers?: AnswerInput[];
     myGuildMultipleMsgNotify: Int64String;
     myGuildMultipleMsgNotifyFilter: Int64String;
 }
@@ -1350,9 +1409,9 @@ export interface GProAnchorPrepareReq {
 
 export interface GProAnchorSetRoomInfoReq {
     roomId?: Int64String | null;
-    attrs: Attr[];
+    attrs?: Attr[];
     programId?: string | null;
-    tags?: Tags | null;
+    tags?: TagsInput | null;
     source?: string | null;
     machine?: string | null;
 }
@@ -1371,40 +1430,40 @@ export interface GProApplicationChannelInfo {
 export interface GProApplyToJoinReq {
     guildId: Int64String;
     channelId: Int64String;
-    comment: string;
+    comment?: string;
 }
 
 export interface GProAssocCreateCategoryReq {
-    specificCateype: number;
-    categoryInfo: GProCategoryChannelIdList;
+    specificCateype?: number;
+    categoryInfo: GProCategoryChannelIdListInput;
 }
 
 export interface GProAudioLiveUserListReq {
     guildId: Int64String;
     channelId: Int64String;
-    onceGetNum: number;
-    needChannelState: boolean;
-    onlyHandUpList: boolean;
-    onlySpeakOrderList: boolean;
-    numIndex: number;
-    needDecodeData: Uint8Array;
+    onceGetNum?: number;
+    needChannelState?: boolean;
+    onlyHandUpList?: boolean;
+    onlySpeakOrderList?: boolean;
+    numIndex?: number;
+    needDecodeData?: Uint8Array;
 }
 
 export interface GProBatchBotGetCommand {
-    uins: Int64String[];
-    tinyIds: Int64String[];
+    uins?: Int64String[];
+    tinyIds?: Int64String[];
     guildId: Int64String;
     channelId: Int64String;
     clientInfo: ClientInfo;
-    num: number;
-    page: number;
+    num?: number;
+    page?: number;
     scene: Int64String;
     filter: Int64String;
 }
 
 export interface GProBatchGetGuildLabelInfoReq {
-    guildIds: Int64String[];
-    reqSource: number;
+    guildIds?: Int64String[];
+    reqSource?: number;
 }
 
 export interface GProBatchGetGuildLabelInfoRsp {
@@ -1417,7 +1476,7 @@ export interface GProBindableGroups {
 }
 
 export interface GProBottomTabExpReq {
-    businessType: number;
+    businessType?: number;
     source: SourceData;
 }
 
@@ -1433,6 +1492,18 @@ export interface GProCategoryChannelIdList {
     urlType: number;
 }
 
+export interface GProCategoryChannelIdListInput {
+    name?: string;
+    categoryId: Int64String;
+    channelList?: GProCategoryChannelIdList.GProChannelInput[];
+    folded?: boolean;
+    categoryType?: number;
+    closeSwitch?: boolean;
+    categoryAlias?: string;
+    url?: string;
+    urlType?: number;
+}
+
 export interface GProCategoryInfo {
     name: string;
     categoryId: number;
@@ -1441,6 +1512,16 @@ export interface GProCategoryInfo {
     type: string;
     categoryType: number;
     categoryConfId: number;
+}
+
+export interface GProCategoryInfoInput {
+    name?: string;
+    categoryId?: number;
+    groupId?: string;
+    hasMore?: boolean;
+    type?: string;
+    categoryType?: number;
+    categoryConfId?: number;
 }
 
 export interface GProChannel {
@@ -1513,41 +1594,41 @@ export interface GProChannelCmdUinInfo {
 }
 
 export interface GProChannelCreateInfo {
-    name: string;
-    msg_notify_type: number;
-    channel_type: number;
-    speak_permission: number;
-    category_index: number;
-    index_in_category: number;
+    name?: string;
+    msg_notify_type?: number;
+    channel_type?: number;
+    speak_permission?: number;
+    category_index?: number;
+    index_in_category?: number;
     app_id: Int64String;
-    private_type: number;
-    special_type_list: number[];
-    private_members: Int64String[];
-    role_group_ids: Int64String[];
-    sub_type_id: number;
-    use_msg_notify_type: number;
-    visible_type: number;
-    live_permission: number;
-    liveable_members: Int64String[];
-    liveable_role_group_ids: Int64String[];
-    auth_control_switch_info_list: AuthControlSwitchInfoList[];
-    bind_role_groups_list: BindRoleGroupsList[];
-    bind_members_list: BindMembersList[];
-    clone_msg_notify_type: number;
-    operation_type: number;
-    icon_url: string;
-    operation_title: string;
-    need_show: number;
-    link_channel_url: string;
+    private_type?: number;
+    special_type_list?: number[];
+    private_members?: Int64String[];
+    role_group_ids?: Int64String[];
+    sub_type_id?: number;
+    use_msg_notify_type?: number;
+    visible_type?: number;
+    live_permission?: number;
+    liveable_members?: Int64String[];
+    liveable_role_group_ids?: Int64String[];
+    auth_control_switch_info_list?: AuthControlSwitchInfoList[];
+    bind_role_groups_list?: BindRoleGroupsList[];
+    bind_members_list?: BindMembersList[];
+    clone_msg_notify_type?: number;
+    operation_type?: number;
+    icon_url?: string;
+    operation_title?: string;
+    need_show?: number;
+    link_channel_url?: string;
 }
 
 export interface GProChannelMsgNotify {
     channelId: Int64String;
-    msgNotifyType: number;
+    msgNotifyType?: number;
 }
 
 export interface GProCheckFeedAbstractInfoReq {
-    feedUrl: string;
+    feedUrl?: string;
 }
 
 export interface GProCheckFeedAbstractInfoRsp {
@@ -1562,17 +1643,17 @@ export interface GProClickButtonReply {
 export interface GProClickButtonRequest {
     guildId: Int64String;
     channelId: Int64String;
-    callbackData: string;
-    buttonId: string;
-    buttonType: number;
-    chatScene: number;
+    callbackData?: string;
+    buttonId?: string;
+    buttonType?: number;
+    chatScene?: number;
     appid: Int64String;
     msgSeq: Int64String;
 }
 
 export interface GProCmd0x1039Request {
     guildid: Int64String;
-    setType: number;
+    setType?: number;
     myGuildMultipleMsgNotify: Int64String;
     myGuildMultipleMsgNotifyFilter: Int64String;
 }
@@ -1583,14 +1664,14 @@ export interface GProCmd0x1039Response {
 
 export interface GProCmd0x10a7ReqBody {
     filter: GProCmd0x10a7ReqBody.Filter;
-    queryType: number;
+    queryType?: number;
     guildId: Int64String;
     channelId: Int64String;
-    getNum: number;
-    memberCookie: Uint8Array;
-    roleMemberCookie: Uint8Array;
-    authScopeType: number;
-    clientServiceType: number;
+    getNum?: number;
+    memberCookie?: Uint8Array;
+    roleMemberCookie?: Uint8Array;
+    authScopeType?: number;
+    clientServiceType?: number;
 }
 
 export interface GProCmd0x10a7RspBody {
@@ -1607,7 +1688,7 @@ export interface GProCmd0x10a7RspBody {
 }
 
 export interface GProCmd0x92331SuperAdminUnListFeedReq {
-    feedId: string;
+    feedId?: string;
 }
 
 export interface GProCmd0x92331SuperAdminUnListFeedRsp {
@@ -1615,8 +1696,8 @@ export interface GProCmd0x92331SuperAdminUnListFeedRsp {
 
 export interface GProCmd0x944aReq {
     businessParam: BusinessParam;
-    urlType: number;
-    urlParams: MapInfo[];
+    urlType?: number;
+    urlParams?: MapInfoInput[];
 }
 
 export interface GProCmd0x944aRsp {
@@ -1627,9 +1708,9 @@ export interface GProCmd0x944aRsp {
 }
 
 export interface GProCmd0x944bReq {
-    shareCode: string;
-    contentId: string;
-    shortUrl: string;
+    shareCode?: string;
+    contentId?: string;
+    shortUrl?: string;
 }
 
 export interface GProCmd0x944bRsp {
@@ -1657,8 +1738,8 @@ export interface GProCmd0xf67ReqBody {
     joinGuildsList?: GProJoinGuilds[] | null;
     guildInfoFilter?: GuildInfoFilter | null;
     channelInfoFilter?: ChannelInfoFilter | null;
-    joinGuildAnswers?: Answer[] | null;
-    invitedUinList: Int64String[];
+    joinGuildAnswers?: AnswerInput[] | null;
+    invitedUinList?: Int64String[];
     notSendBasicNotice?: number | null;
     myGuildMultipleMsgNotify?: Int64String | null;
     myGuildMultipleMsgNotifyFilter?: Int64String | null;
@@ -1689,7 +1770,7 @@ export interface GProCmd0xf88ReqBody {
     memberTinyid: Int64String;
     guildId: Int64String;
     channelId: Int64String;
-    sourceType: number;
+    sourceType?: number;
 }
 
 export interface GProCmd0xf88RspBody {
@@ -1723,11 +1804,33 @@ export interface GProCmdUinInfo {
     is_member: number;
 }
 
+export interface GProCmdUinInfoInput {
+    join_time: Int64String;
+    role?: number;
+    is_top?: number;
+    tinyid: Int64String;
+    channel_change_seq: Int64String;
+    roles_change_seq: Int64String;
+    weak_notify_display?: number;
+    comm_info_change_seq: Int64String;
+    shutup_expire_time: Int64String;
+    auth_channel_change_seq: Int64String;
+    my_guild_permission_change_seq: Int64String;
+    qq_msg_subscribe: QqMsgSubscribeInput;
+    guild_unnotify_flag?: number;
+    feed_interaction_notify?: number;
+    guild_management_notify?: number;
+    post_feed_notify?: number;
+    guild_msg_common_notify: Int64String;
+    my_guild_global_auth?: number;
+    is_member?: number;
+}
+
 export interface GProConvertThirdIdReq {
-    type: number;
-    ids: string[];
+    type?: number;
+    ids?: string[];
     appId: Int64String;
-    stringIds: string[];
+    stringIds?: string[];
 }
 
 export interface GProConvertThirdIdRsp {
@@ -1736,14 +1839,14 @@ export interface GProConvertThirdIdRsp {
 }
 
 export interface GProCreateGuildReq {
-    guildName: string;
+    guildName?: string;
     src: GProCreateGuildSrc;
-    isUploadAvatar: number;
-    isSetName: number;
-    ignoreGeneralizationWords: number;
-    profile: string;
-    invitedUinList: Int64String[];
-    guildCommunityType: number;
+    isUploadAvatar?: number;
+    isSetName?: number;
+    ignoreGeneralizationWords?: number;
+    profile?: string;
+    invitedUinList?: Int64String[];
+    guildCommunityType?: number;
     uploadAvatarKey: Int64String;
 }
 
@@ -1756,19 +1859,19 @@ export interface GProCreateGuildRsp {
 export interface GProCreateGuildSrc {
     sourceId: Int64String;
     sourceApp: Int64String;
-    sceneId: string;
-    openid: string;
-    platform: string;
-    createSrc: string;
+    sceneId?: string;
+    openid?: string;
+    platform?: string;
+    createSrc?: string;
 }
 
 export interface GProCreateLobbyReq {
-    appId: string;
+    appId?: string;
     guildId: Int64String;
     channelId: Int64String;
-    lobbyType: number;
-    capacity: number;
-    extendDic: MapInfo[];
+    lobbyType?: number;
+    capacity?: number;
+    extendDic?: MapInfoInput[];
 }
 
 export interface GProCreateLobbyRsp {
@@ -1778,17 +1881,17 @@ export interface GProCreateLobbyRsp {
 export interface GProCreateScheduleReq {
     guildId: Int64String;
     channelId: Int64String;
-    scheduleInfo: GProModels.GProScheduleInfo;
-    chanelType: number;
-    atMemberType: number;
-    atRoleIds: Int64String[];
+    scheduleInfo: GProScheduleInfoInput;
+    chanelType?: number;
+    atMemberType?: number;
+    atRoleIds?: Int64String[];
 }
 
 export interface GProDeleteFeedReq {
     extInfo: GProDoPreferForFeedReq.ExtInfo;
     feed: GProDeleteFeedReq.Feed;
-    from: number;
-    scene: number;
+    from?: number;
+    scene?: number;
 }
 
 export interface GProDeleteFeedRsp {
@@ -1798,40 +1901,40 @@ export interface GProDeleteFeedRsp {
 export interface GProDirectMsgCreateInfo {
     srcTinyId: Int64String;
     srcGuildId: Int64String;
-    srcGuildName: string;
-    srcMemberName: string;
-    srcNickName: string;
+    srcGuildName?: string;
+    srcMemberName?: string;
+    srcNickName?: string;
     msgTime: Int64String;
-    msgNotifyType: number;
-    channelType: number;
-    directMsgSceneType: number;
+    msgNotifyType?: number;
+    channelType?: number;
+    directMsgSceneType?: number;
 }
 
 export interface GProDiscoverAudioVideoInfosReq {
     source: SourceData;
-    cookies: string;
+    cookies?: string;
 }
 
 export interface GProDoPreferForFeedReq {
-    feedId: string;
-    action: number;
+    feedId?: string;
+    action?: number;
     channelId: Int64String;
     guildId: Int64String;
     extInfo: GProDoPreferForFeedReq.ExtInfo;
-    from: number;
+    from?: number;
 }
 
 export interface GProEditScheduleReq {
     guildId: Int64String;
     channelId: Int64String;
-    chanelType: number;
-    scheduleInfo: GProModels.GProScheduleInfo;
-    editType: number;
+    chanelType?: number;
+    scheduleInfo: GProScheduleInfoInput;
+    editType?: number;
 }
 
 export interface GProEncryptTextReq {
-    appId: string;
-    originalText: string;
+    appId?: string;
+    originalText?: string;
 }
 
 export interface GProEncryptTextRsp {
@@ -1842,10 +1945,10 @@ export interface GProEncryptTextRsp {
 export interface GProEnterAudioLiveChannelReq {
     guildId: Int64String;
     channelId: Int64String;
-    sourceType: number;
-    forceTRTCSign: boolean;
-    joinSourceType: string;
-    channelType: number;
+    sourceType?: number;
+    forceTRTCSign?: boolean;
+    joinSourceType?: string;
+    channelType?: number;
     roomInstanceId: Int64String;
 }
 
@@ -1857,31 +1960,35 @@ export interface GProEssenceInfo {
 export interface GProExitAVChannelReq {
     guildId: Int64String;
     channelId: Int64String;
-    channelType: number;
-    roomIds: string[];
+    channelType?: number;
+    roomIds?: string[];
     roomInstanceId: Int64String;
 }
 
 export interface GProExposeRecommedsReq {
-    user: string;
-    traceId: string;
-    stage: string;
-    exposeItems: ExposeItem[];
+    user?: string;
+    traceId?: string;
+    stage?: string;
+    exposeItems?: ExposeItem[];
 }
 
 export interface GProExposureFloatingLayerReq {
     guildId: Int64String;
-    layerTypes: number[];
+    layerTypes?: number[];
 }
 
 export interface GProExposureGuildTaskCardReq {
     taskId: Int64String;
     guildId: Int64String;
-    curState: number;
+    curState?: number;
 }
 
 export interface GProExtendInfo {
     gray: Gray;
+}
+
+export interface GProExtendInfoInput {
+    gray: GrayInput;
 }
 
 export interface GProFaceAuthInfo {
@@ -1895,17 +2002,17 @@ export interface GProFeedMemberListReq {
     startIndex: Int64String;
     roleIdIndex: Int64String;
     fetchCount: Int64String;
-    sourceType: number;
-    postRobotFilter: number;
-    robotListTinyId: Int64String[];
+    sourceType?: number;
+    postRobotFilter?: number;
+    robotListTinyId?: Int64String[];
 }
 
 export interface GProFeedbackReq {
-    scene: string;
-    feedbackType: string;
-    feedId: string;
-    contentType: string;
-    callback: ExposeCallback;
+    scene?: string;
+    feedbackType?: string;
+    feedId?: string;
+    contentType?: string;
+    callback: ExposeCallbackInput;
 }
 
 export interface GProFetchAddFriendFieldRsp {
@@ -1931,8 +2038,8 @@ export interface GProFetchGuildActiveLiveChannelNumReq {
 
 export interface GProFetchJoinGuildOptionReq {
     guildId: Int64String;
-    inviteCode: string;
-    contentId: string;
+    inviteCode?: string;
+    contentId?: string;
 }
 
 export interface GProFetchJoinGuildOptionRsp {
@@ -1941,19 +2048,19 @@ export interface GProFetchJoinGuildOptionRsp {
 }
 
 export interface GProFetchShareInfo0x10c3Req {
-    businessType: number;
-    businessParam: Uint8Array;
-    isShortLink: boolean;
-    urlParams: MapInfo[];
+    businessType?: number;
+    businessParam?: Uint8Array;
+    isShortLink?: boolean;
+    urlParams?: MapInfoInput[];
     filter: GProFetchShareInfo0x10c3Req.Filter;
-    isEncry: boolean;
+    isEncry?: boolean;
 }
 
 export interface GProFetchUserJoinedGuildListReq {
     guildId: Int64String;
     tinyId: Int64String;
-    cookie: string;
-    pageSize: number;
+    cookie?: string;
+    pageSize?: number;
 }
 
 export interface GProFetchUserJoinedGuildListRsp {
@@ -2026,7 +2133,7 @@ export interface GProGetAgentAppearanceRsp {
 export interface GProGetAudioBotStatusReq {
     guildId: Int64String;
     channelId: Int64String;
-    botIds: Int64String[];
+    botIds?: Int64String[];
 }
 
 export interface GProGetAudioBotStatusRsp {
@@ -2035,8 +2142,8 @@ export interface GProGetAudioBotStatusRsp {
 }
 
 export interface GProGetBannersReq {
-    serviceType: number;
-    getNum: number;
+    serviceType?: number;
+    getNum?: number;
 }
 
 export interface GProGetBannersRsp {
@@ -2044,11 +2151,11 @@ export interface GProGetBannersRsp {
 }
 
 export interface GProGetBlockRecGuildsReq {
-    businessType: number;
-    cookies: Uint8Array;
+    businessType?: number;
+    cookies?: Uint8Array;
     source: SourceData;
     topRecommend: TopRecommend;
-    busiInfo: string;
+    busiInfo?: string;
 }
 
 export interface GProGetBlockRecGuildsRsp {
@@ -2062,26 +2169,26 @@ export interface GProGetBlockRecGuildsRsp {
 
 export interface GProGetCategoryChannelInfoListByFilterReq {
     guildId: Int64String;
-    categoryIdList: Int64String[];
-    categoryTypeList: number[];
+    categoryIdList?: Int64String[];
+    categoryTypeList?: number[];
 }
 
 export interface GProGetCategoryChannelInfoListV2Req {
     guildId: Int64String;
-    filterFeedSquare: boolean;
-    filterTheAllBoard: boolean;
-    filterNormalCategoryChannel: boolean;
-    isPinFeedSquareToTop: boolean;
-    filterCategorySchedule: boolean;
-    filterCategoryGuildGroup: boolean;
+    filterFeedSquare?: boolean;
+    filterTheAllBoard?: boolean;
+    filterNormalCategoryChannel?: boolean;
+    isPinFeedSquareToTop?: boolean;
+    filterCategorySchedule?: boolean;
+    filterCategoryGuildGroup?: boolean;
 }
 
 export interface GProGetCategoryGuildsReq {
-    businessType: number;
-    cookies: Uint8Array;
+    businessType?: number;
+    cookies?: Uint8Array;
     source: SourceData;
-    name: string;
-    categoryId: number;
+    name?: string;
+    categoryId?: number;
 }
 
 export interface GProGetCategoryGuildsRsp {
@@ -2093,12 +2200,12 @@ export interface GProGetCategoryGuildsRsp {
 }
 
 export interface GProGetCategoryPageGuildsReq {
-    category: GProCategoryInfo;
+    category: GProCategoryInfoInput;
     source: SourceData;
-    refreshNum: number;
-    itemList: NeedTopItem[];
-    version: string;
-    tabId: number;
+    refreshNum?: number;
+    itemList?: NeedTopItem[];
+    version?: string;
+    tabId?: number;
 }
 
 export interface GProGetCategoryPageGuildsRsp {
@@ -2124,7 +2231,7 @@ export interface GProGetCategoryTabContentRsp {
 
 export interface GProGetChannelActivityReq {
     guildId: Int64String;
-    channelType: number;
+    channelType?: number;
 }
 
 export interface GProGetConfigTabContentReq {
@@ -2139,13 +2246,13 @@ export interface GProGetConfigTabContentRsp {
 
 export interface GProGetContentRecommendReq {
     source: SourceData;
-    cookies: Uint8Array;
-    direction: number;
-    refreshNum: number;
-    sessionId: string;
-    busiInfo: string;
-    navigationVersion: string;
-    adCookies: Uint8Array;
+    cookies?: Uint8Array;
+    direction?: number;
+    refreshNum?: number;
+    sessionId?: string;
+    busiInfo?: string;
+    navigationVersion?: string;
+    adCookies?: Uint8Array;
 }
 
 export interface GProGetContentRecommendRsp {
@@ -2158,7 +2265,7 @@ export interface GProGetContentRecommendRsp {
 
 export interface GProGetContributionListReq {
     agentId: Int64String;
-    cookie: string;
+    cookie?: string;
 }
 
 export interface GProGetContributionListRsp {
@@ -2203,7 +2310,7 @@ export interface GProGetFbOpInfoByGuildIDRsp {
 
 export interface GProGetFootprintListReq {
     agentId: Int64String;
-    cookie: string;
+    cookie?: string;
 }
 
 export interface GProGetFootprintListRsp {
@@ -2216,7 +2323,7 @@ export interface GProGetFootprintListRsp {
 }
 
 export interface GProGetFriendsRecommendReq {
-    pageNum: number;
+    pageNum?: number;
 }
 
 export interface GProGetFriendsRecommendRsp {
@@ -2244,10 +2351,10 @@ export interface GProGetGuildAndChannelReq {
     guildId: Int64String;
     channelId: Int64String;
     fieldFilter: FieldFilter;
-    businessType: number;
-    inviteCode: string;
+    businessType?: number;
+    inviteCode?: string;
     getUserList: GetUserList;
-    guildNum: string;
+    guildNum?: string;
 }
 
 export interface GProGetGuildBindingInfoRsp {
@@ -2265,12 +2372,12 @@ export interface GProGetGuildFriendsRsp {
 
 export interface GProGetGuildHomeCategoriesReq {
     guildId: Int64String;
-    needChannel: boolean;
-    filterClosedCategories: boolean;
+    needChannel?: boolean;
+    filterClosedCategories?: boolean;
 }
 
 export interface GProGetGuildLabelReq {
-    code: number;
+    code?: number;
 }
 
 export interface GProGetGuildNumRsp {
@@ -2284,7 +2391,7 @@ export interface GProGetGuildUserRankRsp {
 
 export interface GProGetHotEventContentReq {
     commonReq: CommonReq;
-    eventId: string;
+    eventId?: string;
 }
 
 export interface GProGetHotEventContentRsp {
@@ -2305,10 +2412,10 @@ export interface GProGetHotEventListContentRsp {
 
 export interface GProGetHotLiveReq {
     source: SourceData;
-    cookies: Uint8Array;
-    refreshNum: number;
-    sessionId: string;
-    needTopItems: NeedTopItem[];
+    cookies?: Uint8Array;
+    refreshNum?: number;
+    sessionId?: string;
+    needTopItems?: NeedTopItem[];
 }
 
 export interface GProGetHotLiveRsp {
@@ -2320,8 +2427,8 @@ export interface GProGetHotLiveRsp {
 
 export interface GProGetItemDetailReq {
     source: SourceData;
-    itemList: NeedTopItem[];
-    transBuffer: string;
+    itemList?: NeedTopItem[];
+    transBuffer?: string;
 }
 
 export interface GProGetItemDetailRsp {
@@ -2335,7 +2442,7 @@ export interface GProGetItemDetailRsp {
 
 export interface GProGetLastRankReq {
     guildId: Int64String;
-    cookie: Cookie;
+    cookie: CookieInput;
 }
 
 export interface GProGetLastRankRsp {
@@ -2353,7 +2460,7 @@ export interface GProGetLiveAudioPollingCtxRsp {
 
 export interface GProGetLiveAudioPollingInfoReq {
     guildId: Int64String;
-    categoryTypeList: number[];
+    categoryTypeList?: number[];
 }
 
 export interface GProGetManageAgentInfoRequest {
@@ -2366,7 +2473,7 @@ export interface GProGetManageAgentInfoResponse {
 
 export interface GProGetMemoryListReq {
     agentId: Int64String;
-    cookie: string;
+    cookie?: string;
 }
 
 export interface GProGetMemoryListRsp {
@@ -2432,7 +2539,7 @@ export interface GProGetRankInfo {
 
 export interface GProGetRankReq {
     guildId: Int64String;
-    cookie: Cookie;
+    cookie: CookieInput;
 }
 
 export interface GProGetRankRsp {
@@ -2456,9 +2563,9 @@ export interface GProGetRecommendForIntroRsp {
 }
 
 export interface GProGetRecommendQuickJoinReq {
-    cardType: number;
-    scene: number;
-    cookies: Uint8Array;
+    cardType?: number;
+    scene?: number;
+    cookies?: Uint8Array;
 }
 
 export interface GProGetRecommendQuickJoinRsp {
@@ -2467,7 +2574,7 @@ export interface GProGetRecommendQuickJoinRsp {
 
 export interface GProGetRecommendTabContentReq {
     commonReq: GProGetRecommendTabContentReq.CommonReq;
-    topTab: number;
+    topTab?: number;
 }
 
 export interface GProGetRecommendTabContentRsp {
@@ -2483,11 +2590,11 @@ export interface GProGetRecommendTabContentRsp {
 }
 
 export interface GProGetRecommendTagListReq {
-    businessType: number;
-    groupId: string;
-    type: string;
+    businessType?: number;
+    groupId?: string;
+    type?: string;
     source: SourceData;
-    cookies: Uint8Array;
+    cookies?: Uint8Array;
 }
 
 export interface GProGetRecommendTagListRsp {
@@ -2508,8 +2615,8 @@ export interface GProGetRiskMemberRedPointRsp {
 }
 
 export interface GProGetSelectChannelIDReq {
-    code: string;
-    selectChannels: SelectChannel[];
+    code?: string;
+    selectChannels?: SelectChannel[];
 }
 
 export interface GProGetSelectChannelIDRsp {
@@ -2518,11 +2625,11 @@ export interface GProGetSelectChannelIDRsp {
 }
 
 export interface GProGetUnbindClientReq {
-    cookie: Uint8Array;
+    cookie?: Uint8Array;
 }
 
 export interface GProGetUserBanInfoReq {
-    scenes: number[];
+    scenes?: number[];
 }
 
 export interface GProGetUserBanInfoRsp {
@@ -2535,9 +2642,9 @@ export interface GProGetUserBanInfoRsp {
 export interface GProGlobalBannerRep {
     guildId: Int64String;
     channelId: Int64String;
-    bannerType: number;
+    bannerType?: number;
     msgSeq: Int64String;
-    bannerId: string;
+    bannerId?: string;
 }
 
 export interface GProGroupInfo {
@@ -2563,6 +2670,16 @@ export interface GProGuild {
     memberCode: number;
 }
 
+export interface GProGuildInput {
+    result?: number;
+    err_msg?: string;
+    guild_id: Int64String;
+    guild_info: GProGuildInfoInput;
+    cmd_uin_info: GProCmdUinInfoInput;
+    private_channel_member_max_num?: number;
+    memberCode?: number;
+}
+
 export interface GProGuildAuditBaseItem {
     status: number;
     type: number;
@@ -2576,11 +2693,24 @@ export interface GProGuildAuditBaseItem {
     ruleMd5: string;
 }
 
+export interface GProGuildAuditBaseItemInput {
+    status?: number;
+    type?: number;
+    auditTime: Int64String;
+    auditAuthor: Int64String;
+    auditContentNum: Int64String;
+    auditContentStr?: string;
+    byteBeatReasonStr?: string;
+    msgId?: string;
+    byteAuditTitleStr?: string;
+    ruleMd5?: string;
+}
+
 export interface GProGuildAuditInfoReq {
     guildId: Int64String;
-    auditReqType: number;
-    auditList: GProGuildAuditBaseItem[];
-    ignoreGeneralizationWords: number;
+    auditReqType?: number;
+    auditList?: GProGuildAuditBaseItemInput[];
+    ignoreGeneralizationWords?: number;
 }
 
 export interface GProGuildBottomTabExpData {
@@ -2607,7 +2737,7 @@ export interface GProGuildCheckinRsp {
 
 export interface GProGuildEssenceSvrReq {
     guildId: Int64String;
-    unifiedEssenceInfo?: UnifiedEssenceInfo | null;
+    unifiedEssenceInfo?: UnifiedEssenceInfoInput | null;
 }
 
 export interface GProGuildFeedGetExperimentReq {
@@ -2620,8 +2750,8 @@ export interface GProGuildFeedGetExperimentRsp {
 }
 
 export interface GProGuildFeedSetExperimentReq {
-    type: number;
-    index: number;
+    type?: number;
+    index?: number;
     guildId: Int64String;
 }
 
@@ -2631,8 +2761,8 @@ export interface GProGuildFeedSetExperimentRsp {
 
 export interface GProGuildIdentity {
     appid: Int64String;
-    orgID: string;
-    worldID: string;
+    orgID?: string;
+    worldID?: string;
 }
 
 export interface GProGuildInfo {
@@ -2698,13 +2828,76 @@ export interface GProGuildInfo {
     change_rule_interval: Int64String;
 }
 
+export interface GProGuildInfoInput {
+    guild_code: Int64String;
+    create_time: Int64String;
+    member_max_num?: number;
+    member_num?: number;
+    guild_type?: number;
+    guild_name?: string;
+    profile?: string;
+    face_seq: Int64String;
+    guild_status: GProGuildInfo.GuildStatusInput;
+    owner_tinyid: Int64String;
+    cover_seq: Int64String;
+    client_id?: number;
+    shutup_expire_time: Int64String;
+    banned_time_limit: Int64String;
+    cover_font_color_id?: number;
+    guild_can_share?: number;
+    qr_code_period?: number;
+    guild_number?: string;
+    guild_name_change_time: Int64String;
+    allow_search?: number;
+    keyword_search_switch?: number;
+    is_visible_for_visitor?: number;
+    speak_threshold: GProGuildInfo.SpeakThresholdInput;
+    direct_msg_threshold: GProGuildInfo.SpeakThresholdInput;
+    extend_info: GProExtendInfoInput;
+    navigations?: GProGuildInfo.NavigationInput[];
+    jump_info: JumpInfoInput;
+    vistor_face_distinguish?: number;
+    vistor_interaction?: number;
+    medals?: MedalInput[];
+    topic_square_switch?: number;
+    group_id: Int64String;
+    is_group_guild?: boolean;
+    tag_info: TagInfoInput;
+    qr_code_switch?: number;
+    visitor_interaction_all_switch?: number;
+    guild_sign_in_notify?: number;
+    guild_audit_info: GuildAuditInfoInput;
+    support_recommend_switch?: number;
+    guild_rules?: GProGuildAuditBaseItemInput[];
+    uint32_guild_rule_change_time: Int64String;
+    guild_watermark_privacy?: number;
+    guild_num_search?: number;
+    guild_global_auth_info: GProGuildInfo.GuildGlobalAuthInfoInput;
+    import_xworld_content?: number;
+    guild_safety_risk: GuildSafetyRiskInput;
+    guild_audited_info: InfoGroupInput;
+    guild_new_common_switch: Int64String;
+    guild_publish_post_must_choose_channel?: number;
+    guild_owner_agent_tinyids?: Int64String[];
+    guild_info_change_seq: ChannelChangeSeq;
+    channel_change_seq: ChannelChangeSeq;
+    role_change_seq: ChannelChangeSeq;
+    auth_channel_change_seq: ChannelChangeSeq;
+    guild_permission_channge_seq: ChannelChangeSeq;
+    guild_home_scheme?: string;
+    medal_level?: number;
+    join_guild_option?: number;
+    change_name_interval: Int64String;
+    change_rule_interval: Int64String;
+}
+
 export interface GProGuildInfoAndMemberListReq {
     guildId: Int64String;
     startIndex: Int64String;
-    getNum: number;
-    isVisitor: boolean;
-    notCacheFilter: boolean;
-    guildUserRankFilter: boolean;
+    getNum?: number;
+    isVisitor?: boolean;
+    notCacheFilter?: boolean;
+    guildUserRankFilter?: boolean;
 }
 
 export interface GProGuildInit {
@@ -2715,10 +2908,10 @@ export interface GProGuildInit {
 }
 
 export interface GProGuildMemberSearchParams {
-    sourceId: number;
+    sourceId?: number;
     guildId: Int64String;
-    keyword: string;
-    count: number;
+    keyword?: string;
+    count?: number;
     pos: Int64String;
     channelId: Int64String;
     categoryId: Int64String;
@@ -2739,11 +2932,11 @@ export interface GProGuildNavigationInfo {
 export interface GProGuildOnlineReportReq {
     tinyId: Int64String;
     activeTab?: number | null;
-    browseInfo: BrowseInfo[];
-    isVisiting: boolean;
+    browseInfo?: BrowseInfo[];
+    isVisiting?: boolean;
     scene?: number | null;
     sourceType?: number | null;
-    exts?: MapInfo[] | null;
+    exts?: MapInfoInput[] | null;
     fromPageId?: number | null;
 }
 
@@ -2759,25 +2952,25 @@ export interface GProGuildSearchAllGuildAIInfoRsp {
 }
 
 export interface GProGuildSearchGetAllGuildAIInfoReq {
-    query: string;
-    modelType: number;
-    sessionId: string;
-    reAnswer: boolean;
-    queryImgs: GProGuildSearchGetAllGuildAIInfoReq.QueryImg[];
-    reqType: number;
-    answerMsgId: string;
-    reqScene: number;
-    feedId: string;
-    selectedWordIndex: number;
+    query?: string;
+    modelType?: number;
+    sessionId?: string;
+    reAnswer?: boolean;
+    queryImgs?: GProGuildSearchGetAllGuildAIInfoReq.QueryImg[];
+    reqType?: number;
+    answerMsgId?: string;
+    reqScene?: number;
+    feedId?: string;
+    selectedWordIndex?: number;
     guildId: Int64String;
-    discoveryPageSearchTraceId: string;
+    discoveryPageSearchTraceId?: string;
 }
 
 export interface GProGuildSearchGetNetSugWordsReq {
-    keyWord: string;
-    sugWordScene: number;
-    tab: Tab;
-    bytesExtension: Uint8Array;
+    keyWord?: string;
+    sugWordScene?: number;
+    tab: TabInput;
+    bytesExtension?: Uint8Array;
 }
 
 export interface GProGuildSearchGetNetSugWordsRsp {
@@ -2788,9 +2981,9 @@ export interface GProGuildSearchGetNetSugWordsRsp {
 }
 
 export interface GProGuildSearchGetTabsReq {
-    version: string;
+    version?: string;
     deviceInfo: SharedModels.GProGuildSearchSearchReq.DeviceInfo;
-    bytesExtension: Uint8Array;
+    bytesExtension?: Uint8Array;
 }
 
 export interface GProGuildSearchGetTabsRsp {
@@ -2798,8 +2991,8 @@ export interface GProGuildSearchGetTabsRsp {
 }
 
 export interface GProGuildSearchImageAddHiddenLabelReq {
-    sourceType: number;
-    sourceKey: string;
+    sourceType?: number;
+    sourceKey?: string;
 }
 
 export interface GProGuildSearchImageAddHiddenLabelRsp {
@@ -2813,20 +3006,26 @@ export interface GProGuildSearchSearchHistoryItem {
     searchKey: string;
 }
 
+export interface GProGuildSearchSearchHistoryItemInput {
+    type?: number;
+    queryItem: QueryItemInput;
+    searchKey?: string;
+}
+
 export interface GProGuildSearchSearchReq {
-    keyWord: string;
-    version: string;
-    tab: Tab;
-    sessionInfo: Uint8Array;
+    keyWord?: string;
+    version?: string;
+    tab: TabInput;
+    sessionInfo?: Uint8Array;
     deviceInfo: SharedModels.GProGuildSearchSearchReq.DeviceInfo;
     channelConditionFilter: FeedConditionFilter;
     feedConditionFilter: FeedConditionFilter;
     authorConditionFilter: FeedConditionFilter;
-    busiSessionInfo: Uint8Array;
-    disableCorrectionQuery: boolean;
+    busiSessionInfo?: Uint8Array;
+    disableCorrectionQuery?: boolean;
     resultFilter: ResultFilter;
-    lbs: string;
-    bytesExtension: Uint8Array;
+    lbs?: string;
+    bytesExtension?: Uint8Array;
 }
 
 export interface GProGuildSearchSearchRsp {
@@ -2842,23 +3041,23 @@ export interface GProGuildSearchSearchRsp {
 }
 
 export interface GProGuildSpeakableThreshold {
-    guildNeedRealName: boolean;
-    guildNeedJoinRole: boolean;
+    guildNeedRealName?: boolean;
+    guildNeedJoinRole?: boolean;
     guildNeedJoinTime: Int64String;
-    privateNeedRealName: boolean;
-    privateNeedJoinRole: boolean;
+    privateNeedRealName?: boolean;
+    privateNeedJoinRole?: boolean;
     privateNeedJoinTime: Int64String;
 }
 
 export interface GProGuildStateReqInfo {
     guildId: Int64String;
-    channelIdList: Int64String[];
+    channelIdList?: Int64String[];
     stateSeq: Int64String;
 }
 
 export interface GProGuildTaskJoinChannelReq {
-    sourceId: string;
-    subSourceId: string;
+    sourceId?: string;
+    subSourceId?: string;
 }
 
 export interface GProGuildTaskJoinChannelRsp {
@@ -2885,12 +3084,12 @@ export interface GProHandleAccessPermissionRsp {
 }
 
 export interface GProInviteSpeakCfg {
-    inviteSpeakState: number;
+    inviteSpeakState?: number;
 }
 
 export interface GProJoinGuilds {
     guild_id: Int64String;
-    join_guild_sig: string;
+    join_guild_sig?: string;
 }
 
 export interface GProJumpToCategoryInfo {
@@ -2899,9 +3098,15 @@ export interface GProJumpToCategoryInfo {
     feedSortType: number;
 }
 
+export interface GProJumpToCategoryInfoInput {
+    guildId: Int64String;
+    categoryId: Int64String;
+    feedSortType?: number;
+}
+
 export interface GProListActiveChannelsReq {
     guildId: Int64String;
-    channelTypeList: number[];
+    channelTypeList?: number[];
 }
 
 export interface GProListActiveChannelsRsp {
@@ -2921,13 +3126,13 @@ export interface GProLiveEnterRoomRequest {
 }
 
 export interface GProLiveLoginReq {
-    key: string;
-    keyType: number;
-    domainID: number;
-    clientType: number;
-    versionCode: number;
-    device: string;
-    extData: string;
+    key?: string;
+    keyType?: number;
+    domainID?: number;
+    clientType?: number;
+    versionCode?: number;
+    device?: string;
+    extData?: string;
 }
 
 export interface GProLiveLoginRsp {
@@ -2967,22 +3172,22 @@ export interface GProLiveRoomInfo {
 }
 
 export interface GProLiveRoomInfoReq {
-    liveRoomIdList: Int64String[];
+    liveRoomIdList?: Int64String[];
     guildId: Int64String;
-    channelIdList: Int64String[];
-    needDecodeData: Uint8Array;
+    channelIdList?: Int64String[];
+    needDecodeData?: Uint8Array;
 }
 
 export interface GProLiveTerminateReq {
     guildId: Int64String;
     channelId: Int64String;
-    liveType: number;
+    liveType?: number;
     closeTime: Int64String;
-    programId: string;
+    programId?: string;
     programme: Programme;
-    whiteList: Int64String[];
-    closeType: number;
-    closeTips: string;
+    whiteList?: Int64String[];
+    closeType?: number;
+    closeTips?: string;
 }
 
 export interface GProLiveTerminateRsp {
@@ -2996,14 +3201,14 @@ export interface GProLobbyAppAuthStatusRsp {
 }
 
 export interface GProLocation {
-    countryId: number;
-    provinceId: number;
-    cityId: number;
-    cityZoneId: number;
-    country: string;
-    province: string;
-    city: string;
-    cityZone: string;
+    countryId?: number;
+    provinceId?: number;
+    cityId?: number;
+    cityZoneId?: number;
+    country?: string;
+    province?: string;
+    city?: string;
+    cityZone?: string;
 }
 
 export interface GProMedal {
@@ -3025,13 +3230,13 @@ export interface GProMemberListReq {
     startIndex: Int64String;
     roleIdIndex: Int64String;
     fetchCount: Int64String;
-    sourceType: number;
+    sourceType?: number;
     filter: GProMemberListReq.Filter;
-    postRobotFilter: number;
-    robotListTinyId: Int64String[];
-    getType: number;
-    sortType: number;
-    cookie: Uint8Array;
+    postRobotFilter?: number;
+    robotListTinyId?: Int64String[];
+    getType?: number;
+    sortType?: number;
+    cookie?: Uint8Array;
 }
 
 export interface GProMemberListRsp {
@@ -3048,9 +3253,9 @@ export interface GProMemberListRsp {
 export interface GProModifyScheduleInviteReq {
     guildId: Int64String;
     channelId: Int64String;
-    chanelType: number;
+    chanelType?: number;
     scheduleId: Int64String;
-    inviteStatus: number;
+    inviteStatus?: number;
 }
 
 export interface GProMsgSearchReq {
@@ -3059,7 +3264,7 @@ export interface GProMsgSearchReq {
     query?: string | null;
     type?: number | null;
     cond?: GProMsgSearchReq.Cond | null;
-    cookie: string;
+    cookie?: string;
     count?: number | null;
 }
 
@@ -3085,10 +3290,10 @@ export interface GProMsgSeq {
 export interface GProMyFansListReq {
     memberInfoFilter: MemberInfoFilter;
     startIndex: Int64String;
-    getNum: number;
+    getNum?: number;
     tinyId: Int64String;
-    cookie: Uint8Array;
-    serviceType: number;
+    cookie?: Uint8Array;
+    serviceType?: number;
 }
 
 export interface GProMyFansListRsp {
@@ -3102,10 +3307,10 @@ export interface GProMyFansListRsp {
 export interface GProMyFollowingListReq {
     memberInfoFilter: MemberInfoFilter;
     startIndex: Int64String;
-    getNum: number;
+    getNum?: number;
     tinyId: Int64String;
-    cookie: Uint8Array;
-    serviceType: number;
+    cookie?: Uint8Array;
+    serviceType?: number;
 }
 
 export interface GProMyFollowingListRsp {
@@ -3136,8 +3341,8 @@ export interface GProOnlineMemberInfo {
 }
 
 export interface GProPAReportExecuteReq {
-    ruleNameList: string[];
-    instrTraceId: string;
+    ruleNameList?: string[];
+    instrTraceId?: string;
     execTime: Int64String;
 }
 
@@ -3149,7 +3354,7 @@ export interface GProPAReportExecuteRsp {
 export interface GProPauseLiveBroadcastReq {
     guildId: Int64String;
     channelId: Int64String;
-    programId: string;
+    programId?: string;
     roomId: Int64String;
 }
 
@@ -3185,7 +3390,7 @@ export interface GProPollingChannelState {
 }
 
 export interface GProPostPublishPermissionReq {
-    guildIds: Int64String[];
+    guildIds?: Int64String[];
 }
 
 export interface GProPostPublishPermissionRsp {
@@ -3214,8 +3419,8 @@ export interface GProPreventAddictionCheckRsp {
 }
 
 export interface GProProgrammeInfoReq {
-    programmeId: string;
-    tabType: number;
+    programmeId?: string;
+    tabType?: number;
 }
 
 export interface GProQqMsgListSetting {
@@ -3226,7 +3431,7 @@ export interface GProQqMsgListSetting {
 
 export interface GProQueryChannelOnLineUserListReq {
     guildId: Int64String;
-    channelIdList: Int64String[];
+    channelIdList?: Int64String[];
     queryFilter: QueryFilter;
     tinyId: Int64String;
 }
@@ -3239,7 +3444,7 @@ export interface GProQueryChannelOnLineUserListRsp {
 export interface GProQueryStatisticsReq {
     guildId: Int64String;
     channelId: Int64String;
-    programId: string;
+    programId?: string;
 }
 
 export interface GProQueryStatisticsRsp {
@@ -3297,41 +3502,41 @@ export interface GProRecommendItem {
 export interface GProRemoveChannelReq {
     guildId: Int64String;
     channelId: Int64String;
-    movePost: number;
+    movePost?: number;
 }
 
 export interface GProRemoveGuildReq {
     guildId: Int64String;
-    sessionId: string;
+    sessionId?: string;
 }
 
 export interface GProRemoveGuildTaskCardReq {
     taskId: Int64String;
     guildId: Int64String;
-    curState: number;
+    curState?: number;
 }
 
 export interface GProRemoveRiskMembersReq {
-    tinyidList: Int64String[];
-    selectAll: boolean;
+    tinyidList?: Int64String[];
+    selectAll?: boolean;
     guildId: Int64String;
-    addBlack: boolean;
-    removeFromGuild: boolean;
-    revokeType: number;
+    addBlack?: boolean;
+    removeFromGuild?: boolean;
+    revokeType?: number;
 }
 
 export interface GProRemoveRiskMembersRsp {
 }
 
 export interface GProReportShareAttaReq {
-    attaData: Uint8Array;
-    attaContentId: string;
+    attaData?: Uint8Array;
+    attaContentId?: string;
 }
 
 export interface GProReportTarget {
-    uin: Int64String[];
-    guildId: Int64String[];
-    groupId: Int64String[];
+    uin?: Int64String[];
+    guildId?: Int64String[];
+    groupId?: Int64String[];
 }
 
 export interface GProRetentionGuildListRsp {
@@ -3342,14 +3547,14 @@ export interface GProRetentionGuildListRsp {
 }
 
 export interface GProRevokeOptions {
-    revokeMsgDuration: number;
+    revokeMsgDuration?: number;
 }
 
 export interface GProRiskMemberListReq {
     guildId: Int64String;
-    cookie: string;
-    traceId: string;
-    buf: Uint8Array;
+    cookie?: string;
+    traceId?: string;
+    buf?: Uint8Array;
 }
 
 export interface GProRiskMemberListRsp {
@@ -3364,41 +3569,41 @@ export interface GProRiskMemberListRsp {
 }
 
 export interface GProRoleCreateInfo {
-    name: string;
+    name?: string;
     color: Int64String;
-    bHoist: boolean;
-    rolePermissions: AllowPermission;
+    bHoist?: boolean;
+    rolePermissions: AllowPermissionInput;
 }
 
 export interface GProSaveCustomApplicationReq {
     guildId: Int64String;
-    iconSelectorColor: string;
-    items: GProSaveGuildNavigationItem[];
+    iconSelectorColor?: string;
+    items?: GProSaveGuildNavigationItem[];
     version: Int64String;
-    action: number;
+    action?: number;
 }
 
 export interface GProSaveGuildNavigationItem {
     iconId: Int64String;
-    title: string;
-    jumpUrl: string;
+    title?: string;
+    jumpUrl?: string;
     categoryId: Int64String;
 }
 
 export interface GProSaveGuildNavigationReq {
     guildId: Int64String;
-    iconSelectorColor: string;
-    items: GProSaveGuildNavigationItem[];
+    iconSelectorColor?: string;
+    items?: GProSaveGuildNavigationItem[];
     version: Int64String;
 }
 
 export interface GProSaveMsgReq {
     adId: Int64String;
-    headImage: string;
-    title: string;
-    content: string;
-    jumpText: string;
-    jumpUrl: string;
+    headImage?: string;
+    title?: string;
+    content?: string;
+    jumpText?: string;
+    jumpUrl?: string;
     guildId: Int64String;
 }
 
@@ -3429,14 +3634,14 @@ export interface GProSchedulePollingInfo {
 
 export interface GProSearchBlackUserReq {
     guildId: Int64String;
-    keyword: string;
-    num: number;
+    keyword?: string;
+    num?: number;
     pos: Int64String;
-    traceId: string;
-    buf: Uint8Array;
-    scene: number;
-    userType: UserType;
-    serviceType: number;
+    traceId?: string;
+    buf?: Uint8Array;
+    scene?: number;
+    userType?: UserType;
+    serviceType?: number;
 }
 
 export interface GProSearchBlackUserRsp {
@@ -3449,24 +3654,24 @@ export interface GProSearchBlackUserRsp {
 }
 
 export interface GProSearchCond {
-    channelIds: Int64String[];
-    fromTinyIds: Int64String[];
-    timeRanges: TimeRange[];
+    channelIds?: Int64String[];
+    fromTinyIds?: Int64String[];
+    timeRanges?: TimeRange[];
 }
 
 export interface GProSearchGuildFeedsReq {
     tinyId: Int64String;
     guildId: Int64String;
-    query: string;
-    cookie: Uint8Array;
-    feedType: number;
-    channelIds: Int64String[];
+    query?: string;
+    cookie?: Uint8Array;
+    feedType?: number;
+    channelIds?: Int64String[];
 }
 
 export interface GProSearchType {
-    type: number;
-    msgType: number;
-    feedType: number;
+    type?: number;
+    msgType?: number;
+    feedType?: number;
 }
 
 export interface GProSecurityResult {
@@ -3483,18 +3688,18 @@ export interface GProSendArkMessageReq {
     dstChannelId: Int64String;
     srcGuildId: Int64String;
     srcChannelId: Int64String;
-    targetType: number;
-    from: string;
-    biz: string;
-    leaveMessage: string;
-    businessType: number;
-    targetUins: Int64String[];
+    targetType?: number;
+    from?: string;
+    biz?: string;
+    leaveMessage?: string;
+    businessType?: number;
+    targetUins?: Int64String[];
 }
 
 export interface GProSendNoticeReq {
     guildId: Int64String;
     channelId: Int64String;
-    authMeta: string;
+    authMeta?: string;
     appId: Int64String;
     roomId: Int64String;
     notifyMemberInfo: NotifyMemberInfo;
@@ -3507,8 +3712,8 @@ export interface GProSendNoticeRsp {
 
 export interface GProSetCategoryOrderReq {
     guildId: Int64String;
-    enableList: Int64String[];
-    disableList: Int64String[];
+    enableList?: Int64String[];
+    disableList?: Int64String[];
 }
 
 export interface GProSetCategoryOrderRsp {
@@ -3519,14 +3724,14 @@ export interface GProSetCategoryOrderRsp {
 
 export interface GProSetGlobalPermissionReq {
     guildId: Int64String;
-    authType: number;
-    value: number;
+    authType?: number;
+    value?: number;
 }
 
 export interface GProSetGlobalPrivacySwitchReq {
-    guildSwitch: number;
-    switchType: number;
-    showFeedGuilds: ShowFeedGuilds;
+    guildSwitch?: number;
+    switchType?: number;
+    showFeedGuilds: ShowFeedGuildsInput;
 }
 
 export interface GProSetGuildGroupMembersReq {
@@ -3534,7 +3739,7 @@ export interface GProSetGuildGroupMembersReq {
     channelId: Int64String;
     membersChangeDetails: AdminChangeDetails;
     adminChangeDetails: AdminChangeDetails;
-    deleteMsgRecord: boolean;
+    deleteMsgRecord?: boolean;
 }
 
 export interface GProSetGuildGroupMembersRsp {
@@ -3550,12 +3755,12 @@ export interface GProSetGuildNewCommonSwitchReq {
 
 export interface GProSetJoinGuildOptionReq {
     guildId: Int64String;
-    settingInfo: SettingInfo;
+    settingInfo: SettingInfoInput;
 }
 
 export interface GProSetSearchSwitchReq {
-    guildId: string;
-    GProSearchSwitchTypeOpen: number;
+    guildId?: string;
+    GProSearchSwitchTypeOpen?: number;
 }
 
 export interface GProSetSearchSwitchRsp {
@@ -3563,7 +3768,7 @@ export interface GProSetSearchSwitchRsp {
 
 export interface GProSortAndWriteBindGroupsReq {
     guildId: Int64String;
-    groupCodeList: Int64String[];
+    groupCodeList?: Int64String[];
 }
 
 export interface GProSortAndWriteBindGroupsRsp {
@@ -3573,21 +3778,21 @@ export interface GProSortAndWriteBindGroupsRsp {
 
 export interface GProSourceId {
     sourceApp: Int64String;
-    sceneId: string;
-    openid: string;
-    flag1: string;
-    sourceId: string;
-    subSourceId: string;
-    entranceId: number;
-    pginSourceName: string;
-    visitForm: string;
-    sessionId: string;
-    inviteCode: string;
-    pageId: string;
-    searchExtensionInfo: string;
-    contentId: string;
-    inviteUuid: string;
-    sourceType: number;
+    sceneId?: string;
+    openid?: string;
+    flag1?: string;
+    sourceId?: string;
+    subSourceId?: string;
+    entranceId?: number;
+    pginSourceName?: string;
+    visitForm?: string;
+    sessionId?: string;
+    inviteCode?: string;
+    pageId?: string;
+    searchExtensionInfo?: string;
+    contentId?: string;
+    inviteUuid?: string;
+    sourceType?: number;
 }
 
 export interface GProStartLiveBroadcastReq {
@@ -3595,9 +3800,9 @@ export interface GProStartLiveBroadcastReq {
     channelId: Int64String;
     liveRoomInfo: GProStartLiveBroadcastReq.GProLiveRoomInfo;
     programmeInfo: Programme;
-    liveType: number;
-    programmeId: string;
-    tabId: number;
+    liveType?: number;
+    programmeId?: string;
+    tabId?: number;
 }
 
 export interface GProStartLiveBroadcastRsp {
@@ -3620,10 +3825,10 @@ export interface GProSubscribeUserGuide {
 }
 
 export interface GProSuperAdminBanUserReq {
-    tinyIds: Int64String[];
-    reason: string;
-    source: string;
-    sourceId: number;
+    tinyIds?: Int64String[];
+    reason?: string;
+    source?: string;
+    sourceId?: number;
 }
 
 export interface GProSwitchLobbyReq {
@@ -3632,7 +3837,7 @@ export interface GProSwitchLobbyReq {
 }
 
 export interface GProSystemNoticeMessageDeleteReq {
-    notice: Notice;
+    notice: NoticeInput;
 }
 
 export interface GProTextChannelInfo {
@@ -3646,8 +3851,15 @@ export interface GProTopMsg {
     top_msg_type: number;
 }
 
+export interface GProTopMsgInput {
+    seq: Int64String;
+    time: Int64String;
+    operator_tinyid: Int64String;
+    top_msg_type?: number;
+}
+
 export interface GProTransThirdPlatformURLReq {
-    url: string;
+    url?: string;
 }
 
 export interface GProTransThirdPlatformURLRsp {
@@ -3655,8 +3867,8 @@ export interface GProTransThirdPlatformURLRsp {
 }
 
 export interface GProTransThirdVideoURLReq {
-    url: string;
-    type: number;
+    url?: string;
+    type?: number;
 }
 
 export interface GProTransThirdVideoURLRsp {
@@ -3675,7 +3887,7 @@ export interface GProTriggerMessageReq {
     channelId: Int64String;
     sourceGuildId: Int64String;
     agentTinyId: Int64String;
-    type: number;
+    type?: number;
 }
 
 export interface GProTriggerMessageRsp {
@@ -3705,13 +3917,13 @@ export interface GProUpdateAuthorInfoRsp {
 export interface GProUpdateChannelThemeReq {
     uint64GuildId: Int64String;
     uint64ChannelId: Int64String;
-    authMeta: string;
-    themeType: number;
+    authMeta?: string;
+    themeType?: number;
 }
 
 export interface GProUpdateGuildTaskCardProgressReq {
     guildId: Int64String;
-    tasksList: GProUpdateGuildTaskCardProgressReq.TaskInfo[];
+    tasksList?: GProUpdateGuildTaskCardProgressReq.TaskInfo[];
 }
 
 export interface GProUserFreeGiftInfoRsp {
@@ -3730,18 +3942,18 @@ export interface GProUserFreeGiftInfoRsp {
 export interface GProUserFreeGiftReq {
     guildId: Int64String;
     channelId: Int64String;
-    checkContext: string;
-    themeTypes: number[];
+    checkContext?: string;
+    themeTypes?: number[];
 }
 
 export interface GProVerifyGuildUserFuncReq {
-    scenes: number[];
+    scenes?: number[];
 }
 
 export interface GProVerifyShareInfoReq {
-    inviteCode: string;
-    contentId: string;
-    shortUrl: string;
+    inviteCode?: string;
+    contentId?: string;
+    shortUrl?: string;
     filter: GProVerifyShareInfoReq.Filter;
 }
 
@@ -3776,7 +3988,7 @@ export interface GProVoiceChannelInfo {
 }
 
 export interface GProVoiceQueueCfg {
-    voice_queue_state: number;
+    voice_queue_state?: number;
 }
 
 export interface GProVoiceSmobaGameBaseRoomInfo {
@@ -3788,7 +4000,7 @@ export interface GProVoiceSmobaGameBaseRoomInfo {
 }
 
 export interface GProVoiceSmobaGameBaseRoomParams {
-    roomType: number;
+    roomType?: number;
     guildId: Int64String;
     channelId: Int64String;
 }
@@ -3797,7 +4009,7 @@ export interface GProVoiceSmobaGameDissmissRoomReq {
     roomId: Int64String;
     guildId: Int64String;
     channelId: Int64String;
-    source: number;
+    source?: number;
 }
 
 export interface GProVoiceSmobaGameKickOutRoomReq {
@@ -3805,7 +4017,7 @@ export interface GProVoiceSmobaGameKickOutRoomReq {
     roomId: Int64String;
     guildId: Int64String;
     channelId: Int64String;
-    forceExit: number;
+    forceExit?: number;
     second: Int64String;
 }
 
@@ -3813,7 +4025,7 @@ export interface GProVoiceSmobaGameQuitRoomReq {
     roomId: Int64String;
     guildId: Int64String;
     channelId: Int64String;
-    forceExit: number;
+    forceExit?: number;
 }
 
 export interface GProVoiceSmobaGameRoomStateInfo {
@@ -3833,12 +4045,12 @@ export interface GProVoiceSmobaGameSmobaRoomInfo {
 }
 
 export interface GProVoiceSmobaGameSmobaRoomParams {
-    gameMode: number;
+    gameMode?: number;
 }
 
 export interface GProVoiceSpeakModeCfg {
-    speak_mode: number;
-    speak_second: number;
+    speak_mode?: number;
+    speak_second?: number;
 }
 
 export interface Game {
@@ -3881,12 +4093,12 @@ export interface GetHotSearchWordRsp {
 }
 
 export interface GetLabelGuildsReq {
-    code: string;
-    labelName: string;
+    code?: string;
+    labelName?: string;
 }
 
 export interface GetRecommendForIntroReq {
-    platform: number;
+    platform?: number;
 }
 
 export interface GetRtmpPushUrlRsp {
@@ -3898,11 +4110,11 @@ export interface GetRtmpPushUrlRsp {
 }
 
 export interface GetUserList {
-    uint32GetType: number;
-    uint32SortType: number;
+    uint32GetType?: number;
+    uint32SortType?: number;
     startIndex: Int64String;
     startUin: Int64String;
-    getNum: number;
+    getNum?: number;
 }
 
 export interface Gift {
@@ -3928,18 +4140,18 @@ export interface GiftInfo {
 }
 
 export interface GlobalAuthControlInfo {
-    authType: number;
+    authType?: number;
     value: GlobalAuthControlValue;
 }
 
 export interface GlobalAuthControlValue {
-    globalAuthScopeType: number;
+    globalAuthScopeType?: number;
     globalAuthTypeNeedTime: Int64String;
 }
 
 export interface GlobalAuthFilter {
-    globalAuthType: number;
-    needJoinTime: number;
+    globalAuthType?: number;
+    needJoinTime?: number;
 }
 
 export interface GlobalBanner {
@@ -3953,10 +4165,10 @@ export interface GlobalBanner {
 }
 
 export interface GproGetOpenShareInfoReq {
-    queryStr: string;
-    linkUrl: string;
-    sessionId: string;
-    queryType: number;
+    queryStr?: string;
+    linkUrl?: string;
+    sessionId?: string;
+    queryType?: number;
 }
 
 export interface GproGetOpenShareInfoRsp {
@@ -3982,6 +4194,13 @@ export interface GproNavigationTabs {
     tabId: number;
 }
 
+export interface GproNavigationTabsInput {
+    tabType?: number;
+    subType?: number;
+    name?: string;
+    tabId?: number;
+}
+
 export interface GproXWorldInfo {
     allowDisplay: boolean;
     guildId: Int64String;
@@ -3992,6 +4211,10 @@ export interface GproXWorldInfo {
 
 export interface Gray {
     move_post_section: number;
+}
+
+export interface GrayInput {
+    move_post_section?: number;
 }
 
 export interface GrayLayer {
@@ -4034,8 +4257,8 @@ export interface GroupMemberRoleChangedInfo {
 }
 
 export interface GroupType {
-    groupType: number;
-    number: number;
+    groupType?: number;
+    number?: number;
 }
 
 export interface GroupTypeList {
@@ -4076,6 +4299,10 @@ export interface GuildAuditInfo {
     auditContentList: GProGuildAuditBaseItem[];
 }
 
+export interface GuildAuditInfoInput {
+    auditContentList?: GProGuildAuditBaseItemInput[];
+}
+
 export interface GuildBanMsg {
     banTitle: string;
     banContentSuffix: string;
@@ -4111,8 +4338,8 @@ export interface GuildChannels {
 export interface GuildContentReq {
     tinyid: Int64String;
     guildId: Int64String;
-    query: string;
-    cookie: Uint8Array;
+    query?: string;
+    cookie?: Uint8Array;
     searchType: GProSearchType;
     cond: GuildContentReq.Cond;
 }
@@ -4157,7 +4384,7 @@ export interface GuildFeedsValidCalendarInfo {
 
 export interface GuildFeedsValidCalendarReq {
     guildId: Int64String;
-    months: string[];
+    months?: string[];
 }
 
 export interface GuildGroupList {
@@ -4254,7 +4481,7 @@ export interface GuildNumInfo {
 }
 
 export interface GuildRankFilter {
-    users: number;
+    users?: number;
 }
 
 export interface GuildRankRsp {
@@ -4265,6 +4492,11 @@ export interface GuildRankRsp {
 
 export interface GuildSafetyRisk {
     riskLevel: number;
+    bannedTimeLimit: Int64String;
+}
+
+export interface GuildSafetyRiskInput {
+    riskLevel?: number;
     bannedTimeLimit: Int64String;
 }
 
@@ -4444,14 +4676,30 @@ export interface JumpButton {
     type: JumpButtonType;
 }
 
+export interface JumpButtonInput {
+    param: SharedModels.JumpButton.TitleInput;
+    type: JumpButtonTypeInput;
+}
+
 export interface JumpButtonType {
     type: number;
     paramH5: Jump;
     paramCustomize: string;
 }
 
+export interface JumpButtonTypeInput {
+    type?: number;
+    paramH5: JumpInput;
+    paramCustomize?: string;
+}
+
 export interface JumpInfo {
     uint32_switch: number;
+    channel: Int64String;
+}
+
+export interface JumpInfoInput {
+    uint32_switch?: number;
     channel: Int64String;
 }
 
@@ -4461,6 +4709,14 @@ export interface JumpLink {
     placeHolderIndex: number;
     iconUrl: string;
     iconUrlIndex: number;
+}
+
+export interface JumpLinkInput {
+    text?: string;
+    url?: string;
+    placeHolderIndex?: number;
+    iconUrl?: string;
+    iconUrlIndex?: number;
 }
 
 export interface Keyword {
@@ -4705,24 +4961,24 @@ export interface MemberInfo {
 }
 
 export interface MemberInfoFilter {
-    needMemberName: number;
-    needNickName: number;
-    needFollowTime: number;
-    needType: number;
-    needClientIdentity: number;
-    avatarMeta: number;
-    needGender: number;
-    guildRobotMuteStatus: number;
-    guildRobotPunishmentStatus: number;
-    needMemberState: number;
-    needRobotState: number;
-    isBanned: number;
-    onlineState: number;
-    needShowTags: number;
-    followSource: number;
-    userIdentity: number;
-    followStatus: number;
-    isAuthor: number;
+    needMemberName?: number;
+    needNickName?: number;
+    needFollowTime?: number;
+    needType?: number;
+    needClientIdentity?: number;
+    avatarMeta?: number;
+    needGender?: number;
+    guildRobotMuteStatus?: number;
+    guildRobotPunishmentStatus?: number;
+    needMemberState?: number;
+    needRobotState?: number;
+    isBanned?: number;
+    onlineState?: number;
+    needShowTags?: number;
+    followSource?: number;
+    userIdentity?: number;
+    followStatus?: number;
+    isAuthor?: number;
 }
 
 export interface MemberInfoInGame {
@@ -4810,8 +5066,8 @@ export interface MsgCategoryInfo {
 }
 
 export interface MsgShareData {
-    sessionId: string;
-    msgList: GProModels.Msg[];
+    sessionId?: string;
+    msgList?: GProModels.Msg[];
 }
 
 export interface MyFan {
@@ -4864,12 +5120,12 @@ export interface Navigation {
 }
 
 export interface NeedTopItem {
-    itemIdStr: string;
+    itemIdStr?: string;
     itemIdI64: Int64String;
     guildId: Int64String;
     channelId: Int64String;
-    itemType: number;
-    originId: string;
+    itemType?: number;
+    originId?: string;
 }
 
 export interface NineBoxGrid {
@@ -4913,9 +5169,33 @@ export interface Notice {
     anchorPoint: AnchorPoint[];
 }
 
+export interface NoticeInput {
+    noticeId?: string;
+    templateId?: number;
+    createTs?: number;
+    expireTs?: number;
+    handleTs?: number;
+    guildId: Int64String;
+    title?: TitleInput[];
+    subTitle?: TitleInput[];
+    comment?: TitleInput[];
+    cover: Notice.CoverInput;
+    actionList?: ActionInput[];
+    joinSign?: string;
+    msgType?: number;
+    jumpLink?: JumpLinkInput[];
+    noticeType?: NoticeType;
+    handlerUin: Int64String;
+    handleResult?: string;
+    handlerTinyId: Int64String;
+    handlerNickName?: string;
+    jumpButtons?: JumpButtonInput[];
+    anchorPoint?: AnchorPointInput[];
+}
+
 export interface NotifyMemberInfo {
-    atMemberType: number;
-    atRoleIds: Int64String[];
+    atMemberType?: number;
+    atRoleIds?: Int64String[];
 }
 
 export interface OnServerPushMsgParam {
@@ -4924,7 +5204,7 @@ export interface OnServerPushMsgParam {
     fromUin: Int64String;
     fromTinyid: Int64String;
     guildCode: Int64String;
-    directMsgFlag: number;
+    directMsgFlag?: number;
 }
 
 export interface OnlineUsersInfo {
@@ -4953,6 +5233,11 @@ export interface PayGiftInfo {
 export interface Permission {
     rootId: number;
     childIds: number[];
+}
+
+export interface PermissionInput {
+    rootId?: number;
+    childIds?: number[];
 }
 
 export interface PermissionDesc {
@@ -5142,8 +5427,8 @@ export interface ProgramInfo {
 }
 
 export interface Programme {
-    programmeId: string;
-    tabId: number;
+    programmeId?: string;
+    tabId?: number;
 }
 
 export interface PublishedFeedSummary {
@@ -5313,8 +5598,15 @@ export interface QqMsgSubscribe {
     subscribe_type: number;
 }
 
+export interface QqMsgSubscribeInput {
+    is_subscribe?: number;
+    top_timestamp: Int64String;
+    subscribe_timestamp: Int64String;
+    subscribe_type?: number;
+}
+
 export interface QueryFilter {
-    needMembers: number;
+    needMembers?: number;
 }
 
 export interface QueryImg {
@@ -5328,6 +5620,15 @@ export interface QueryItem {
     count: string;
     time: Int64String;
     source: number;
+    guildId: Int64String;
+}
+
+export interface QueryItemInput {
+    queryText?: string;
+    type?: number;
+    count?: string;
+    time: Int64String;
+    source?: number;
     guildId: Int64String;
 }
 
@@ -5359,13 +5660,13 @@ export interface RealNameAuthInfo {
 }
 
 export interface RealtimeFilter {
-    needQualificationCreatePublic: number;
-    needQualificationCreatePrivate: number;
-    needGuildNameCheck: number;
+    needQualificationCreatePublic?: number;
+    needQualificationCreatePrivate?: number;
+    needGuildNameCheck?: number;
 }
 
 export interface RealtimeInfo {
-    needCheckGuildName: string;
+    needCheckGuildName?: string;
 }
 
 export interface RecBlockInfo {
@@ -5478,8 +5779,8 @@ export interface RefreshGuildUserProfileInfoV2Param {
     guildId: Int64String;
     channelId: Int64String;
     tinyId: Int64String;
-    sceneType: SceneType;
-    sourceType: number;
+    sceneType?: SceneType;
+    sourceType?: number;
 }
 
 export interface ReportRsp {
@@ -5487,12 +5788,12 @@ export interface ReportRsp {
 }
 
 export interface ReqCooky {
-    eventCookies: Uint8Array;
-    feedCookiesList: Uint8Array[];
+    eventCookies?: Uint8Array;
+    feedCookiesList?: Uint8Array[];
 }
 
 export interface ResultFilter {
-    feedIds: string[];
+    feedIds?: string[];
 }
 
 export interface ResultItem {
@@ -5603,10 +5904,10 @@ export interface RoomState {
 }
 
 export interface RpcFilter {
-    cmd0x10a0Req: number;
-    cmd0x10a2Req: number;
-    cmd0xf65Req: number;
-    cmd0xf6eReq: number;
+    cmd0x10a0Req?: number;
+    cmd0x10a2Req?: number;
+    cmd0xf65Req?: number;
+    cmd0xf6eReq?: number;
 }
 
 export interface RspInfo {
@@ -5710,8 +6011,8 @@ export interface SecurityInfo {
 }
 
 export interface SelectChannel {
-    labelName: string;
-    guildIds: Int64String[];
+    labelName?: string;
+    guildIds?: Int64String[];
 }
 
 export interface SeqCond {
@@ -5759,9 +6060,9 @@ export interface SessionMsg {
 }
 
 export interface SessionTimeLine {
-    sessionId: string;
+    sessionId?: string;
     cookie: Int64String;
-    pullDirection: number;
+    pullDirection?: number;
 }
 
 export interface Setting {
@@ -5772,6 +6073,12 @@ export interface SettingInfo {
     optionType: number;
     wordQuestion: Item;
     choiceQuestion: ChoiceQuestion;
+}
+
+export interface SettingInfoInput {
+    optionType?: number;
+    wordQuestion: ItemInput;
+    choiceQuestion: ChoiceQuestionInput;
 }
 
 export interface Settlement {
@@ -5816,13 +6123,13 @@ export interface ShareLive {
 }
 
 export interface ShareMsgPull {
-    contentId: string;
-    inviteCode: string;
-    webCookie: string;
+    contentId?: string;
+    inviteCode?: string;
+    webCookie?: string;
 }
 
 export interface ShareUrlReq {
-    needAttaContentId: boolean;
+    needAttaContentId?: boolean;
 }
 
 export interface ShareUrlRsp {
@@ -5833,6 +6140,10 @@ export interface ShareUrlRsp {
 
 export interface ShowFeedGuilds {
     guildIds: Int64String[];
+}
+
+export interface ShowFeedGuildsInput {
+    guildIds?: Int64String[];
 }
 
 export interface ShowInfo {
@@ -5882,7 +6193,7 @@ export interface SimpleProfile {
 export interface SimpleProfileAsyncReq {
     guildId: Int64String;
     tinyId: Int64String;
-    srcType: number;
+    srcType?: number;
 }
 
 export interface SimpleProfileAsyncRsp {
@@ -5909,14 +6220,14 @@ export interface SourceGuild {
 }
 
 export interface SourceInfo {
-    followType: number;
+    followType?: number;
 }
 
 export interface SpeakOrderByUserParam {
     commonInfo: CommonInfo;
     tinyId: Int64String;
-    devOpt: DevOpt;
-    extInfos: ExtInfos[];
+    devOpt: DevOptInput;
+    extInfos?: ExtInfos[];
 }
 
 export interface SpeakPermissionInfo {
@@ -5928,13 +6239,13 @@ export interface SpeakPermissionInfo {
 }
 
 export interface SpeakRule {
-    isProhibiteRedEnvelope?: boolean | null;
-    isProhibiteLink?: boolean | null;
-    isProhibiteQrCodePicture?: boolean | null;
-    isProhibiteAdvertise?: boolean | null;
-    prohibiteWords?: string[] | null;
-    isProhibitSuspectedRiskFeed?: boolean | null;
-    isProhibitDatingFeed?: boolean | null;
+    isProhibiteRedEnvelope: boolean | null;
+    isProhibiteLink: boolean | null;
+    isProhibiteQrCodePicture: boolean | null;
+    isProhibiteAdvertise: boolean | null;
+    prohibiteWords: string[] | null;
+    isProhibitSuspectedRiskFeed: boolean | null;
+    isProhibitDatingFeed: boolean | null;
 }
 
 export interface SpeakThreshold {
@@ -5977,9 +6288,9 @@ export interface StreamUrl {
 export interface SubscribePollingChannelsParam {
     guildId: Int64String;
     channelId: Int64String;
-    pollingType: number;
-    pollingTypes: number[];
-    source: number;
+    pollingType?: number;
+    pollingTypes?: number[];
+    source?: number;
 }
 
 export interface SuggestedSearchInfo {
@@ -6014,6 +6325,12 @@ export interface TabContentResult {
 export interface TagInfo {
     id: Int64String;
     desc: string;
+    set_time: Int64String;
+}
+
+export interface TagInfoInput {
+    id: Int64String;
+    desc?: string;
     set_time: Int64String;
 }
 
@@ -6100,8 +6417,8 @@ export interface Tickets {
 }
 
 export interface TimeRange {
-    startDate: string;
-    endDate: string;
+    startDate?: string;
+    endDate?: string;
 }
 
 export interface TimeShiftInfo {
@@ -6118,6 +6435,12 @@ export interface Title {
     linkId: Int64String;
 }
 
+export interface TitleInput {
+    type?: number;
+    content?: string;
+    linkId: Int64String;
+}
+
 export interface ToolBar {
     toolbarListStr: string;
 }
@@ -6127,8 +6450,8 @@ export interface TopGuildRecommendMsg {
 }
 
 export interface TopRecommend {
-    categoryName: string;
-    recommendedGuildList: Int64String[];
+    categoryName?: string;
+    recommendedGuildList?: Int64String[];
 }
 
 export interface Tracks {
@@ -6177,8 +6500,19 @@ export interface UnifiedEssenceInfo {
     visitorMsg: string;
 }
 
+export interface UnifiedEssenceInfoInput {
+    type?: number | null;
+    title?: string | null;
+    content?: string;
+    operatorName?: Int64String | null;
+    channels?: RecommendChannel.GProEssenceInfoInput[];
+    status?: number | null;
+    uniqueId: Int64String;
+    visitorMsg?: string;
+}
+
 export interface UpdateInfo {
-    authorNumber: string;
+    authorNumber?: string;
 }
 
 export interface UserAVInfo {
@@ -6217,6 +6551,15 @@ export interface UserDevState {
     networkQuality: number;
     sysMicBusy: number;
     currentRoomId: string;
+}
+
+export interface UserDevStateInput {
+    micState?: number;
+    cameraState?: number;
+    screenState?: number;
+    networkQuality?: number;
+    sysMicBusy?: number;
+    currentRoomId?: string;
 }
 
 export interface UserGuideData {
@@ -6483,19 +6826,19 @@ export namespace ClientConfig {
 
 export namespace CommentSyncGroup {
     export interface Comment {
-        commentId: string;
-        replyId: string;
-        richContents: Uint8Array;
+        commentId?: string;
+        replyId?: string;
+        richContents?: Uint8Array;
     }
 
 }
 
 export namespace Cond {
     export interface TimeRange {
-        rangeType: number;
-        startDate: string;
-        endDate: string;
-        recentMin: number;
+        rangeType?: number;
+        startDate?: string;
+        endDate?: string;
+        recentMin?: number;
     }
 
 }
@@ -6628,17 +6971,17 @@ export namespace FetchShareButtonReq {
 
 export namespace FieldFilter {
     export interface ChannelInfoFilter {
-        categoryInfo: number;
-        myQqMsgListSetting: number;
-        myMsgNotifyInfo: number;
-        applicationChannelQyyFlag: number;
-        metaChannelInfo: number;
-        accessRoleIds: number;
-        needGuildInfo: number;
-        needMyReadSeq: number;
-        noCacheFilter: number;
-        essenceFeedsUnread: number;
-        channelNum: number;
+        categoryInfo?: number;
+        myQqMsgListSetting?: number;
+        myMsgNotifyInfo?: number;
+        applicationChannelQyyFlag?: number;
+        metaChannelInfo?: number;
+        accessRoleIds?: number;
+        needGuildInfo?: number;
+        needMyReadSeq?: number;
+        noCacheFilter?: number;
+        essenceFeedsUnread?: number;
+        channelNum?: number;
     }
 
 }
@@ -6664,7 +7007,7 @@ export namespace ForwardArkMessageParam {
     export interface GProGuildInfo {
         guildId: Int64String;
         channelId: Int64String;
-        url: string;
+        url?: string;
     }
 
 }
@@ -6690,6 +7033,12 @@ export namespace GProCategoryChannelIdList {
         channel_index: number;
         channel_id: Int64String;
         set_show: number;
+    }
+
+    export interface GProChannelInput {
+        channel_index?: number;
+        channel_id: Int64String;
+        set_show?: number;
     }
 
 }
@@ -6728,19 +7077,19 @@ export namespace GProChannel {
 
 export namespace GProCmd0x10a7ReqBody {
     export interface Filter {
-        needRoleInfo: number;
-        needMemberInfo: number;
-        needClientIdentity: number;
-        needPresence: number;
-        avatarMeta: number;
-        joinTimeList: number;
+        needRoleInfo?: number;
+        needMemberInfo?: number;
+        needClientIdentity?: number;
+        needPresence?: number;
+        avatarMeta?: number;
+        joinTimeList?: number;
     }
 
 }
 
 export namespace GProCmd0xf65Req {
     export interface GuildGlobalAuthInfo {
-        globalAuthControlInfoList: GlobalAuthControlInfo[];
+        globalAuthControlInfoList?: GlobalAuthControlInfo[];
     }
 
 }
@@ -6748,35 +7097,35 @@ export namespace GProCmd0xf65Req {
 export namespace GProCmd0xf6eReqBody {
     export interface GProChannel {
         channelId: Int64String;
-        needShow: number;
+        needShow?: number;
     }
 
 }
 
 export namespace GProCmd0xf88ReqBody {
     export interface Filter {
-        nickName: number;
-        showMyFeedsSwitch: number;
-        showMyJoinGuildSwitch: number;
-        addFriendSwitch: number;
-        isGuildAuthor: number;
-        myFansNum: number;
-        myFollowNum: number;
-        authorNumber: number;
-        followStatus: number;
-        showMyAuthorSwitch: number;
-        showMyFansSwitch: number;
-        authorGuildId: number;
-        globalAvatarMeta: number;
-        isMember: number;
-        allowCommentToMe: number;
+        nickName?: number;
+        showMyFeedsSwitch?: number;
+        showMyJoinGuildSwitch?: number;
+        addFriendSwitch?: number;
+        isGuildAuthor?: number;
+        myFansNum?: number;
+        myFollowNum?: number;
+        authorNumber?: number;
+        followStatus?: number;
+        showMyAuthorSwitch?: number;
+        showMyFansSwitch?: number;
+        authorGuildId?: number;
+        globalAvatarMeta?: number;
+        isMember?: number;
+        allowCommentToMe?: number;
     }
 
 }
 
 export namespace GProDeleteFeedReq {
     export interface Feed {
-        feedId: string;
+        feedId?: string;
         poster: UserId.Poster;
         createTime: Int64String;
         channelInfo: ChannelInfo;
@@ -6786,26 +7135,26 @@ export namespace GProDeleteFeedReq {
 
 export namespace GProDoPreferForFeedReq {
     export interface ExtInfo {
-        mapInfo: MapInfo[];
+        mapInfo?: MapInfoInput[];
     }
 
 }
 
 export namespace GProFetchShareInfo0x10c3Req {
     export interface Filter {
-        shareCopywriting: number;
-        needMemberFeedNum: number;
-        needAttaContendId: boolean;
+        shareCopywriting?: number;
+        needMemberFeedNum?: number;
+        needAttaContendId?: boolean;
     }
 
 }
 
 export namespace GProGetAgentAppearanceReq {
     export interface Filter {
-        appearance: number;
-        bubbleShowCount: number;
-        replyCompletionMessage: number;
-        introductionMessage: number;
+        appearance?: number;
+        bubbleShowCount?: number;
+        replyCompletionMessage?: number;
+        introductionMessage?: number;
     }
 
 }
@@ -6852,14 +7201,14 @@ export namespace GProGetHotEventListContentRsp {
 export namespace GProGetRecommendTabContentReq {
     export interface CommonReq {
         source: SourceData;
-        direction: number;
-        refreshNum: number;
-        tabId: number;
-        cookies: Uint8Array;
-        backendCookies: Uint8Array;
-        sessionId: string;
-        adCookies: Uint8Array;
-        renderSticker: boolean;
+        direction?: number;
+        refreshNum?: number;
+        tabId?: number;
+        cookies?: Uint8Array;
+        backendCookies?: Uint8Array;
+        sessionId?: string;
+        adCookies?: Uint8Array;
+        renderSticker?: boolean;
     }
 
 }
@@ -6869,10 +7218,20 @@ export namespace GProGuildInfo {
         authControlSwitchInfoList: MapInfo[];
     }
 
+    export interface GuildGlobalAuthInfoInput {
+        authControlSwitchInfoList?: MapInfoInput[];
+    }
+
     export interface GuildStatus {
         is_enable: number;
         is_banned: number;
         is_frozen: number;
+    }
+
+    export interface GuildStatusInput {
+        is_enable?: number;
+        is_banned?: number;
+        is_frozen?: number;
     }
 
     export interface Navigation {
@@ -6884,9 +7243,24 @@ export namespace GProGuildInfo {
         bubble_desc: string;
     }
 
+    export interface NavigationInput {
+        icon_url?: string;
+        title?: string;
+        jump_url?: string;
+        jump_url_type?: number;
+        show_bubble?: boolean;
+        bubble_desc?: string;
+    }
+
     export interface SpeakThreshold {
         need_real_name: number;
         need_has_join_role: number;
+        need_join_time: Int64String;
+    }
+
+    export interface SpeakThresholdInput {
+        need_real_name?: number;
+        need_has_join_role?: number;
         need_join_time: Int64String;
     }
 
@@ -6894,8 +7268,8 @@ export namespace GProGuildInfo {
 
 export namespace GProGuildSearchGetAllGuildAIInfoReq {
     export interface QueryImg {
-        imageUrl: string;
-        fileId: string;
+        imageUrl?: string;
+        fileId?: string;
     }
 
 }
@@ -6925,7 +7299,7 @@ export namespace GProLiveRoomInfo {
 
 export namespace GProMemberListReq {
     export interface Filter {
-        channelRoleType: number;
+        channelRoleType?: number;
     }
 
 }
@@ -7024,19 +7398,19 @@ export namespace GProRiskMemberListRsp {
 export namespace GProStartLiveBroadcastReq {
     export interface GProLiveRoomInfo {
         roomId: Int64String;
-        roomName: string;
-        liveType: number;
+        roomName?: string;
+        liveType?: number;
         anchorUid: Int64String;
         guildId: Int64String;
         channelId: Int64String;
-        programId: string;
+        programId?: string;
     }
 
 }
 
 export namespace GProUpdateAuthorInfoReq {
     export interface Filter {
-        authorNumberFilter: number;
+        authorNumberFilter?: number;
     }
 
 }
@@ -7044,7 +7418,7 @@ export namespace GProUpdateAuthorInfoReq {
 export namespace GProUpdateGuildTaskCardProgressReq {
     export interface TaskInfo {
         taskId: Int64String;
-        taskType: number;
+        taskType?: number;
         add: Int64String;
         decrease: Int64String;
     }
@@ -7053,7 +7427,7 @@ export namespace GProUpdateGuildTaskCardProgressReq {
 
 export namespace GProVerifyShareInfoReq {
     export interface Filter {
-        inviteAvater: number;
+        inviteAvater?: number;
     }
 
 }
@@ -7071,6 +7445,20 @@ export namespace GProVerifyShareInfoRsp {
         guildNumber: string;
         bannedTimeLimit: Int64String;
         guildMemberNum: number;
+    }
+
+    export interface GProGuildInfoInput {
+        guildId: Int64String;
+        guildName?: string;
+        avatar?: string;
+        channel: Int64String;
+        joinGuildSig?: string;
+        inviteUrl?: string;
+        profile?: string;
+        channelType?: number;
+        guildNumber?: string;
+        bannedTimeLimit: Int64String;
+        guildMemberNum?: number;
     }
 
     export interface GProSecurityResult {
@@ -7135,100 +7523,100 @@ export namespace GetLabelGuilds {
 
 export namespace GuildCode {
     export interface GuildInfoFilter {
-        guild_code: number;
-        owner_id: number;
-        create_time: number;
-        member_max_num: number;
-        member_num: number;
-        guild_type: number;
-        guild_name: number;
-        robot_max_num: number;
-        admin_max_num: number;
-        profile: number;
-        face_seq: number;
-        guild_status: number;
-        hidden_channel_id: number;
-        owner_tinyid: number;
-        cover_seq: number;
-        client_id: number;
-        test_guild_bit: number;
-        shutup_expire_time: number;
-        banned_time_limit: number;
-        cover_font_color_id: number;
-        guild_can_share: number;
-        qr_code_period: number;
-        guild_number: number;
-        guild_name_change_time: number;
-        allow_search: number;
-        keyword_search_switch: number;
-        is_visible_for_visitor: number;
-        speak_threshold: number;
-        direct_msg_threshold: number;
-        extend_info: number;
-        navigation: number;
-        jump_info: number;
-        vistor_face_distinguish: number;
-        vistor_interaction: number;
-        medals: number;
-        topic_square_switch: number;
-        group_id: number;
-        is_group_guild: number;
-        notify_flag: number;
-        notifiy_flag_time: number;
-        tag_info: number;
-        qr_code_switch: number;
-        visitor_interaction_all_switch: number;
-        guild_sign_in_notify: number;
-        guild_audit_info: number;
-        support_recommend_switch: number;
-        guild_rules: number;
-        guild_rule_change_time: number;
-        guild_watermark_privacy: number;
-        guild_num_search: number;
+        guild_code?: number;
+        owner_id?: number;
+        create_time?: number;
+        member_max_num?: number;
+        member_num?: number;
+        guild_type?: number;
+        guild_name?: number;
+        robot_max_num?: number;
+        admin_max_num?: number;
+        profile?: number;
+        face_seq?: number;
+        guild_status?: number;
+        hidden_channel_id?: number;
+        owner_tinyid?: number;
+        cover_seq?: number;
+        client_id?: number;
+        test_guild_bit?: number;
+        shutup_expire_time?: number;
+        banned_time_limit?: number;
+        cover_font_color_id?: number;
+        guild_can_share?: number;
+        qr_code_period?: number;
+        guild_number?: number;
+        guild_name_change_time?: number;
+        allow_search?: number;
+        keyword_search_switch?: number;
+        is_visible_for_visitor?: number;
+        speak_threshold?: number;
+        direct_msg_threshold?: number;
+        extend_info?: number;
+        navigation?: number;
+        jump_info?: number;
+        vistor_face_distinguish?: number;
+        vistor_interaction?: number;
+        medals?: number;
+        topic_square_switch?: number;
+        group_id?: number;
+        is_group_guild?: number;
+        notify_flag?: number;
+        notifiy_flag_time?: number;
+        tag_info?: number;
+        qr_code_switch?: number;
+        visitor_interaction_all_switch?: number;
+        guild_sign_in_notify?: number;
+        guild_audit_info?: number;
+        support_recommend_switch?: number;
+        guild_rules?: number;
+        guild_rule_change_time?: number;
+        guild_watermark_privacy?: number;
+        guild_num_search?: number;
         guild_global_auth_info: GuildInfoFilter.GuildGlobalAuthInfo;
-        import_xworld_content: number;
-        guild_safety_risk: number;
-        guild_audited_info: number;
-        need_join_time: number;
-        guild_new_common_switch: number;
-        guild_publish_post_must_choose_channel: number;
-        guild_owner_agent_tinyids: number;
-        allow_change_guild_name: number;
-        member_change_seq: number;
-        guild_info_change_seq: number;
-        channel_change_seq: number;
-        role_change_seq: number;
-        auth_channel_change_seq: number;
-        guild_permission_channge_seq: number;
-        guild_num_ext: number;
-        guild_home_scheme: number;
-        face_update_data: number;
-        org_appid: number;
-        org_sub_id: number;
-        org_id: number;
-        org_world_id: number;
-        cover_update_data: number;
-        medal_level: number;
-        org_extend_info: number;
-        join_guild_option: number;
-        join_guild_question: number;
-        join_guild_answer_plaintext: number;
-        join_guild_answer: number;
-        join_guild_answer_salt: number;
+        import_xworld_content?: number;
+        guild_safety_risk?: number;
+        guild_audited_info?: number;
+        need_join_time?: number;
+        guild_new_common_switch?: number;
+        guild_publish_post_must_choose_channel?: number;
+        guild_owner_agent_tinyids?: number;
+        allow_change_guild_name?: number;
+        member_change_seq?: number;
+        guild_info_change_seq?: number;
+        channel_change_seq?: number;
+        role_change_seq?: number;
+        auth_channel_change_seq?: number;
+        guild_permission_channge_seq?: number;
+        guild_num_ext?: number;
+        guild_home_scheme?: number;
+        face_update_data?: number;
+        org_appid?: number;
+        org_sub_id?: number;
+        org_id?: number;
+        org_world_id?: number;
+        cover_update_data?: number;
+        medal_level?: number;
+        org_extend_info?: number;
+        join_guild_option?: number;
+        join_guild_question?: number;
+        join_guild_answer_plaintext?: number;
+        join_guild_answer?: number;
+        join_guild_answer_salt?: number;
         sync_seq: Int64String;
-        change_name_interval: number;
-        guild_info_cas: number;
-        change_rule_interval: number;
+        change_name_interval?: number;
+        guild_info_cas?: number;
+        change_rule_interval?: number;
     }
 
 }
 
 export namespace GuildContentReq {
     export interface Cond {
-        channelIds: Int64String[];
-        fromTinyids: Int64String[];
-        timeRanges: Cond.TimeRange[];
-        rankType: number;
+        channelIds?: Int64String[];
+        fromTinyids?: Int64String[];
+        timeRanges?: Cond.TimeRange[];
+        rankType?: number;
     }
 
 }
@@ -7274,8 +7662,8 @@ export namespace GuildGroupList {
 
 export namespace GuildInfoFilter {
     export interface GuildGlobalAuthInfo {
-        authTypes: number[];
-        associatedRoleFilter: number;
+        authTypes?: number[];
+        associatedRoleFilter?: number;
     }
 
 }
@@ -7446,6 +7834,12 @@ export namespace Notice {
         url: string;
     }
 
+    export interface CoverInput {
+        type?: number;
+        linkId: Int64String;
+        url?: string;
+    }
+
 }
 
 export namespace PopupsList {
@@ -7521,6 +7915,12 @@ export namespace RecommendChannel {
         channelId: Int64String;
         channelType: number;
         recommend: string;
+    }
+
+    export interface GProEssenceInfoInput {
+        channelId: Int64String;
+        channelType?: number;
+        recommend?: string;
     }
 
     export interface Tag {
@@ -7771,7 +8171,7 @@ export namespace UrlBitrate {
 
 export namespace UserId {
     export interface Poster {
-        userId: string;
+        userId?: string;
     }
 
 }
@@ -7869,11 +8269,11 @@ export interface NodeIKernelGuildListener {
     onBroadcastUserCountUpdate(guildId: Int64String, type: number): void;
     onBroadcastRoomClose(roomId: Int64String, type: number, guildId: string): void;
     onEditSchedule(chanelType: number, guildId: string, editScheduleInfo: EditScheduleInfo): void;
-    onModifyInviteStatus(modifyInviteStatusInfo: ModifyInviteStatusInfo, seq: number, guildId: string): void;
+    onModifyInviteStatus(modifyInviteStatusInfo: ModifyInviteStatusInfo, status: number, guildId: string): void;
     onQQMsgListGuildUpdated(qqMsgListGuildList: number[], qqMsgListInfoList: QQMsgListInfo[]): void;
     onQQMsgListChannelDataReady(): void;
     onQQMsgListChannelUpdated(qqMsgListChannelList: number[], qqMsgListInfoChannelList: QQMsgListInfoChannel[]): void;
-    onAnchorStatusChange(guildId: Int64String, channelId: Int64String, seq: number): void;
+    onAnchorStatusChange(guildId: Int64String, channelId: Int64String, anchorStatus: number): void;
     onChannelUserPermissionChange(guildId: Int64String, channelIdList: Int64String[]): void;
     onVoiceHeartbeatTimeout(guildId: Int64String, channelId: Int64String): void;
     onSpeakableThresholdUpdate(guildIdList: Int64String[], speakThresholdList: SpeakThreshold[]): void;
@@ -7896,7 +8296,7 @@ export interface NodeIKernelGuildListener {
     onAVChannelThemeUpdate(uint64GuildId: Int64String, uint64ChannelId: Int64String, avChannelConfig: AVChannelConfig): void;
     onPushAVChannelConfigUpdate(originatorTinyId: Int64String, channelDataVersion: Int64String, avChannelConfig: AVChannelConfig): void;
     onPushAVHeartbeatRsp(type: number, guildId: string, pushAVHeartbeatRspInfo: PushAVHeartbeatRspInfo): void;
-    onPushBussinessConfig(appType: number, bussinessConfig: Uint8Array): void;
+    onPushBussinessConfig(type: number, data: Uint8Array): void;
     onPushAVUserStateChange(pushInfo: PushInfo): void;
     onPushAVChannelPlayListChange(guildId: Int64String, channelId: Int64String, name: string, type: number, title: string): void;
     onPushAVChannelAppMsg(channelId: string): void;
@@ -7923,7 +8323,7 @@ export interface NodeIKernelGuildListener {
     onRecommendGuildPersonalSettingUpdate(setting: Setting): void;
     onRecommendGuildPollingResult(guildDataList: Type.GuildData[]): void;
     onRecommendGuildStickyTopUpdated(firstRecommendGuildStickyTopUpdatedInfoList: RecommendGuildStickyTopUpdatedInfo[], secondRecommendGuildStickyTopUpdatedInfoList: RecommendGuildStickyTopUpdatedInfo[], thirdRecommendGuildStickyTopUpdatedInfoList: RecommendGuildStickyTopUpdatedInfo[]): void;
-    onChangeGuildNumber(guildId: Int64String, channelId: string, appId: number): void;
+    onChangeGuildNumber(guildId: Int64String, channelId: string, guildNumber: number): void;
     onPushUserGiftRankChangeNotify(pushUserGiftRankChangeNotifyInfo: PushUserGiftRankChangeNotifyInfo): void;
     onPushSendGiftEventNotify(pushSendGiftNotifyInfo: PushSendGiftNotifyInfo): void;
     onBroadcastHelperDownloadComplete(broadcastHelperInfo: BroadcastHelperInfo): void;
@@ -7963,7 +8363,7 @@ export declare class NodeIKernelGuildService {
     removeGuild(gproRemoveGuildReq: GProRemoveGuildReq): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
     destroyGuild(guildId: Int64String): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
     kickGuildUser(guildId: Int64String, tinyIdList: Int64String[], flag: boolean, gproRevokeOptions: GProRevokeOptions): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
-    createChannelWithId(id: Int64String, gproChannelCreateInfo: GProChannelCreateInfo, channelId: Int64String, gproAssocCreateCategoryReq: GProAssocCreateCategoryReq, gproCategoryChannelIdList: GProCategoryChannelIdList, gproCategoryChannelIdListArray: GProCategoryChannelIdList[]): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult; channelInfo: GProChannel; channelMap: Map<Int64String, GProChannel>; uncategorizedChannels: GProCategoryChannelIdList; categoryList: GProCategoryChannelIdList[] }>;
+    createChannelWithId(id: Int64String, gproChannelCreateInfo: GProChannelCreateInfo, channelId: Int64String, gproAssocCreateCategoryReq: GProAssocCreateCategoryReq, gproCategoryChannelIdList: GProCategoryChannelIdListInput, gproCategoryChannelIdListArray: GProCategoryChannelIdListInput[]): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult; channelInfo: GProChannel; channelMap: Map<Int64String, GProChannel>; uncategorizedChannels: GProCategoryChannelIdList; categoryList: GProCategoryChannelIdList[] }>;
     removeChannel(gproRemoveChannelReq: GProRemoveChannelReq): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
     onServerPushMsg(directMsgFlag: number, type: number, onServerPushMsgParam: OnServerPushMsgParam, data: Uint8Array): boolean;
     createGuild(gproCreateGuildReq: GProCreateGuildReq): Promise<{ result: number; errMsg: string; resp: GProCreateGuildRsp }>;
@@ -7971,7 +8371,7 @@ export declare class NodeIKernelGuildService {
     inviteJoinSingleGuild(gproCmd0xf67ReqBody: GProCmd0xf67ReqBody | null): Promise<{ result: number; errMsg: string; joinGuildResult: GProCmd0xf67RspBody }>;
     setGuildAdmin(guildId: Int64String, tinyId: Int64String, enable: boolean): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult; userInfo: MemberInfo }>;
     setGuildName(guildId: Int64String, channelId: string): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
-    setGuildRulesDirect(guildId: Int64String, gproGuildAuditBaseItemList: GProGuildAuditBaseItem[]): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
+    setGuildRulesDirect(guildId: Int64String, gproGuildAuditBaseItemList: GProGuildAuditBaseItemInput[]): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
     changeGuildAllowSearch(guildId: Int64String, guildAllowSearch: boolean): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
     setChannelName(guildId: Int64String, channelId: Int64String, channelName: string): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
     customChannelMsgNotifyType(guildId: Int64String, channelId: Int64String, channelType: number): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
@@ -8036,10 +8436,10 @@ export declare class NodeIKernelGuildService {
     changeChannelCategoryNameWithId(id: Int64String, channelId: Int64String, channelCategoryName: string): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult; channelMap: Map<Int64String, GProChannel>; uncategorizedChannels: GProCategoryChannelIdList; categoryList: GProCategoryChannelIdList[] }>;
     setChannelCategoryOrderWithId(id: Int64String, channelIdList: Int64String[]): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult; channelMap: Map<Int64String, GProChannel>; uncategorizedChannels: GProCategoryChannelIdList; categoryList: GProCategoryChannelIdList[] }>;
     setChannelCategoryOrder(gproSetCategoryOrderReq: GProSetCategoryOrderReq): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult; rsp: GProSetCategoryOrderRsp }>;
-    setChannelCategoryInfoWithId(id: Int64String, gproCategoryChannelIdList: GProCategoryChannelIdList, gproCategoryChannelIdListArray: GProCategoryChannelIdList[]): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult; channelMap: Map<Int64String, GProChannel>; uncategorizedChannels: GProCategoryChannelIdList; categoryList: GProCategoryChannelIdList[] }>;
+    setChannelCategoryInfoWithId(id: Int64String, gproCategoryChannelIdList: GProCategoryChannelIdListInput, gproCategoryChannelIdListArray: GProCategoryChannelIdListInput[]): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult; channelMap: Map<Int64String, GProChannel>; uncategorizedChannels: GProCategoryChannelIdList; categoryList: GProCategoryChannelIdList[] }>;
     setCategoryFolded(guildId: Int64String, categoryId: Int64String, enable: boolean): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
     batchSetCategoryFolded(guildId: Int64String, batchSetCategoryFoldedMap: Map<Int64String, boolean>): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
-    setJumpToCategory(gproJumpToCategoryInfo: GProJumpToCategoryInfo): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
+    setJumpToCategory(gproJumpToCategoryInfo: GProJumpToCategoryInfoInput): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
     getJumpToCategory(guildId: Int64String): GProJumpToCategoryInfo;
     fetchChannelList(channelIdList: Int64String[]): Promise<{ result: number; errMsg: string; guildInitList: GProGuildInit[] }>;
     fetchGuestGuild(guildId: Int64String, flag: boolean, type: number): Promise<{ result: number; errMsg: string; guildInfo: GProGuild; guildInit: GProGuildInit }>;
@@ -8158,13 +8558,13 @@ export declare class NodeIKernelGuildService {
     fetchMemberListForGuildGroup(gproMemberListReq: GProMemberListReq): Promise<{ result: number; errMsg: string; rsp: GProMemberListRsp }>;
     fetchMemberListWithRoleCookie(roleCookie: Int64String, guildId: Int64String, extBitData: Int64String, channelId: Int64String, changeType: number, tinyId: string, isRemoveGuild: number): Promise<{ result: number; errMsg: string; isFinished: boolean; nextIndex: Int64String; nextRoleIdIndex: Int64String; isSmallGuild: boolean; totalMemberNum: number; roleList: RoleMemberList[]; cookie: string }>;
     loadMemberRoles(tinyId: Int64String, guildId: Int64String): Promise<{ result: number; errMsg: string; roleInfoList: RoleMemberList.Role[] }>;
-    getBindClientService(type: number, status: number, data: Uint8Array): Promise<{ result: number; errMsg: string; cookie: Uint8Array; isEnd: boolean; clientAccount: ClientAccount[] }>;
+    getBindClientService(appType: number, type: number, data: Uint8Array): Promise<{ result: number; errMsg: string; cookie: Uint8Array; isEnd: boolean; clientAccount: ClientAccount[] }>;
     getUnBindClientService(data: Uint8Array): Promise<{ result: number; errMsg: string; cookie: Uint8Array; isEnd: boolean; clientAccount: ClientAccount[] }>;
     getUnBindClientServiceV2(gproGetUnbindClientReq: GProGetUnbindClientReq): Promise<{ result: number; errMsg: string; rsp: UnbindClientRsp }>;
     setClientShowConfig(type: number, status: number, businessType: number): Promise<{ result: number; errMsg: string; client_id: number; configId: number; configStatus: number }>;
     setChannelSlowMode(guildId: Int64String, channelId: Int64String, slowModeKey: number): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
     setChannelTopMsg(seq: Int64String, time: Int64String, operatorTinyid: Int64String, topMsgType: number): Promise<{ result: number; errMsg: string; msgSeq: Int64String; msgTime: Int64String }>;
-    cancelChannelTopMsg(seq: Int64String, time: Int64String, gproTopMsgList: GProTopMsg[]): Promise<{ result: number; errMsg: string }>;
+    cancelChannelTopMsg(seq: Int64String, time: Int64String, gproTopMsgList: GProTopMsgInput[]): Promise<{ result: number; errMsg: string }>;
     closeChannelTopMsg(seq: Int64String, time: Int64String): Promise<{ result: number; errMsg: string }>;
     getChannelTopMsgState(seq: Int64String, time: Int64String): Promise<{ result: number; errMsg: string; isClose: boolean; cacheTime: Int64String }>;
     getChannelTopMsgFlashState(seq: Int64String, time: Int64String, operatorTinyid: Int64String): Promise<{ result: number; errMsg: string; isNeedFlash: boolean }>;
@@ -8183,9 +8583,9 @@ export declare class NodeIKernelGuildService {
     fetchDirectMsgBlack(guildId: Int64String): Promise<{ result: number; errMsg: string; isBlack: boolean }>;
     fetchNewestNotice(templateId: number, guildId: Int64String): Promise<{ result: number; errMsg: string; noticeInfo: Notice }>;
     fetchComments(guildId: Int64String, channelId: Int64String, tinyId: Int64String, createTime: Int64String, categoryId: Int64String, appId: Int64String): Promise<{ result: number; errMsg: string; guildId: Int64String; channelId: Int64String; comments: Comment[]; upIsFinsh: boolean; downIsFinish: boolean }>;
-    fetchLatestComments(timestamp: Int64String, guildId: Int64String, channelId: Int64String, tinyId: Int64String): Promise<{ result: number; errMsg: string; guildId: Int64String; channelId: Int64String; comments: Comment[]; upIsFinsh: boolean; downIsFinish: boolean }>;
+    fetchLatestComments(guildId: Int64String, channelId: Int64String, tinyId: Int64String, createTime: Int64String): Promise<{ result: number; errMsg: string; guildId: Int64String; channelId: Int64String; comments: Comment[]; upIsFinsh: boolean; downIsFinish: boolean }>;
     updateForumChannelSortMode(guildId: Int64String, channelId: Int64String, postSortMode: number): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
-    reportFeedShareData(guildId: Int64String, channelId: Int64String, type: number, gproFeedReportData: GProFeedReportData, status: number, gproReportTarget: GProReportTarget): Promise<{ result: number; errMsg: string }>;
+    reportFeedShareData(guildId: Int64String, channelId: Int64String, type: number, gproFeedReportData: GProFeedReportDataInput, status: number, gproReportTarget: GProReportTarget): Promise<{ result: number; errMsg: string }>;
     subscribePolling(guildId: Int64String, source: FileAssistantSource): void;
     subscribePollingChannels(subscribePollingChannelsParamList: SubscribePollingChannelsParam[]): void;
     ubSubscribePollingChannels(subscribePollingChannelsParamList: SubscribePollingChannelsParam[]): void;
@@ -8200,8 +8600,8 @@ export declare class NodeIKernelGuildService {
     voiceSmobaGameDissmissRoom(gproVoiceSmobaGameDissmissRoomReq: GProVoiceSmobaGameDissmissRoomReq): Promise<{ result: number; errMsg: string }>;
     voiceSmobaGameKickOutRoom(gproVoiceSmobaGameKickOutRoomReq: GProVoiceSmobaGameKickOutRoomReq): Promise<{ result: number; errMsg: string }>;
     createScheduleLimitQuery(guildId: Int64String): Promise<{ result: number; errMsg: string; limitType: number }>;
-    createSchedule(guildId: Int64String, channelId: Int64String, gproScheduleInfo: GProModels.GProScheduleInfo): Promise<{ result: number; errMsg: string; scheduleInfo: GProModels.GProScheduleInfo }>;
-    editSchedule(guildId: Int64String, channelId: Int64String, gproScheduleInfo: GProModels.GProScheduleInfo, chanelType: number): Promise<{ result: number; errMsg: string; scheduleInfo: GProModels.GProScheduleInfo }>;
+    createSchedule(guildId: Int64String, channelId: Int64String, gproScheduleInfo: GProScheduleInfoInput): Promise<{ result: number; errMsg: string; scheduleInfo: GProModels.GProScheduleInfo }>;
+    editSchedule(guildId: Int64String, channelId: Int64String, gproScheduleInfo: GProScheduleInfoInput, chanelType: number): Promise<{ result: number; errMsg: string; scheduleInfo: GProModels.GProScheduleInfo }>;
     getScheduleDetail(guildId: Int64String, channelId: Int64String, tinyId: Int64String): Promise<{ result: number; errMsg: string; scheduleInfo: ScheduleInfo; joinGuildOption: number; hasJoinGuild: boolean; guildSurface: ScheduleGuildSurface }>;
     getScheduleList(guildId: Int64String, channelId: Int64String, tinyId: Int64String): Promise<{ result: number; errMsg: string; schedules: ScheduleInfo[] }>;
     getScheduleListNew(guildId: Int64String, channelId: Int64String, type: number, tinyId: Int64String, title: string): Promise<{ result: number; errMsg: string; scheduleDayItems: ScheduleDayItem[]; rspCookie: string }>;
@@ -8288,7 +8688,7 @@ export declare class NodeIKernelGuildService {
     hasJoinChannelRole(seq: Int64String): boolean;
     fetchVersionNews(): Promise<{ result: number; errMsg: string; versionNews: GProVersionNews; displayStatus: number }>;
     setMyVoiceNetworkQuality(guildId: Int64String, channelId: Int64String, myVoiceNetworkQuality: number): void;
-    setMyVoiceSysMicStatus(guildId: Int64String, channelId: Int64String, seq: number): void;
+    setMyVoiceSysMicStatus(guildId: Int64String, channelId: Int64String, myVoiceSysMicStatus: number): void;
     setPerformanceEnable(enable: boolean): void;
     getOnlineMemberInfo(guildId: Int64String): GProOnlineMemberInfo;
     getRecentVisitGuildInfosListSync(getType: number, reqSize: number): GProGetRecentVisitGuildInfosFromCacheRsp;
@@ -8305,7 +8705,7 @@ export declare class NodeIKernelGuildService {
     getAVChannelUserCnts(guildId: Int64String): Map<Int64String, number>;
     setMyBirthday(type: number, status: number, businessType: number): Promise<{ result: number; errMsg: string }>;
     setMyPersonalSignature(sampleText: string): Promise<{ result: number; errMsg: string }>;
-    setMyProfileShowTypeSwitch(guildId: Int64String, count: number, myProfileShowTypeSwitch: number): Promise<{ result: number; errMsg: string }>;
+    setMyProfileShowTypeSwitch(guildId: Int64String, count: number, type: number): Promise<{ result: number; errMsg: string }>;
     fetchGlobalPrivacySwitch(): Promise<{ result: number; errMsg: string; switchGroup: SwitchGroup }>;
     setGlobalPrivacySwitch(gproSetGlobalPrivacySwitchReq: GProSetGlobalPrivacySwitchReq): Promise<{ result: number; errMsg: string; switchGroup: SwitchGroup }>;
     updateAuthorInfo(gproUpdateAuthorInfoReq: GProUpdateAuthorInfoReq): Promise<{ result: number; errMsg: string; rsp: GProUpdateAuthorInfoRsp }>;
@@ -8325,9 +8725,9 @@ export declare class NodeIKernelGuildService {
     inviteUserQueueForAdmin(forAdminParam: ForAdminParam): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult; rspInfo: string }>;
     fetchHandUpMemberList(tinyId: Int64String, guildId: Int64String): Promise<{ result: number; errMsg: string }>;
     enterAudioLiveChannel(gproEnterAudioLiveChannelReq: GProEnterAudioLiveChannelReq): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult; roomInfo: EnterAudioLiveChannel.RoomInfo }>;
-    sendChannelHeartbeat(channelHeartbeatInfo: ChannelHeartbeatInfo): void;
+    sendChannelHeartbeat(channelHeartbeatInfo: ChannelHeartbeatInfoInput): void;
     getChannelHeartbeat(guildId: Int64String, channelId: Int64String, channelDataVersion: Int64String): Promise<{ result: number; heartbeat: ChannelHeartbeatInfo }>;
-    setChannelHeartbeat(channelHeartbeatInfo: ChannelHeartbeatInfo): void;
+    setChannelHeartbeat(channelHeartbeatInfo: ChannelHeartbeatInfoInput): void;
     exitAudioLiveChannel(guildId: Int64String, channelId: Int64String, sourceType: number, audioLiveChannelList: string[]): Promise<{ result: number; errMsg: string; exitRsp: GProScheduleSendArkGuildInfo }>;
     fetchAudioLiveChannelUserList(gproAudioLiveUserListReq: GProAudioLiveUserListReq): Promise<{ result: number; errMsg: string; userListRsp: UserListRsp }>;
     fetchAudioLiveChannelGroupList(gproAVMemberGroupListReq: GProAVMemberGroupListReq): Promise<{ result: number; errMsg: string; groupListRsp: GroupListRsp }>;
@@ -8348,7 +8748,7 @@ export declare class NodeIKernelGuildService {
     startPollingForDiscoverState(): void;
     stopPollingForDiscoverState(flag: boolean): void;
     fetchGuildActiveValue(guildId: Int64String): Promise<{ result: number; errMsg: string; activeValue: GuildActiveValue }>;
-    createLinkChannelWithId(id: Int64String, gproChannelCreateInfo: GProChannelCreateInfo, channelId: Int64String, gproCategoryChannelIdList: GProCategoryChannelIdList, gproCategoryChannelIdListArray: GProCategoryChannelIdList[]): Promise<{ result: number; errMsg: string }>;
+    createLinkChannelWithId(id: Int64String, gproChannelCreateInfo: GProChannelCreateInfo, channelId: Int64String, gproCategoryChannelIdList: GProCategoryChannelIdListInput, gproCategoryChannelIdListArray: GProCategoryChannelIdListInput[]): Promise<{ result: number; errMsg: string }>;
     getHotSearchWords(typeList: number[], pageSize: number): Promise<{ result: number; errMsg: string; rsp: GetHotSearchWordRsp }>;
     checkIsStrangerNewMember(): Promise<{ result: number; errMsg: string; openStatus: number }>;
     setEnteredChannelState(guildId: Int64String, channelId: Int64String, enable: boolean): void;
@@ -8437,7 +8837,7 @@ export declare class NodeIKernelGuildService {
     fetchActiveChannels(guildId: Int64String): Promise<{ result: number; errMsg: string; activeChannels: GProRecommendItem[] }>;
     getShareButtonFromCache(cache: Int64String, timeStamp: Int64String, isAllHitCache: boolean): number;
     fetchShareButtonReq(guildIdList: Int64String[], flag: boolean): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult; commonInfo: FetchShareButtonReq.CommonInfo }>;
-    fetchShareUrlReq(guildId: Int64String, channelId: Int64String, tinyId: Int64String, shareIcon: string, shareUrlReq: ShareUrlReq, mapInfoList: MapInfo[]): Promise<{ result: number; errMsg: string; rsp: ShareUrlRsp }>;
+    fetchShareUrlReq(guildId: Int64String, channelId: Int64String, tinyId: Int64String, shareIcon: string, shareUrlReq: ShareUrlReq, mapInfoList: MapInfoInput[]): Promise<{ result: number; errMsg: string; rsp: ShareUrlRsp }>;
     getBanners(gproGetBannersReq: GProGetBannersReq): Promise<{ result: number; errMsg: string; rsp: GProGetBannersRsp }>;
     riskMemberList(gproRiskMemberListReq: GProRiskMemberListReq): Promise<{ result: number; errMsg: string; rsp: GProRiskMemberListRsp }>;
     removeRiskMembers(gproRemoveRiskMembersReq: GProRemoveRiskMembersReq): Promise<{ result: number; errMsg: string; rsp: GProRemoveRiskMembersRsp }>;
@@ -8508,9 +8908,9 @@ export declare class NodeIKernelGuildService {
     static decodeGProGetCategoryTabContentRsp(gproGetCategoryTabContentRsp: Uint8Array): GProGetCategoryTabContentRsp;
     getConfigTabContent(gproGetConfigTabContentReq: GProGetConfigTabContentReq): Promise<{ result: number; errMsg: string; rsp: GProGetConfigTabContentRsp; rspBuf: Uint8Array }>;
     static decodeGProGetConfigTabContentRsp(gproGetConfigTabContentRsp: Uint8Array): GProGetConfigTabContentRsp;
-    static encodeGProNavigationTabs(gproNavigationTabs: GproNavigationTabs[]): Uint8Array;
+    static encodeGProNavigationTabs(gproNavigationTabs: GproNavigationTabsInput[]): Uint8Array;
     static decodeGProNavigationTabs(gproNavigationTabs: Uint8Array): GproNavigationTabs[];
-    static encodeGProGuilds(gproGuildList: GProGuild[]): Uint8Array;
+    static encodeGProGuilds(gproGuildList: GProGuildInput[]): Uint8Array;
     static decodeGProGuilds(gproGuilds: Uint8Array): GProGuild[];
     static decodeGProGetCategoryPageGuildsRsp(gproGetCategoryPageGuildsRsp: Uint8Array): CategoryPageGuildsRsp;
     getHotLive(gproGetHotLiveReq: GProGetHotLiveReq): Promise<{ result: number; errMsg: string; rsp: GProGetHotLiveRsp }>;
@@ -8524,7 +8924,7 @@ export declare class NodeIKernelGuildService {
     static decodeGProSysPromptDigest(gproSysPromptDigest: Uint8Array): DecodeGproSysPromptDigestRsp;
     transferGuildOwner(gproTransferGuildOwnerReq: GProTransferGuildOwnerReq): Promise<{ result: number; errMsg: string }>;
     reportShareAtta(gproReportShareAttaReq: GProReportShareAttaReq): Promise<{ result: number; errMsg: string }>;
-    static encodeShareAttaData(shareAttaData: ShareAttaData): Uint8Array;
+    static encodeShareAttaData(shareAttaData: ShareAttaDataInput): Uint8Array;
     setGuildGlobalPermission(gproSetGlobalPermissionReq: GProSetGlobalPermissionReq): Promise<{ result: number; errMsg: string; secResult: GProSecurityResult }>;
     getAISearchSessionList(gproAISearchGetSessionListReq: GProAISearchGetSessionListReq, flag: boolean): Promise<{ result: number; errMsg: string; isCache: boolean; rsp: GProAISearchGetSessionListRsp }>;
     deleteAISearchSession(gproAISearchDeleteSessionReq: GProAISearchDeleteSessionReq): Promise<{ result: number; errMsg: string; rsp: GProAISearchDeleteSessionRsp }>;
@@ -8537,7 +8937,7 @@ export declare class NodeIKernelGuildService {
     interruptAISearchSession(gproAISearchInterruptSessionReq: GProAISearchInterruptSessionReq): Promise<{ result: number; errMsg: string }>;
     setAISearchMsgFeedbackStatus(gproAISearchSetMsgFeedbackStatusReq: GProAISearchSetMsgFeedbackStatusReq): Promise<{ result: number; errMsg: string }>;
     getGuildVerifyShareInfo(gproVerifyShareInfoReq: GProVerifyShareInfoReq): Promise<{ result: number; errMsg: string; rsp: GProVerifyShareInfoRsp }>;
-    convertToGuildInviteInfo(gproGuildInfo: GProVerifyShareInfoRsp.GProGuildInfo): InviteInfo;
+    convertToGuildInviteInfo(gproGuildInfo: GProVerifyShareInfoRsp.GProGuildInfoInput): InviteInfo;
     getGuildVisitorVisiblePermission(type: number): number;
     getGuildEssenceTabStatus(guildId: Int64String): Promise<{ result: number; errMsg: string; essenceTabStatus: GProEssenceInfo }>;
     fetchChannelAuthInfo(gproCmd0x10a7ReqBody: GProCmd0x10a7ReqBody): Promise<{ result: number; errMsg: string; rsp: GProCmd0x10a7RspBody }>;
@@ -8582,10 +8982,10 @@ export declare class NodeIKernelGuildService {
     getRealTimeUserBanInfo(gproGetUserBanInfoReq: GProGetUserBanInfoReq): Promise<{ result: number; errMsg: string; rsp: GProGetUserBanInfoRsp }>;
     static getAISearchAIGuildInfoWithJsonStr(sig: string): AiGuildInfo;
     loadGuildSearchSearchHistory(): Promise<{ result: number; errMsg: string; historyItems: GProGuildSearchSearchHistoryItem[] }>;
-    upsertGuildSearchSearchHistory(gproGuildSearchSearchHistoryItem: GProGuildSearchSearchHistoryItem): Promise<{ result: number; errMsg: string; searchKey: string }>;
-    removeGuildSearchSearchHistory(gproGuildSearchSearchHistoryItem: GProGuildSearchSearchHistoryItem): Promise<{ result: number; errMsg: string }>;
+    upsertGuildSearchSearchHistory(gproGuildSearchSearchHistoryItem: GProGuildSearchSearchHistoryItemInput): Promise<{ result: number; errMsg: string; searchKey: string }>;
+    removeGuildSearchSearchHistory(gproGuildSearchSearchHistoryItem: GProGuildSearchSearchHistoryItemInput): Promise<{ result: number; errMsg: string }>;
     clearGuildSearchSearchHistory(): Promise<{ result: number; errMsg: string }>;
-    batchAddGuildSearchSearchHistory(gproGuildSearchSearchHistoryItemList: GProGuildSearchSearchHistoryItem[]): Promise<{ result: number; errMsg: string }>;
+    batchAddGuildSearchSearchHistory(gproGuildSearchSearchHistoryItemList: GProGuildSearchSearchHistoryItemInput[]): Promise<{ result: number; errMsg: string }>;
     followGuildAuthor(gproFollowAuthorReq: GProFollowAuthorReq): Promise<{ result: number; errMsg: string; rsp: GProFollowAuthorRsp }>;
     unFollowGuildAuthor(gproUnFollowAuthorReq: GProUnFollowAuthorReq): Promise<{ result: number; errMsg: string; rsp: GProUnFollowAuthorRsp }>;
     fetchMyFollowAuthorList(gproMyFollowingListReq: GProMyFollowingListReq): Promise<{ result: number; errMsg: string; rsp: GProMyFollowingListRsp }>;

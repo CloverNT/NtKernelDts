@@ -8,9 +8,19 @@ export interface AiAuthContact {
     uid: string;
 }
 
+export interface AiAuthContactInput {
+    chatType: ChatType;
+    uid?: string;
+}
+
 export interface AiAuthListContact {
     contact: AiAuthContact;
     timeS: number;
+}
+
+export interface AiAuthListContactInput {
+    contact: AiAuthContactInput;
+    timeS?: number;
 }
 
 export interface FileAutoDownloadConfig {
@@ -20,14 +30,21 @@ export interface FileAutoDownloadConfig {
     enableViewedOnOtherDevices: boolean;
 }
 
+export interface FileAutoDownloadConfigInput {
+    enableSizeRule?: boolean;
+    maxFileSizeMb: Int64String;
+    buddyUids?: string[];
+    enableViewedOnOtherDevices?: boolean;
+}
+
 export interface NeedConfirmSwitchInfo {
     trustedDeviceState: number;
     needConfirmState: NeedConfirmState;
 }
 
 export interface NewAccount {
-    country: string;
-    phone: string;
+    country?: string;
+    phone?: string;
 }
 
 export interface PrivacySetting {
@@ -37,11 +54,11 @@ export interface PrivacySetting {
 }
 
 export interface VerifyInfo {
-    countryOld: string;
-    phoneOld: string;
-    countryNew: string;
-    phoneNew: string;
-    smsCode: string;
+    countryOld?: string;
+    phoneOld?: string;
+    countryNew?: string;
+    phoneNew?: string;
+    smsCode?: string;
 }
 
 export interface WhiteSwitchBizConfig {
@@ -90,7 +107,7 @@ export declare class NodeIKernelSettingService {
     setSettingForStr(settingKeyForStrMap: Map<SettingKeyForStr, string>): Promise<{ result: number; errMsg: string }>;
     setSettingForBuffer(settingKeyForBufferMap: Map<SettingKeyForBuffer, Uint8Array>): Promise<{ result: number; errMsg: string }>;
     getFileAutoDownloadConfig(): Promise<{ result: number; errMsg: string; config: FileAutoDownloadConfig }>;
-    setFileAutoDownloadConfig(fileAutoDownloadConfig: FileAutoDownloadConfig): Promise<{ result: number; errMsg: string }>;
+    setFileAutoDownloadConfig(fileAutoDownloadConfig: FileAutoDownloadConfigInput): Promise<{ result: number; errMsg: string }>;
     setFileAutoDownloadExperimentEnabled(enableViewedOnOtherDevices: boolean): Promise<{ result: number; errMsg: string }>;
     verifyNewAccount(newAccount: NewAccount): Promise<{ result: number; errMsg: string }>;
     modifyAccount(verifyInfo: VerifyInfo): Promise<{ result: number; errMsg: string }>;
@@ -107,8 +124,8 @@ export declare class NodeIKernelSettingService {
     isQQBrowserInstall(): boolean;
     openUrlWithQQBrowser(url: string): void;
     openUrlInIM(url: string): void;
-    setToAiAuthList(aiAuthType: AiAuthType, aiAuthListMode: AiAuthListMode, aiAuthListContactList: AiAuthListContact[]): Promise<{ result: number; errMsg: string }>;
-    unSetFromAiAuthList(aiAuthType: AiAuthType, aiAuthListMode: AiAuthListMode, aiAuthContactList: AiAuthContact[]): Promise<{ result: number; errMsg: string }>;
+    setToAiAuthList(aiAuthType: AiAuthType, aiAuthListMode: AiAuthListMode, aiAuthListContactList: AiAuthListContactInput[]): Promise<{ result: number; errMsg: string }>;
+    unSetFromAiAuthList(aiAuthType: AiAuthType, aiAuthListMode: AiAuthListMode, aiAuthContactList: AiAuthContactInput[]): Promise<{ result: number; errMsg: string }>;
     getAiAuthList(aiAuthType: AiAuthType, aiAuthListMode: AiAuthListMode): Promise<{ result: number; err_msg: string; list: AiAuthListContact[] }>;
     checkWhiteSwitchConfig(): Promise<{ result: number; errMsg: string }>;
     getWhiteSwitchConfig(): WhiteSwitchConfigResult;

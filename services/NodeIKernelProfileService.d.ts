@@ -3,7 +3,7 @@
 import type * as SharedModels from "../common/shared-models";
 import type { ProfileBizType, Source } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { CoreInfo, Intimate, OtherFlag, RelationFlag, UserSimpleInfo, VasInfo } from "../common/shared-models";
+import type { CoreInfo, Intimate, OtherFlag, RelationFlag, UserSimpleInfo, UserSimpleInfoInput, VasInfo } from "../common/shared-models";
 
 export interface AiAvatarActionStatus {
     type: number;
@@ -12,10 +12,17 @@ export interface AiAvatarActionStatus {
     defaultChange: number;
 }
 
+export interface AiAvatarActionStatusInput {
+    type?: number;
+    available?: number;
+    int32Default?: number;
+    defaultChange?: number;
+}
+
 export interface BirthDay {
-    birthday_year: number;
-    birthday_month: number;
-    birthday_day: number;
+    birthday_year?: number;
+    birthday_month?: number;
+    birthday_day?: number;
 }
 
 export interface BizExt {
@@ -71,11 +78,11 @@ export interface DynamicField {
 }
 
 export interface GetAiAvatarCategoryInfosReq {
-    source: number;
-    page: number;
-    pageSize: number;
-    categoryId: string;
-    isFirstFetch: boolean;
+    source?: number;
+    page?: number;
+    pageSize?: number;
+    categoryId?: string;
+    isFirstFetch?: boolean;
 }
 
 export interface GetAiAvatarCategoryInfosRsp {
@@ -108,10 +115,10 @@ export interface LabelInfo {
 }
 
 export interface Location {
-    country: string;
-    province: string;
-    city: string;
-    zone: string;
+    country?: string;
+    province?: string;
+    city?: string;
+    zone?: string;
 }
 
 export interface Photos {
@@ -240,7 +247,7 @@ export declare class NodeIKernelProfileService {
     enumProvinceOptions(uid: string): string[];
     enumCityOptions(uid: string, city: string): string[];
     enumAreaOptions(uid: string, city: string, nick: string): string[];
-    modifySelfProfile(userSimpleInfo: UserSimpleInfo | null): Promise<{ result: number; errMsg: string }>;
+    modifySelfProfile(userSimpleInfo: UserSimpleInfoInput | null): Promise<{ result: number; errMsg: string }>;
     modifyDesktopMiniProfile(desktopQQMiniProfile: DesktopQQMiniProfile | null): Promise<{ result: number; errMsg: string }>;
     setNickName(nick: string): Promise<{ result: number; errMsg: string }>;
     setLongNick(longNick: string): Promise<{ result: number; errMsg: string }>;
@@ -250,7 +257,7 @@ export declare class NodeIKernelProfileService {
     setRecommendImgFlag(recommendEmoji: number): Promise<{ result: number; errMsg: string }>;
     getUserSimpleInfo(flag: boolean, uidList: string[]): Promise<{ result: number; errMsg: string }>;
     getUserDetailInfo(uid: string): Promise<{ result: number; errMsg: string }>;
-    getUserDetailInfoWithBizInfo(uid: string, sourceList: Source[]): Promise<{ result: number; errMsg: string }>;
+    getUserDetailInfoWithBizInfo(uid: string, sourceList: number[]): Promise<{ result: number; errMsg: string }>;
     getUserDetailInfoByUin(uin: Int64String): Promise<{ result: number; errMsg: string; detail: UserDetailInfo | null }>;
     getZplanAvatarInfos(uid: string[]): Promise<{ result: number; errMsg: string; infos: Map<string, string> }>;
     getStatus(friendUid: string, flag: boolean): Promise<{ result: number; errMsg: string }>;
@@ -273,5 +280,5 @@ export declare class NodeIKernelProfileService {
     fetchUserDetailInfo(uid: string, ver: string[], source: Source, profileBizTypeList: ProfileBizType[]): Promise<{ result: number; errMsg: string; source: Source; detail: Map<string, UserDetailInfo | null> }>;
     asyncGetCoreInfo(uid: string, req: string[]): Promise<{ data: Map<string, CoreInfo | null> }>;
     getAiAvatarCategoryInfos(getAiAvatarCategoryInfosReq: GetAiAvatarCategoryInfosReq, isFirstFetch: boolean): Promise<{ errCode: number; errMsg: string; rsp: GetAiAvatarCategoryInfosRsp }>;
-    setAiAvatarActionStatus(aiAvatarActionStatus: AiAvatarActionStatus[]): Promise<{ result: number; errMsg: string }>;
+    setAiAvatarActionStatus(aiAvatarActionStatus: AiAvatarActionStatusInput[]): Promise<{ result: number; errMsg: string }>;
 }

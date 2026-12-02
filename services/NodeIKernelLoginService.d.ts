@@ -11,14 +11,14 @@ export interface AccountInfo {
 }
 
 export interface AppInfo {
-    version: string;
+    version?: string;
     appId: Int64String;
-    appName: string;
-    qua: string;
+    appName?: string;
+    qua?: string;
 }
 
 export interface BindInfo {
-    profileSig: string;
+    profileSig?: string;
 }
 
 export interface BindUinInfo {
@@ -42,7 +42,7 @@ export interface CheckSmsReqBody {
     userInfo?: UserInfo | null;
     loginContext?: Uint8Array | null;
     longCookie?: Uint8Array | null;
-    smsCode: string;
+    smsCode?: string;
     appInfo?: AppInfo | null;
 }
 
@@ -57,8 +57,8 @@ export interface ConfirmUnusualDeviceFailedInfo {
 }
 
 export interface FaceResult {
-    session: string;
-    resultKey: string;
+    session?: string;
+    resultKey?: string;
 }
 
 export interface GetRegisterSmsCodeReq {
@@ -92,9 +92,9 @@ export interface GetUpSmsRsp {
 }
 
 export interface Iframe {
-    iframeSig: Uint8Array;
-    iframeRandstr: Uint8Array;
-    iframeSid: Uint8Array;
+    iframeSig?: Uint8Array;
+    iframeRandstr?: Uint8Array;
+    iframeSid?: Uint8Array;
 }
 
 export interface InfoQRCode {
@@ -105,13 +105,13 @@ export interface InfoQRCode {
 }
 
 export interface InitLoginConfig {
-    commonPath: string;
-    clientVer: string;
-    machineId: string;
-    platVer: string;
-    hostName: string;
+    commonPath?: string;
+    clientVer?: string;
+    machineId?: string;
+    platVer?: string;
+    hostName?: string;
     appid?: string | null;
-    externalVersion: boolean;
+    externalVersion?: boolean;
 }
 
 export interface Limit {
@@ -144,19 +144,19 @@ export interface LoginFailedInfo {
 }
 
 export interface LoginInfo {
-    uin: string;
-    passwordMd5: string;
-    step: number;
-    proofWaterSig: Uint8Array;
-    proofWaterRand: Uint8Array;
-    proofWaterSid: Uint8Array;
-    newDeviceLoginSig: Uint8Array;
-    unusualDeviceCheckSig: Uint8Array;
-    registerSucceedSig: string;
+    uin?: string;
+    passwordMd5?: string;
+    step?: number;
+    proofWaterSig?: Uint8Array;
+    proofWaterRand?: Uint8Array;
+    proofWaterSid?: Uint8Array;
+    newDeviceLoginSig?: Uint8Array;
+    unusualDeviceCheckSig?: Uint8Array;
+    registerSucceedSig?: string;
 }
 
 export interface LoginProcessReq {
-    needRemindCancellatedStatus: boolean;
+    needRemindCancellatedStatus?: boolean;
 }
 
 export interface LoginResultInfo {
@@ -226,14 +226,14 @@ export interface MsgUnusualDevice {
 
 export interface NewDeviceVerifyReq {
     userInfo?: UserInfo | null;
-    passwordMd5: string;
-    verifyNewDeviceSig: Uint8Array;
+    passwordMd5?: string;
+    verifyNewDeviceSig?: Uint8Array;
     appInfo?: AppInfo | null;
 }
 
 export interface OptimusLoginInfo {
     userInfo?: UserInfo | null;
-    uinInfo?: UinInfo | null;
+    uinInfo?: UinInfoInput | null;
     verifySign?: VerifySign | null;
     loginContext?: Uint8Array | null;
     longCookie?: Uint8Array | null;
@@ -242,21 +242,21 @@ export interface OptimusLoginInfo {
 }
 
 export interface PhoneInfo {
-    account: string;
-    accountType: number;
-    countryCode: number;
+    account?: string;
+    accountType?: number;
+    countryCode?: number;
     encryptUin?: Uint8Array | null;
 }
 
 export interface PwdLoginInfo {
     userInfo?: UserInfo | null;
-    uinInfo?: UinInfo | null;
-    passwordMd5: string;
+    uinInfo?: UinInfoInput | null;
+    passwordMd5?: string;
     verifySign?: VerifySign | null;
     loginContext?: Uint8Array | null;
     longCookie?: Uint8Array | null;
     appInfo?: AppInfo | null;
-    registerSucceedSig: string;
+    registerSucceedSig?: string;
     loginProcessReq: LoginProcessReq;
 }
 
@@ -280,8 +280,8 @@ export interface RegisterIdentityRsp {
 }
 
 export interface RegisterInfo {
-    nickname: Uint8Array;
-    password: string;
+    nickname?: Uint8Array;
+    password?: string;
 }
 
 export interface RegisterRspInfo {
@@ -293,7 +293,7 @@ export interface RegisterRspInfo {
 }
 
 export interface SubmitIdentityInfoReq {
-    type: number;
+    type?: number;
     phoneInfo?: PhoneInfo | null;
     identity?: Uint8Array | null;
 }
@@ -316,6 +316,15 @@ export interface UinInfo {
     encryptUin: Uint8Array;
     keyUin: string;
     a1Sig: Uint8Array;
+}
+
+export interface UinInfoInput {
+    maskUin?: string;
+    nick?: string;
+    imageUrl?: string;
+    encryptUin?: Uint8Array;
+    keyUin?: string;
+    a1Sig?: Uint8Array;
 }
 
 export interface UnusualDeviceVerifyResult {
@@ -344,9 +353,9 @@ export interface UpSmsInfo {
 }
 
 export interface UserInfo {
-    account: string;
-    accountType: number;
-    countryCode: number;
+    account?: string;
+    accountType?: number;
+    countryCode?: number;
     encryptUin?: Uint8Array | null;
 }
 
@@ -361,7 +370,7 @@ export interface VerifyNewDeviceRsp {
 }
 
 export interface VerifySign {
-    verifyType: number;
+    verifyType?: number;
     iframe?: Iframe | null;
     deviceCheckSucceedSig?: Uint8Array | null;
     unusualDeviceCheckSucceedSig?: Uint8Array | null;

@@ -3,29 +3,29 @@
 import type * as SharedModels from "../common/shared-models";
 import type { ChatType, EnterOrExitAioOption, MarketEmojiPathServiceType, MsgSourceType, RecommentEmojiType, SceneType, SendStatus, SessionType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { AttaReportData, AutoReplyText, BuildMultiMsgReqInfo, ChatInfo, CommonFileInfo, CompareC2cMsgOrderParam, CustomStatus, DebugNotifyInfo, GroupInfo, InputBox, JsonGrayElement, LocalGrayTipElement, MatchKey, MsgAbstract, MsgAttributeInfo, MsgElement, MsgInfos, MsgRecord, MsgTypeFilter, MsgUpdateInfoImportProgress, MultiMsgInfo, PushsvcReq, ReplyElement, SearchGroupFileResult, SpecificEventTypeInfoInMsgBox, Tags, TargetFileInfo, TofuActionButton, TofuRecordElement, TopLeft, UnreadCntInfo } from "../common/shared-models";
+import type { AttaReportDataInput, AutoReplyText, AutoReplyTextInput, BuildMultiMsgReqInfoInput, ChatInfo, CommonFileInfo, CompareC2cMsgOrderParam, ContactInput, CustomStatusInput, DebugNotifyInfo, FeedbackInput, GroupInfo, InputBox, JsonGrayElementInput, LocalGrayTipElementInput, MatchKey, MatchKeyInput, MsgAbstract, MsgAttributeInfoInput, MsgElement, MsgElementInput, MsgInfos, MsgRecord, MsgRecordInput, MsgTypeFilter, MsgUpdateInfoImportProgress, MultiMsgInfo, PushsvcReq, ReplyElementInput, SearchGroupFileResult, SpecificEventTypeInfoInMsgBox, SpecificEventTypeInfoInMsgBoxInput, Tags, TargetFileInfo, TmpChatInfoInput, TofuActionButtonInput, TofuRecordElementInput, TopLeft, UnreadCntInfo } from "../common/shared-models";
 import type { NodeIGetSwitchToBackgroundReqCallback } from "./NodeIGetSwitchToBackgroundReqCallback";
 import type { NodeIGetSwitchToSilentReqCallback } from "./NodeIGetSwitchToSilentReqCallback";
 
 export interface AddFavEmojiReq {
-    emojiId: string;
-    packageId: number;
-    emojiPath: string;
+    emojiId?: string;
+    packageId?: number;
+    emojiPath?: string;
     fileSize: Int64String;
-    fileName: string;
-    md5: string;
-    isMarkFace: boolean;
-    isOrigin: boolean;
+    fileName?: string;
+    md5?: string;
+    isMarkFace?: boolean;
+    isOrigin?: boolean;
 }
 
 export interface AddLocalRecordMsgParams {
-    msgElement?: MsgElement | null;
-    msgAttributeInfos: Map<number, MsgAttributeInfo | null>;
+    msgElement?: MsgElementInput | null;
+    msgAttributeInfos: Map<number, MsgAttributeInfoInput | null>;
     msgInfo: JsonGrayMsgInfo;
-    front: boolean;
-    needNotify: boolean;
-    needStore: boolean;
-    needRecentContact: boolean;
+    front?: boolean;
+    needNotify?: boolean;
+    needStore?: boolean;
+    needRecentContact?: boolean;
     extInfos: Map<number, Uint8Array>;
 }
 
@@ -42,6 +42,11 @@ export interface AlertInfo {
 export interface AnonyStatus {
     forbidTalking: number;
     statusInfo: string;
+}
+
+export interface AnonyStatusInput {
+    forbidTalking?: number;
+    statusInfo?: string;
 }
 
 export interface AppSwitch {
@@ -75,8 +80,8 @@ export interface ArkInfos {
 }
 
 export interface ArkMsgBaseInfos {
-    appName: string;
-    bizName: string;
+    appName?: string;
+    bizName?: string;
 }
 
 export interface ArkMsgConfigInfo {
@@ -112,16 +117,21 @@ export interface BusinessInfo {
     businessSubType: string;
 }
 
+export interface BusinessInfoInput {
+    businessType: Int64String;
+    businessSubType?: string;
+}
+
 export interface BusinessNotification {
     businessInfo: BusinessInfo;
     NotificationData: Uint8Array;
 }
 
 export interface ButtonClickReportReq {
-    action: number;
-    businessId: number;
-    shortcut?: SharedModels.Feedback | null;
-    feedback?: SharedModels.Feedback | null;
+    action?: number;
+    businessId?: number;
+    shortcut?: FeedbackInput | null;
+    feedback?: FeedbackInput | null;
 }
 
 export interface ButtonClickReportRsp {
@@ -134,8 +144,8 @@ export interface ButtonClickReportRsp {
 
 export interface ChangeAIMessageHintInfo {
     msgId: Int64String;
-    scene: number;
-    rootScreenId: string;
+    scene?: number;
+    rootScreenId?: string;
 }
 
 export interface ChannelEmojiInfo {
@@ -145,8 +155,8 @@ export interface ChannelEmojiInfo {
 }
 
 export interface CheckUrlInfo {
-    urls: string[];
-    qqPfTo: string;
+    urls?: string[];
+    qqPfTo?: string;
 }
 
 export interface CheckUrlsResult {
@@ -157,19 +167,19 @@ export interface CheckUrlsResult {
 }
 
 export interface ClickInlineKeyboardButtonParam {
-    guildId: string;
-    peerId: string;
+    guildId?: string;
+    peerId?: string;
     botAppid: Int64String;
     msgSeq: Int64String;
-    buttonId: string;
-    callback_data: string;
-    dmFlag: number;
-    chatType: ChatType;
+    buttonId?: string;
+    callback_data?: string;
+    dmFlag?: number;
+    chatType?: ChatType;
 }
 
 export interface CommonBottomEmojiReqInfo {
-    appVersion: string;
-    businessId: number;
+    appVersion?: string;
+    businessId?: number;
 }
 
 export interface ComposeEmoji {
@@ -239,6 +249,17 @@ export interface DataMigrationMsg {
     extraData: string;
 }
 
+export interface DataMigrationMsgInput {
+    chatType: ChatType;
+    chatUin?: string;
+    msgType?: number;
+    msgTime: Int64String;
+    msgSeq: Int64String;
+    msgRandom: Int64String;
+    extensionData?: Uint8Array;
+    extraData?: string;
+}
+
 export interface DataMigrationMsgInfoGet {
     msgSeq: Int64String;
     msgRandom: Int64String;
@@ -249,10 +270,20 @@ export interface DataMigrationMsgInfoGet {
     extraData: string;
 }
 
+export interface DataMigrationMsgInfoGetInput {
+    msgSeq: Int64String;
+    msgRandom: Int64String;
+    msgType?: number;
+    msgSubType?: number;
+    filePath?: string;
+    fileSize: Int64String;
+    extraData?: string;
+}
+
 export interface DelMarketEmojiTabReq {
     commonBottomEmojiReqInfo: CommonBottomEmojiReqInfo;
-    tabId: number;
-    tabIds: number[];
+    tabId?: number;
+    tabIds?: number[];
 }
 
 export interface DelMarketEmojiTabRsp {
@@ -266,10 +297,16 @@ export interface DevInfo {
     devUid: string;
 }
 
+export interface DevInfoInput {
+    instanceId?: number;
+    clientType?: number;
+    devUid?: string;
+}
+
 export interface DownloadEmojiPicParam {
-    url: string;
-    resId: string;
-    md5: string;
+    url?: string;
+    resId?: string;
+    md5?: string;
 }
 
 export interface DownloadRelateEmojiResultInfo {
@@ -311,12 +348,19 @@ export interface EmojiDescInfo {
     desc: string;
 }
 
+export interface EmojiDescInfoInput {
+    emojiId?: number;
+    resId?: string;
+    md5?: string;
+    desc?: string;
+}
+
 export interface EmojiHotPicGetHotWordsReqBody {
     srcUin: Int64String;
-    pageSize: number;
-    pageIndex: number;
-    sceneType: SceneType;
-    aioType: number;
+    pageSize?: number;
+    pageIndex?: number;
+    sceneType?: SceneType;
+    aioType?: number;
     guestUid?: string | null;
     groupCode: Int64String;
     guildID: Int64String;
@@ -325,25 +369,25 @@ export interface EmojiHotPicGetHotWordsReqBody {
 }
 
 export interface EmojiHotPicGetJumpInfoReqBody {
-    jumpId: number;
-    emojiMd5: string;
-    srcType: number;
+    jumpId?: number;
+    emojiMd5?: string;
+    srcType?: number;
 }
 
 export interface EmojiHotPicSearchReqBody {
     srcUin: Int64String;
-    userText: string;
-    pageSize: number;
-    pageIndex: number;
+    userText?: string;
+    pageSize?: number;
+    pageIndex?: number;
     sessionInfo?: Uint8Array | null;
-    sceneType: SceneType;
-    aioType: number;
+    sceneType?: SceneType;
+    aioType?: number;
     guestUid?: string | null;
     groupCode: Int64String;
     guildID: Int64String;
     channelID: Int64String;
-    isSupportCompose: boolean;
-    isSupportMall: boolean;
+    isSupportCompose?: boolean;
+    isSupportMall?: boolean;
 }
 
 export interface EmojiLike {
@@ -360,6 +404,16 @@ export interface EmojiNewTab {
     bottomEmojitabType: number;
     tabName: string;
     isHide: boolean;
+}
+
+export interface EmojiNewTabInput {
+    epId?: number;
+    expireTime?: number;
+    flags?: number;
+    wordingId?: number;
+    bottomEmojitabType?: number;
+    tabName?: string;
+    isHide?: boolean;
 }
 
 export interface EmojiNotifyInfo {
@@ -390,8 +444,8 @@ export interface EmotionsInfo {
 }
 
 export interface EnterOrExitAioInfo {
-    peer: SharedModels.Contact;
-    option: EnterOrExitAioOption;
+    peer: ContactInput;
+    option?: EnterOrExitAioOption;
 }
 
 export interface FavMarketEmoticonInfo {
@@ -402,9 +456,9 @@ export interface FavMarketEmoticonInfo {
 }
 
 export interface FeedBackDataForMsg {
-    button: number;
-    checked: boolean;
-    data: string;
+    button?: number;
+    checked?: boolean;
+    data?: string;
 }
 
 export interface FeedBackMsgInfo {
@@ -421,30 +475,30 @@ export interface Feedback {
 
 export interface FetchBottomEmojiTableListReq {
     commonReqInfo: CommonBottomEmojiReqInfo;
-    timeStamp: number;
-    segmentFlag: number;
+    timeStamp?: number;
+    segmentFlag?: number;
 }
 
 export interface FilterSubsAndRemind {
-    pushType: number;
-    scene: number;
+    pushType?: number;
+    scene?: number;
     taskId: Int64String;
 }
 
 export interface ForWardMsgInVisitReq {
     chatType: ChatType;
-    msgType: number;
-    subMsgType: number;
-    sendType: number;
+    msgType?: number;
+    subMsgType?: number;
+    sendType?: number;
     msgId: Int64String;
     msgRandom: Int64String;
     msgSeq: Int64String;
     msgTime: Int64String;
-    sendStatus: SendStatus;
-    senderUid: string;
-    peerUid: string;
-    guildId: string;
-    elems: MsgElement[];
+    sendStatus?: SendStatus;
+    senderUid?: string;
+    peerUid?: string;
+    guildId?: string;
+    elems?: MsgElementInput[];
 }
 
 export interface GameSession {
@@ -462,12 +516,12 @@ export interface GetAndroidImportParseMsgsInfo {
 }
 
 export interface GetArgMsgConfigReqInfo {
-    reqType: number;
-    arkMsgBaseInfos: ArkMsgBaseInfos[];
+    reqType?: number;
+    arkMsgBaseInfos?: ArkMsgBaseInfos[];
 }
 
 export interface GetArkToMarkdownMsgTemplateReqInfo {
-    reqType: number;
+    reqType?: number;
 }
 
 export interface GetDataLineImportMsgRecordsInfo {
@@ -477,20 +531,20 @@ export interface GetDataLineImportMsgRecordsInfo {
 }
 
 export interface GetServiceAssistantSwitchReq {
-    msgType: number;
+    msgType?: number;
     appType?: number | null;
     appId?: Int64String | null;
 }
 
 export interface GrabRedBagReq {
-    pcBody: Uint8Array;
-    index: Uint8Array;
-    pbReserve: Uint8Array;
-    name: string;
-    wishing: string;
+    pcBody?: Uint8Array;
+    index?: Uint8Array;
+    pbReserve?: Uint8Array;
+    name?: string;
+    wishing?: string;
     recvUin: Int64String;
-    peerUid: string;
-    recvType: number;
+    peerUid?: string;
+    recvType?: number;
     msgSeq: Int64String;
 }
 
@@ -508,6 +562,17 @@ export interface GroupAnonymousInfo {
     expiredTime: number;
     anonyStatus: AnonyStatus;
     rankColor: string;
+}
+
+export interface GroupAnonymousInfoInput {
+    isAnonymousChat?: boolean;
+    anonyId?: Uint8Array;
+    anonyNick?: string;
+    headPicIndex?: number;
+    bubbleId?: number;
+    expiredTime?: number;
+    anonyStatus: AnonyStatusInput;
+    rankColor?: string;
 }
 
 export interface GroupInfoUpdate {
@@ -585,10 +650,10 @@ export interface InputStatusPushInfo {
 }
 
 export interface JoinDragonGroupEmojiReq {
-    manageEmojiId: number;
+    manageEmojiId?: number;
     manageMsgSeq: Int64String;
     latestMsgSeq?: Int64String | null;
-    peerContact: SharedModels.Contact;
+    peerContact: ContactInput;
 }
 
 export interface JsonGrayMsgInfo {
@@ -608,8 +673,8 @@ export interface JumpInfo {
 }
 
 export interface KeyWordRelatedEmojiReq {
-    word: string;
-    key_words: string[];
+    word?: string;
+    key_words?: string[];
 }
 
 export interface KickedOffLineInfo {
@@ -623,13 +688,13 @@ export interface KickedOffLineInfo {
 }
 
 export interface LocalAVRecordElement {
-    type: number;
+    type?: number;
     time: Int64String;
-    senderUid: string;
-    sendType: number;
-    text: string;
-    avAbstract: string;
-    hasRead: boolean;
+    senderUid?: string;
+    sendType?: number;
+    text?: string;
+    avAbstract?: string;
+    hasRead?: boolean;
     sendTime: Int64String;
     extraType?: number | null;
     senderUin: Int64String;
@@ -652,27 +717,27 @@ export interface MallEmojiInfo {
 }
 
 export interface MarketEmoticonAioImageReq {
-    epId: number;
-    eId: string;
-    name: string;
-    encryptKey: string;
-    width: number;
-    height: number;
-    jobType: number;
+    epId?: number;
+    eId?: string;
+    name?: string;
+    encryptKey?: string;
+    width?: number;
+    height?: number;
+    jobType?: number;
 }
 
 export interface MarketEmoticonAuthDetailReq {
-    epId: number;
-    eId: string;
-    scene: number;
+    epId?: number;
+    eId?: string;
+    scene?: number;
 }
 
 export interface MarketEmoticonFaceImagesReq {
-    epId: number;
+    epId?: number;
     wordingId: Int64String;
-    type: number;
-    name: string;
-    valid: boolean;
+    type?: number;
+    name?: string;
+    valid?: boolean;
 }
 
 export interface MarketEmoticonInfo {
@@ -690,11 +755,11 @@ export interface MarketEmoticonPath {
 }
 
 export interface MarketEmoticonShowImageReq {
-    epId: number;
+    epId?: number;
     wordingId: Int64String;
-    type: number;
-    name: string;
-    valid: boolean;
+    type?: number;
+    name?: string;
+    valid?: boolean;
 }
 
 export interface MiscData {
@@ -702,20 +767,30 @@ export interface MiscData {
     popUpInfo?: PopUpInfo | null;
 }
 
+export interface MiscDataInput {
+    keyInfo: MiscKeyInfoInput;
+    popUpInfo?: PopUpInfoInput | null;
+}
+
 export interface MiscKeyInfo {
     primaryKey: string;
     secKey: string;
 }
 
+export interface MiscKeyInfoInput {
+    primaryKey?: string;
+    secKey?: string;
+}
+
 export interface ModifyBottomEmojiTableSwitchStatusReq {
     commonBottomEmojiReqInfo: CommonBottomEmojiReqInfo;
-    emojiNewTabs: EmojiNewTab[];
+    emojiNewTabs?: EmojiNewTabInput[];
 }
 
 export interface MoveBottomEmojiTableReq {
     commonBottomEmojiReqInfo: CommonBottomEmojiReqInfo;
-    tabIdList: number[];
-    emojiNewTabs: EmojiNewTab[];
+    tabIdList?: number[];
+    emojiNewTabs?: EmojiNewTabInput[];
 }
 
 export interface MsgAbsInfo {
@@ -773,8 +848,8 @@ export interface MsgSetting {
 }
 
 export interface MsgWithAbstractByFilterParam {
-    filterMsgType: MsgTypeFilter[];
-    filterSendersUid: string[];
+    filterMsgType?: MsgTypeFilter[];
+    filterSendersUid?: string[];
 }
 
 export interface MsgsRsp {
@@ -784,12 +859,12 @@ export interface MsgsRsp {
 }
 
 export interface MsgsWithStatusReq {
-    peer: SharedModels.Contact;
+    peer: ContactInput;
     msgId: Int64String;
     msgTime: Int64String;
-    cnt: number;
-    queryOrder: boolean;
-    isIncludeSelf: boolean;
+    cnt?: number;
+    queryOrder?: boolean;
+    isIncludeSelf?: boolean;
     appid: Int64String;
 }
 
@@ -817,12 +892,12 @@ export interface PackRedBagReq {
     totalNum: Int64String;
     totalAmount: Int64String;
     recvUin: Int64String;
-    recvType: number;
-    wishing: string;
-    channel: number;
-    busType: number;
-    name: string;
-    qrcodeFlag: number;
+    recvType?: number;
+    wishing?: string;
+    channel?: number;
+    busType?: number;
+    name?: string;
+    qrcodeFlag?: number;
 }
 
 export interface PackRedBagRsp {
@@ -903,8 +978,8 @@ export interface ParseiOSMsgRecordsInfo {
 }
 
 export interface PicInfo {
-    fileOrgPath: string;
-    callbackID: string;
+    fileOrgPath?: string;
+    callbackID?: string;
 }
 
 export interface PicInfos {
@@ -923,13 +998,21 @@ export interface PopUpInfo {
     pbReserv?: Uint8Array | null;
 }
 
+export interface PopUpInfoInput {
+    busId: Int64String;
+    ctrlFlag?: number;
+    content?: string;
+    seqId?: Int64String | null;
+    pbReserv?: Uint8Array | null;
+}
+
 export interface PrepareForwardInfo {
     markdownToText?: Map<Int64String, string> | null;
     markdownForwardCount?: number | null;
 }
 
 export interface Profile {
-    uid: string;
+    uid?: string;
     uin: Int64String;
     nick?: string | null;
     accountPos?: number | null;
@@ -944,11 +1027,11 @@ export interface PublicAccountInfo {
 }
 
 export interface PullDetailReq {
-    pcBody: Uint8Array;
+    pcBody?: Uint8Array;
     recvUin: Int64String;
-    recvType: number;
-    offset: number;
-    limit: number;
+    recvType?: number;
+    offset?: number;
+    limit?: number;
 }
 
 export interface PullDetailRsp {
@@ -957,9 +1040,9 @@ export interface PullDetailRsp {
 }
 
 export interface PullTransferDetailReq {
-    linkUrl: string;
-    peerUid: string;
-    recvType: number;
+    linkUrl?: string;
+    peerUid?: string;
+    recvType?: number;
     msgSeq: Int64String;
 }
 
@@ -969,9 +1052,9 @@ export interface QueriedMsgInfo {
 }
 
 export interface QueryArkInfoReq {
-    bizsrc: string[];
-    pageNum: number;
-    pageSize: number;
+    bizsrc?: string[];
+    pageNum?: number;
+    pageSize?: number;
 }
 
 export interface QueryArkInfoRsp {
@@ -981,32 +1064,32 @@ export interface QueryArkInfoRsp {
 
 export interface QueryMsgsParams {
     chatInfo: ChatInfo;
-    filterMsgType: MsgTypeFilter[];
-    filterSendersUid: string[];
+    filterMsgType?: MsgTypeFilter[];
+    filterSendersUid?: string[];
     filterMsgFromTime: Int64String;
     filterMsgToTime: Int64String;
-    pageLimit: number;
-    isReverseOrder: boolean;
-    isIncludeCurrent: boolean;
-    filterSubsAndRemind: FilterSubsAndRemind[];
+    pageLimit?: number;
+    isReverseOrder?: boolean;
+    isIncludeCurrent?: boolean;
+    filterSubsAndRemind?: FilterSubsAndRemind[];
 }
 
 export interface QueryRichMediaFilePathForMobileQQParams {
-    elementType: number;
-    elementSubType: number;
-    md5HexStr: string;
-    fileName: string;
-    downloadType: number;
-    thumbSize: number;
+    elementType?: number;
+    elementSubType?: number;
+    md5HexStr?: string;
+    fileName?: string;
+    downloadType?: number;
+    thumbSize?: number;
     import_rich_media_context?: Uint8Array | null;
-    file_uuid: string;
-    needCreate: boolean;
+    file_uuid?: string;
+    needCreate?: boolean;
     isInApplicationDataPath?: boolean | null;
 }
 
 export interface QuickActionClickReq {
-    actionBtnId: string;
-    strCallbackData: string;
+    actionBtnId?: string;
+    strCallbackData?: string;
 }
 
 export interface RecallInfo {
@@ -1033,10 +1116,27 @@ export interface RecentHiddenSesionInfo {
     version: Int64String;
 }
 
+export interface RecentHiddenSesionInfoInput {
+    peerUid?: string;
+    peerUin?: string;
+    chatType?: ChatType;
+    isHidden?: boolean;
+    isPushOnlineNotify?: boolean;
+    isPushAVOnlineNotify?: boolean;
+    msgTime: Int64String;
+    version: Int64String;
+}
+
 export interface RecentUsedFace {
     isEmojiFace: boolean;
     faceIndex: number;
     emojiStr: string;
+}
+
+export interface RecentUsedFaceInput {
+    isEmojiFace?: boolean;
+    faceIndex?: number;
+    emojiStr?: string;
 }
 
 export interface RecentlyForwardContactInfo {
@@ -1048,14 +1148,23 @@ export interface RecentlyForwardContactInfo {
     lastForwardTime: Int64String;
 }
 
+export interface RecentlyForwardContactInfoInput {
+    uin: Int64String;
+    uid?: string;
+    businessType?: string;
+    chatType?: ChatType;
+    displayName?: string;
+    lastForwardTime: Int64String;
+}
+
 export interface RecordEmojiParam {
     recommentEmojiType: RecommentEmojiType;
-    epId: number;
-    eId: string;
-    keyword: string;
-    md5: string;
-    emojiId: number;
-    operateNum: number;
+    epId?: number;
+    eId?: string;
+    keyword?: string;
+    md5?: string;
+    emojiId?: number;
+    operateNum?: number;
 }
 
 export interface RecvdOrder {
@@ -1067,12 +1176,12 @@ export interface RecvdOrder {
 }
 
 export interface RelatedEmotionWordsInfo {
-    uid: string;
-    word: string;
-    uiVersion: string;
-    gender: number;
-    age: number;
-    count: number;
+    uid?: string;
+    word?: string;
+    uiVersion?: string;
+    gender?: number;
+    age?: number;
+    count?: number;
 }
 
 export interface RelatedWordEmojiInfo {
@@ -1134,15 +1243,15 @@ export interface RichMediaCompleteInfo {
 
 export interface RichMediaElementGetParam {
     msgId: Int64String;
-    peerUid: string;
-    chatType: ChatType;
+    peerUid?: string;
+    chatType?: ChatType;
     elementId: Int64String;
-    downloadType: number;
-    thumbSize: number;
-    filePath: string;
+    downloadType?: number;
+    thumbSize?: number;
+    filePath?: string;
     fileModelId: Int64String;
-    downSourceType: number;
-    triggerType: number;
+    downSourceType?: number;
+    triggerType?: number;
     downloadScene?: number | null;
 }
 
@@ -1160,14 +1269,14 @@ export interface RoamEmojiTab {
 }
 
 export interface SelectPasswordRedBagParam {
-    pcBody: Uint8Array;
-    index: Uint8Array;
-    pbReserve: Uint8Array;
-    name: string;
-    wishing: string;
+    pcBody?: Uint8Array;
+    index?: Uint8Array;
+    pbReserve?: Uint8Array;
+    name?: string;
+    wishing?: string;
     recvUin: Int64String;
-    peerUid: string;
-    recvType: number;
+    peerUid?: string;
+    recvType?: number;
     msgSeq: Int64String;
 }
 
@@ -1200,21 +1309,21 @@ export interface ServiceAssistantSwitchRsp {
 }
 
 export interface SetServiceAssistantSwitchReq {
-    msgSwitch: number;
-    msgType: number;
+    msgSwitch?: number;
+    msgType?: number;
     appType?: number | null;
     appId?: Int64String | null;
     templateMap: Map<string, number>;
 }
 
 export interface SetTokenReq {
-    vendorType: number;
-    tokenType: number;
-    token: Uint8Array;
-    voipToken: Uint8Array;
-    profileId: Uint8Array;
-    devType: Uint8Array;
-    osVer: Uint8Array;
+    vendorType?: number;
+    tokenType?: number;
+    token?: Uint8Array;
+    voipToken?: Uint8Array;
+    profileId?: Uint8Array;
+    devType?: Uint8Array;
+    osVer?: Uint8Array;
     switchInfo: SwitchInfo;
 }
 
@@ -1224,8 +1333,8 @@ export interface Setting {
 
 export interface SourceMsgInfoForReplyMsg {
     chatType: ChatType;
-    peerUid: string;
-    senderUid: string;
+    peerUid?: string;
+    senderUid?: string;
     msgTime: Int64String;
     msgRandom: Int64String;
     msgSeq: Int64String;
@@ -1233,24 +1342,24 @@ export interface SourceMsgInfoForReplyMsg {
 }
 
 export interface StatusReq {
-    status: number;
-    extStatus: number;
-    batteryStatus: number;
-    customStatus?: CustomStatus | null;
+    status?: number;
+    extStatus?: number;
+    batteryStatus?: number;
+    customStatus?: CustomStatusInput | null;
 }
 
 export interface SwitchInfo {
-    notifySwitch: number;
-    binduinNotifySwitch: number;
-    pushWithoutContent: number;
-    allowVideoChat: number;
-    soundSwitch: number;
-    groupRing: number;
-    snsFlag: number;
-    videoSound: Uint8Array;
-    vibrateSwitch: number;
-    groupVibrate: number;
-    pushSound: Uint8Array;
+    notifySwitch?: number;
+    binduinNotifySwitch?: number;
+    pushWithoutContent?: number;
+    allowVideoChat?: number;
+    soundSwitch?: number;
+    groupRing?: number;
+    snsFlag?: number;
+    videoSound?: Uint8Array;
+    vibrateSwitch?: number;
+    groupVibrate?: number;
+    pushSound?: Uint8Array;
 }
 
 export interface SwitchToBackgroundReq {
@@ -1259,13 +1368,13 @@ export interface SwitchToBackgroundReq {
 
 export interface TempChatPrepareInfo {
     chatType: ChatType;
-    peerUid: string;
-    peerNickname: string;
-    fromGroupCode: string;
-    sig: Uint8Array;
-    selfUid: string;
-    selfPhone: string;
-    gameSession?: SharedModels.TmpChatInfo | null;
+    peerUid?: string;
+    peerNickname?: string;
+    fromGroupCode?: string;
+    sig?: Uint8Array;
+    selfUid?: string;
+    selfPhone?: string;
+    gameSession?: TmpChatInfoInput | null;
 }
 
 export interface TemplateElement {
@@ -1307,20 +1416,20 @@ export interface ThirdPartyInfo {
 }
 
 export interface TianShuAdPosItemData {
-    mPosId: number;
-    mNeedCnt: number;
+    mPosId?: number;
+    mNeedCnt?: number;
     mExtraData?: Map<string, string> | null;
 }
 
 export interface TianShuReportData {
-    mAppId: string;
-    mPageId: string;
-    mItemId: string;
-    mSubItemId: string;
-    mActionId: number;
-    mActionValue: number;
-    mActionAttr: number;
-    mBusiInfo: string;
+    mAppId?: string;
+    mPageId?: string;
+    mItemId?: string;
+    mSubItemId?: string;
+    mActionId?: number;
+    mActionValue?: number;
+    mActionAttr?: number;
+    mBusiInfo?: string;
 }
 
 export interface TianshuAdItem {
@@ -1399,17 +1508,17 @@ export namespace FetchFavEmojiList {
 
 export namespace GetMsgsExt {
     export interface QueryMsgsParams {
-        peer: SharedModels.Contact;
-        byType: number;
+        peer: ContactInput;
+        byType?: number;
         msgId: Int64String;
         msgSeq: Int64String;
         msgTime: Int64String;
         clientSeq: Int64String;
-        cnt: number;
-        queryOrder: boolean;
-        includeSelf: boolean;
-        includeDeleteMsg: boolean;
-        extraCnt: number;
+        cnt?: number;
+        queryOrder?: boolean;
+        includeSelf?: boolean;
+        includeDeleteMsg?: boolean;
+        extraCnt?: number;
     }
 
 }
@@ -1557,10 +1666,10 @@ export declare class NodeIKernelMsgService {
     setKernelMsgStatusDelegate(kernelMsgStatusDelegate: NodeIKernelMsgStatusDelegate): void;
     addKernelMsgQueryListener(kernelMsgQueryListener: NodeIKernelMsgQueryListener): Int64String;
     removeKernelMsgQueryListener(id: Int64String): void;
-    setAutoReplyTextList(autoReplyTextList: AutoReplyText[], type: number): Promise<{ result: number; errMsg: string }>;
+    setAutoReplyTextList(autoReplyTextList: AutoReplyTextInput[], type: number): Promise<{ result: number; errMsg: string }>;
     getAutoReplyTextList(): Promise<{ result: number; errMsg: string; autoReplyList: AutoReplyText[]; selectIndex: number; updateFlag: number }>;
     getOnLineDev(): Promise<{ result: number; errMsg: string }>;
-    kickOffLine(devInfo: DevInfo): Promise<{ result: number; errMsg: string }>;
+    kickOffLine(devInfo: DevInfoInput): Promise<{ result: number; errMsg: string }>;
     setStatus(statusReq: StatusReq | null): Promise<{ result: number; errMsg: string }>;
     fetchStatusMgrInfo(): Promise<{ result: number; errMsg: string; content: string }>;
     fetchStatusUnitedConfigInfo(): Promise<{ result: number; errMsg: string; content: string }>;
@@ -1575,88 +1684,88 @@ export declare class NodeIKernelMsgService {
     setToken(setTokenReq: SetTokenReq): Promise<{ result: number; errMsg: string }>;
     switchForeGround(): Promise<{ result: number; errMsg: string }>;
     switchBackGround(switchToBackgroundReq: SwitchToBackgroundReq): Promise<{ result: number; errMsg: string }>;
-    getMsgAbstract(contact: SharedModels.Contact, msgId: Int64String): Promise<{ result: number; errMsg: string; msgAbstracts: MsgAbstract[] }>;
+    getMsgAbstract(contact: ContactInput, msgId: Int64String): Promise<{ result: number; errMsg: string; msgAbstracts: MsgAbstract[] }>;
     setTokenForMqq(token: Uint8Array): Promise<{ result: number; errMsg: string }>;
     switchForeGroundForMqq(foreGround: Uint8Array): Promise<{ result: number; errMsg: string }>;
     switchBackGroundForMqq(backGround: Uint8Array): Promise<{ result: number; errMsg: string }>;
     getMsgSetting(): Promise<{ result: number; errMsg: string }>;
     setMsgSetting(msgSetting: MsgSetting | null): Promise<{ result: number; errMsg: string }>;
-    sendMsg(msg: Int64String, contact: SharedModels.Contact, msgElementList: MsgElement[], msgAttributeInfoMap: Map<number, MsgAttributeInfo | null>): Promise<{ result: number; errMsg: string }>;
-    addSendMsg(msg: Int64String, contact: SharedModels.Contact, msgElementList: MsgElement[], msgAttributeInfoMap: Map<number, MsgAttributeInfo | null>): void;
-    cancelSendMsg(contact: SharedModels.Contact, msgId: Int64String): void;
-    switchToOfflineSendMsg(contact: SharedModels.Contact, msgId: Int64String): void;
-    cancelSendOnlineFileMsgByFlash(contact: SharedModels.Contact, msgId: Int64String): void;
-    reqToOfflineSendMsg(contact: SharedModels.Contact, msgId: Int64String): Promise<{ result: number; errMsg: string }>;
-    refuseReceiveOnlineFileMsg(contact: SharedModels.Contact, msgId: Int64String): Promise<{ result: number; errMsg: string }>;
-    resendMsg(contact: SharedModels.Contact, msgId: Int64String): Promise<{ result: number; errMsg: string }>;
-    stopGenerateMsg(contact: SharedModels.Contact, msgId: Int64String): Promise<{ result: number; errMsg: string }>;
-    stopGenerateMsgWithAutoStop(contact: SharedModels.Contact, msgId: Int64String, autoStop: boolean): Promise<{ result: number; errMsg: string }>;
-    regenerateMsg(contact: SharedModels.Contact, msgId: Int64String): Promise<{ result: number; errMsg: string }>;
-    fetchAIFirstScreenMessages(contact: SharedModels.Contact, peerUid: string, chatType: ChatType): Promise<{ result: number; errMsg: string; isHistory: boolean; msgList: MsgRecord[] }>;
-    fetchAIHintMessage(contact: SharedModels.Contact, rootScreenId: string): Promise<{ result: number; errMsg: string; msg: MsgRecord | null }>;
-    updateAIHintMessage(contact: SharedModels.Contact, rootScreenId: string, aiHintMessage: Int64String): Promise<{ result: number; errMsg: string }>;
-    changeAIMessageHint(contact: SharedModels.Contact, rootScreenId: string, aiMessageHint: Int64String): Promise<{ result: number; errMsg: string }>;
-    changeAIMessageHintV2(contact: SharedModels.Contact, scene: string, changeAIMessageHintInfo: ChangeAIMessageHintInfo): Promise<{ result: number; errMsg: string }>;
-    fetchAIQuickActions(contact: SharedModels.Contact, peerUid: string): Promise<{ result: number; errMsg: string; inputBox: InputBox }>;
-    getAIQuickActionsFromLocal(contact: SharedModels.Contact, local: string): Promise<{ result: number; errMsg: string; inputBox: InputBox }>;
-    reportAIQuickActionClick(contact: SharedModels.Contact, actionBtnId: string, quickActionClickReq: QuickActionClickReq): Promise<{ result: number; errMsg: string }>;
-    clearAIContext(contact: SharedModels.Contact): Promise<{ result: number; errMsg: string }>;
+    sendMsg(msg: Int64String, contact: ContactInput, msgElementList: MsgElementInput[], msgAttributeInfoMap: Map<number, MsgAttributeInfoInput | null>): Promise<{ result: number; errMsg: string }>;
+    addSendMsg(msg: Int64String, contact: ContactInput, msgElementList: MsgElementInput[], msgAttributeInfoMap: Map<number, MsgAttributeInfoInput | null>): void;
+    cancelSendMsg(contact: ContactInput, msgId: Int64String): void;
+    switchToOfflineSendMsg(contact: ContactInput, msgId: Int64String): void;
+    cancelSendOnlineFileMsgByFlash(contact: ContactInput, msgId: Int64String): void;
+    reqToOfflineSendMsg(contact: ContactInput, msgId: Int64String): Promise<{ result: number; errMsg: string }>;
+    refuseReceiveOnlineFileMsg(contact: ContactInput, msgId: Int64String): Promise<{ result: number; errMsg: string }>;
+    resendMsg(contact: ContactInput, msgId: Int64String): Promise<{ result: number; errMsg: string }>;
+    stopGenerateMsg(contact: ContactInput, msgId: Int64String): Promise<{ result: number; errMsg: string }>;
+    stopGenerateMsgWithAutoStop(contact: ContactInput, msgId: Int64String, autoStop: boolean): Promise<{ result: number; errMsg: string }>;
+    regenerateMsg(contact: ContactInput, msgId: Int64String): Promise<{ result: number; errMsg: string }>;
+    fetchAIFirstScreenMessages(contact: ContactInput, peerUid: string, chatType: ChatType): Promise<{ result: number; errMsg: string; isHistory: boolean; msgList: MsgRecord[] }>;
+    fetchAIHintMessage(contact: ContactInput, rootScreenId: string): Promise<{ result: number; errMsg: string; msg: MsgRecord | null }>;
+    updateAIHintMessage(contact: ContactInput, rootScreenId: string, aiHintMessage: Int64String): Promise<{ result: number; errMsg: string }>;
+    changeAIMessageHint(contact: ContactInput, rootScreenId: string, aiMessageHint: Int64String): Promise<{ result: number; errMsg: string }>;
+    changeAIMessageHintV2(contact: ContactInput, scene: string, changeAIMessageHintInfo: ChangeAIMessageHintInfo): Promise<{ result: number; errMsg: string }>;
+    fetchAIQuickActions(contact: ContactInput, peerUid: string): Promise<{ result: number; errMsg: string; inputBox: InputBox }>;
+    getAIQuickActionsFromLocal(contact: ContactInput, local: string): Promise<{ result: number; errMsg: string; inputBox: InputBox }>;
+    reportAIQuickActionClick(contact: ContactInput, actionBtnId: string, quickActionClickReq: QuickActionClickReq): Promise<{ result: number; errMsg: string }>;
+    clearAIContext(contact: ContactInput): Promise<{ result: number; errMsg: string }>;
     generateAIChat(): string;
     getAIAssistantLastChatId(): Promise<{ result: number; errMsg: string; chatId: string }>;
-    recallMsg(contact: SharedModels.Contact, msgList: Int64String[]): Promise<{ result: number; errMsg: string }>;
-    sendNudge(contact: SharedModels.Contact, peerUin: Int64String, senderUin: Int64String): Promise<{ result: number; errMsg: string }>;
-    recallNudge(contact: SharedModels.Contact, msgId: Int64String): Promise<{ result: number; errMsg: string }>;
-    reeditRecallMsg(contact: SharedModels.Contact, msgSeq: Int64String): Promise<{ result: number; errMsg: string }>;
+    recallMsg(contact: ContactInput, msgList: Int64String[]): Promise<{ result: number; errMsg: string }>;
+    sendNudge(contact: ContactInput, peerUin: Int64String, senderUin: Int64String): Promise<{ result: number; errMsg: string }>;
+    recallNudge(contact: ContactInput, msgId: Int64String): Promise<{ result: number; errMsg: string }>;
+    reeditRecallMsg(contact: ContactInput, msgSeq: Int64String): Promise<{ result: number; errMsg: string }>;
     prepareForward(prepareForwardInfo: PrepareForwardInfo | null): Promise<{ result: number; errMsg: string }>;
-    forwardMsg(msgIds: Int64String[], contact: SharedModels.Contact, contactList: SharedModels.Contact[], msgAttributeInfoMap: Map<number, MsgAttributeInfo | null>): Promise<{ result: number; errMsg: string; detailErr: Map<Int64String, number> }>;
-    forwardMsgWithComment(msgIds: Int64String[], contact: SharedModels.Contact, contactList: SharedModels.Contact[], msgElementList: MsgElement[], msgAttributeInfoMap: Map<number, MsgAttributeInfo | null>): Promise<{ result: number; errMsg: string; detailErr: Map<Int64String, number> }>;
-    forwardSubMsgWithComment(rootMsgIds: Int64String[], comment: Int64String[], contact: SharedModels.Contact, contactList: SharedModels.Contact[], msgElementList: MsgElement[], msgAttributeInfoMap: Map<number, MsgAttributeInfo | null>): Promise<{ result: number; errMsg: string; detailErr: Map<Int64String, number> }>;
-    forwardRichMsgInVist(forWardMsgInVisitReqList: ForWardMsgInVisitReq[], contactList: SharedModels.Contact[]): Promise<{ result: number; errMsg: string; detailErr: Map<Int64String, number> }>;
-    forwardFile(targetFileInfo: TargetFileInfo, contact: SharedModels.Contact): Promise<{ result: number; errMsg: string }>;
-    multiForwardMsg(multiMsgInfoList: MultiMsgInfo[], srcContact: SharedModels.Contact, dstContact: SharedModels.Contact): Promise<{ result: number; errMsg: string }>;
-    multiForwardMsgWithComment(multiMsgInfoList: MultiMsgInfo[], srcContact: SharedModels.Contact, dstContact: SharedModels.Contact, msgElementList: MsgElement[], msgAttributeInfoMap: Map<number, MsgAttributeInfo | null>): Promise<{ result: number; errMsg: string }>;
-    buildMultiForwardMsg(buildMultiMsgReqInfo: BuildMultiMsgReqInfo): Promise<{ result: number; errMsg: string; rspInfo: Tags }>;
-    addLocalGrayTipMsg(contact: SharedModels.Contact, localGrayTipElement: LocalGrayTipElement | null, flag: boolean): Promise<{ result: number; errMsg: string }>;
-    addLocalJsonGrayTipMsg(contact: SharedModels.Contact, jsonGrayElement: JsonGrayElement | null, flag: boolean, filter: boolean): Promise<{ result: number; msgId: Int64String }>;
-    addLocalJsonGrayTipMsgExt(contact: SharedModels.Contact, jsonGrayMsgInfo: JsonGrayMsgInfo, jsonGrayElement: JsonGrayElement | null, flag: boolean, filter: boolean): Promise<{ result: number; msgId: Int64String }>;
+    forwardMsg(msgIds: Int64String[], contact: ContactInput, contactList: ContactInput[], msgAttributeInfoMap: Map<number, MsgAttributeInfoInput | null>): Promise<{ result: number; errMsg: string; detailErr: Map<Int64String, number> }>;
+    forwardMsgWithComment(msgIds: Int64String[], contact: ContactInput, contactList: ContactInput[], msgElementList: MsgElementInput[], msgAttributeInfoMap: Map<number, MsgAttributeInfoInput | null>): Promise<{ result: number; errMsg: string; detailErr: Map<Int64String, number> }>;
+    forwardSubMsgWithComment(rootMsgIds: Int64String[], comment: Int64String[], contact: ContactInput, contactList: ContactInput[], msgElementList: MsgElementInput[], msgAttributeInfoMap: Map<number, MsgAttributeInfoInput | null>): Promise<{ result: number; errMsg: string; detailErr: Map<Int64String, number> }>;
+    forwardRichMsgInVist(forWardMsgInVisitReqList: ForWardMsgInVisitReq[], contactList: ContactInput[]): Promise<{ result: number; errMsg: string; detailErr: Map<Int64String, number> }>;
+    forwardFile(targetFileInfo: TargetFileInfo, contact: ContactInput): Promise<{ result: number; errMsg: string }>;
+    multiForwardMsg(multiMsgInfoList: MultiMsgInfo[], srcContact: ContactInput, dstContact: ContactInput): Promise<{ result: number; errMsg: string }>;
+    multiForwardMsgWithComment(multiMsgInfoList: MultiMsgInfo[], srcContact: ContactInput, dstContact: ContactInput, msgElementList: MsgElementInput[], msgAttributeInfoMap: Map<number, MsgAttributeInfoInput | null>): Promise<{ result: number; errMsg: string }>;
+    buildMultiForwardMsg(buildMultiMsgReqInfo: BuildMultiMsgReqInfoInput): Promise<{ result: number; errMsg: string; rspInfo: Tags }>;
+    addLocalGrayTipMsg(contact: ContactInput, localGrayTipElement: LocalGrayTipElementInput | null, flag: boolean): Promise<{ result: number; errMsg: string }>;
+    addLocalJsonGrayTipMsg(contact: ContactInput, jsonGrayElement: JsonGrayElementInput | null, flag: boolean, filter: boolean): Promise<{ result: number; msgId: Int64String }>;
+    addLocalJsonGrayTipMsgExt(contact: ContactInput, jsonGrayMsgInfo: JsonGrayMsgInfo, jsonGrayElement: JsonGrayElementInput | null, flag: boolean, filter: boolean): Promise<{ result: number; msgId: Int64String }>;
     IsLocalJsonTipValid(type: number): boolean;
-    addLocalAVRecordMsg(contact: SharedModels.Contact, localAVRecordElement: LocalAVRecordElement | null): Promise<{ result: number; errMsg: string }>;
-    addLocalTofuRecordMsg(contact: SharedModels.Contact, tofuRecordElement: TofuRecordElement | null): Promise<{ result: number; errMsg: string }>;
-    clickTofuActionButton(contact: SharedModels.Contact, msgId: Int64String, tofuActionButton: TofuActionButton): Promise<{ result: number; errMsg: string }>;
-    addLocalRecordMsg(contact: SharedModels.Contact, localRecordMsg: Int64String, msgElement: MsgElement | null, msgAttributeInfoMap: Map<number, MsgAttributeInfo | null>, front: boolean): Promise<{ result: number; errMsg: string }>;
-    addLocalRecordMsgWithExtInfos(contact: SharedModels.Contact, localRecordMsg: Int64String, addLocalRecordMsgParams: AddLocalRecordMsgParams): Promise<{ result: number; errMsg: string }>;
-    deleteMsg(contact: SharedModels.Contact, msgId: Int64String[]): Promise<{ result: number; errMsg: string }>;
-    updateElementExtBufForUI(contact: SharedModels.Contact, msgId: Int64String, elementId: Int64String, elementExtBufForUI: Uint8Array): Promise<{ result: number; errMsg: string }>;
-    updateMsgRecordExtPbBufForUI(contact: SharedModels.Contact, msgId: Int64String, msgMeta: Uint8Array): Promise<{ result: number; errMsg: string }>;
+    addLocalAVRecordMsg(contact: ContactInput, localAVRecordElement: LocalAVRecordElement | null): Promise<{ result: number; errMsg: string }>;
+    addLocalTofuRecordMsg(contact: ContactInput, tofuRecordElement: TofuRecordElementInput | null): Promise<{ result: number; errMsg: string }>;
+    clickTofuActionButton(contact: ContactInput, msgId: Int64String, tofuActionButton: TofuActionButtonInput): Promise<{ result: number; errMsg: string }>;
+    addLocalRecordMsg(contact: ContactInput, localRecordMsg: Int64String, msgElement: MsgElementInput | null, msgAttributeInfoMap: Map<number, MsgAttributeInfoInput | null>, front: boolean): Promise<{ result: number; errMsg: string }>;
+    addLocalRecordMsgWithExtInfos(contact: ContactInput, localRecordMsg: Int64String, addLocalRecordMsgParams: AddLocalRecordMsgParams): Promise<{ result: number; errMsg: string }>;
+    deleteMsg(contact: ContactInput, msgId: Int64String[]): Promise<{ result: number; errMsg: string }>;
+    updateElementExtBufForUI(contact: ContactInput, msgId: Int64String, elementId: Int64String, elementExtBufForUI: Uint8Array): Promise<{ result: number; errMsg: string }>;
+    updateMsgRecordExtPbBufForUI(contact: ContactInput, msgId: Int64String, msgMeta: Uint8Array): Promise<{ result: number; errMsg: string }>;
     startMsgSync(): void;
     generateMsgUniqueId(chatType: ChatType, id: Int64String): Int64String;
-    isMsgMatched(matchKey: MatchKey): Promise<{ matchKey: MatchKey; isMatched: boolean }>;
-    getOnlineFileMsgs(contact: SharedModels.Contact): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    isMsgMatched(matchKey: MatchKeyInput): Promise<{ matchKey: MatchKey; isMatched: boolean }>;
+    getOnlineFileMsgs(contact: ContactInput): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
     getAllOnlineFileMsgs(): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getLatestDbMsgs(contact: SharedModels.Contact, queryCount: number): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getLastMessageList(contactList: SharedModels.Contact[]): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getAioFirstViewLatestMsgs(contact: SharedModels.Contact, type: number): Promise<{ result: number; errMsg: string; msgList: MsgRecord[]; needContinueGetMsg: boolean }>;
-    getAioFirstViewLatestMsgsForAioPopup(contact: SharedModels.Contact, msgType: number): Promise<{ result: number; errMsg: string; msgList: MsgRecord[]; needContinueGetMsg: boolean }>;
-    getMsgs(contact: SharedModels.Contact, peerId: Int64String, msgId: number, flag: boolean): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getMsgsIncludeSelf(contact: SharedModels.Contact, msgId: Int64String, type: number, includeSelf: boolean): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getMsgsWithMsgTimeAndClientSeqForC2C(contact: SharedModels.Contact, msgId: Int64String, msgRandom: Int64String, msgType: number, flag: boolean, filter: boolean, isExist: boolean): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getLatestDbMsgs(contact: ContactInput, queryCount: number): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getLastMessageList(contactList: ContactInput[]): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getAioFirstViewLatestMsgs(contact: ContactInput, type: number): Promise<{ result: number; errMsg: string; msgList: MsgRecord[]; needContinueGetMsg: boolean }>;
+    getAioFirstViewLatestMsgsForAioPopup(contact: ContactInput, msgType: number): Promise<{ result: number; errMsg: string; msgList: MsgRecord[]; needContinueGetMsg: boolean }>;
+    getMsgs(contact: ContactInput, peerId: Int64String, msgId: number, flag: boolean): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getMsgsIncludeSelf(contact: ContactInput, msgId: Int64String, type: number, includeSelf: boolean): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getMsgsWithMsgTimeAndClientSeqForC2C(contact: ContactInput, msgId: Int64String, msgRandom: Int64String, msgType: number, flag: boolean, filter: boolean, isExist: boolean): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
     getMsgsWithStatus(msgsWithStatusReq: MsgsWithStatusReq): Promise<{ result: number; errMsg: string; status: number; msgList: MsgRecord[] }>;
-    getMsgsBySeqAndCount(contact: SharedModels.Contact, seq: Int64String, count: number, flag: boolean, filter: boolean): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getMsgsByMsgId(contact: SharedModels.Contact, msgId: Int64String[]): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getRecallMsgsByMsgId(contact: SharedModels.Contact, msgId: Int64String[]): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getMsgsBySeqAndCount(contact: ContactInput, seq: Int64String, count: number, flag: boolean, filter: boolean): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getMsgsByMsgId(contact: ContactInput, msgId: Int64String[]): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getRecallMsgsByMsgId(contact: ContactInput, msgId: Int64String[]): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
     getMsgsExt(queryMsgsParams: GetMsgsExt.QueryMsgsParams): Promise<{ msgsRsp: MsgsRsp }>;
-    getSingleMsg(contact: SharedModels.Contact, msgSeq: Int64String): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getSingleMsg(contact: ContactInput, msgSeq: Int64String): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
     getLastLiveMsgs(queryMsgsParams: GetMsgsExt.QueryMsgsParams): Promise<{ msgsRsp: MsgsRsp }>;
-    getSourceOfReplyMsg(contact: SharedModels.Contact, seq: Int64String, msgId: Int64String): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getSourceOfReplyMsgV2(contact: SharedModels.Contact, msgId: Int64String, rootMsgId: Int64String): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getMsgByClientSeqAndTime(contact: SharedModels.Contact, c2cMsgClientSeq: Int64String, time: Int64String): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getSourceOfReplyMsgByClientSeqAndTime(contact: SharedModels.Contact, c2cMsgClientSeq: Int64String, time: Int64String, msgId: Int64String): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getReplyMultiFwdReferenceMsg(contact: SharedModels.Contact, replyElement: ReplyElement | null): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getMsgsByTypeFilter(contact: SharedModels.Contact, seq: Int64String, msgTypeFilterList: MsgTypeFilter[], queryCount: number, queryOrder: boolean): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getMsgsByTypeFilters(contact: SharedModels.Contact, typeFilters: Int64String, type: number, flag: boolean, msgTypeFilterList: MsgTypeFilter[]): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getDiscreteMsgsForC2C(contact: SharedModels.Contact, extInfo: Map<Int64String, Int64String>): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getDiscreteMsgsForGroup(contact: SharedModels.Contact, extInfo: Map<Int64String, Int64String>): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    getMsgWithAbstractByFilterParam(contact: SharedModels.Contact, filterParam: Int64String, msgSeq: Int64String, type: number, msgWithAbstractByFilterParam: MsgWithAbstractByFilterParam): Promise<{ result: number; errMsg: string; msgAbsInfoList: MsgAbsInfo[] }>;
+    getSourceOfReplyMsg(contact: ContactInput, seq: Int64String, msgId: Int64String): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getSourceOfReplyMsgV2(contact: ContactInput, msgId: Int64String, rootMsgId: Int64String): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getMsgByClientSeqAndTime(contact: ContactInput, c2cMsgClientSeq: Int64String, time: Int64String): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getSourceOfReplyMsgByClientSeqAndTime(contact: ContactInput, c2cMsgClientSeq: Int64String, time: Int64String, msgId: Int64String): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getReplyMultiFwdReferenceMsg(contact: ContactInput, replyElement: ReplyElementInput | null): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getMsgsByTypeFilter(contact: ContactInput, seq: Int64String, msgTypeFilterList: MsgTypeFilter[], queryCount: number, queryOrder: boolean): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getMsgsByTypeFilters(contact: ContactInput, typeFilters: Int64String, type: number, flag: boolean, msgTypeFilterList: MsgTypeFilter[]): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getDiscreteMsgsForC2C(contact: ContactInput, extInfo: Map<Int64String, Int64String>): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getDiscreteMsgsForGroup(contact: ContactInput, extInfo: Map<Int64String, Int64String>): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    getMsgWithAbstractByFilterParam(contact: ContactInput, filterParam: Int64String, msgSeq: Int64String, type: number, msgWithAbstractByFilterParam: MsgWithAbstractByFilterParam): Promise<{ result: number; errMsg: string; msgAbsInfoList: MsgAbsInfo[] }>;
     queryMsgsWithFilter(msgId: Int64String, msgTime: Int64String, queryMsgsParams: QueryMsgsParams): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
     queryMsgsWithFilterVer2(msgId: Int64String, msgTime: Int64String, queryMsgsParams: QueryMsgsParams): Promise<{ result: number; errMsg: string; queriedMsgInfoList: QueriedMsgInfo[] }>;
     queryMsgsWithFilterEx(msgId: Int64String, time: Int64String, seq: Int64String, queryMsgsParams: QueryMsgsParams): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
@@ -1675,25 +1784,25 @@ export declare class NodeIKernelMsgService {
     cancelQueryEmoticonMsgs(timeStamp: number, code: number, reason: string): void;
     queryTroopEmoticonMsgs(msgId: Int64String, time: Int64String, seq: Int64String, queryMsgsParams: QueryMsgsParams): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
     queryMsgsAndAbstractsWithFilter(msgId: Int64String, time: Int64String, seq: Int64String, queryMsgsParams: QueryMsgsParams): Promise<{ result: number; errMsg: string; queriedMsgInfoList: QueriedMsgInfo[] }>;
-    replyMsgWithSourceMsgInfo(sourceMsgInfoForReplyMsg: SourceMsgInfoForReplyMsg, msgElementList: MsgElement[], msgAttributeInfoMap: Map<number, MsgAttributeInfo | null>): Promise<{ resultInfo: ResultInfo }>;
-    getContactUnreadCnt(contactList: SharedModels.Contact[]): Promise<{ result: number; errMsg: string }>;
-    setMsgRead(contact: SharedModels.Contact): Promise<{ result: number; errMsg: string }>;
+    replyMsgWithSourceMsgInfo(sourceMsgInfoForReplyMsg: SourceMsgInfoForReplyMsg, msgElementList: MsgElementInput[], msgAttributeInfoMap: Map<number, MsgAttributeInfoInput | null>): Promise<{ resultInfo: ResultInfo }>;
+    getContactUnreadCnt(contactList: ContactInput[]): Promise<{ result: number; errMsg: string }>;
+    setMsgRead(contact: ContactInput): Promise<{ result: number; errMsg: string }>;
     setAllC2CAndGroupMsgRead(): Promise<{ result: number; errMsg: string }>;
     setMsgReadByChatType(chatType: ChatType): Promise<{ result: number; errMsg: string }>;
-    setMsgReadAndReport(contact: SharedModels.Contact, msgRecord: MsgRecord | null): Promise<{ result: number; errMsg: string }>;
-    setSpecificMsgReadAndReport(contact: SharedModels.Contact, msgId: Int64String): Promise<{ result: number; errMsg: string }>;
-    setLocalMsgRead(contact: SharedModels.Contact): Promise<{ result: number; errMsg: string }>;
-    setMarkUnreadFlag(contact: SharedModels.Contact, enable: boolean): void;
-    getMsgEventFlow(contact: SharedModels.Contact): void;
+    setMsgReadAndReport(contact: ContactInput, msgRecord: MsgRecordInput | null): Promise<{ result: number; errMsg: string }>;
+    setSpecificMsgReadAndReport(contact: ContactInput, msgId: Int64String): Promise<{ result: number; errMsg: string }>;
+    setLocalMsgRead(contact: ContactInput): Promise<{ result: number; errMsg: string }>;
+    setMarkUnreadFlag(contact: ContactInput, enable: boolean): void;
+    getMsgEventFlow(contact: ContactInput): void;
     getRichMediaFilePathForMobileQQSend(queryRichMediaFilePathForMobileQQParams: QueryRichMediaFilePathForMobileQQParams | null): string;
     getRichMediaFilePathForGuild(queryRichMediaFilePathForMobileQQParams: QueryRichMediaFilePathForMobileQQParams | null): string;
     assembleMobileQQRichMediaFilePath(queryRichMediaFilePathForMobileQQParams: QueryRichMediaFilePathForMobileQQParams | null): string;
     getFileThumbSavePathForSend(thumbSize: number, needCreateFolder: boolean): string;
     getFileThumbSavePath(savePathBase: string, thumbSize: number, needCreateFolder: boolean): string;
     copyFileWithDelExifInfo(filePath: string, file: number): Promise<{ error: number; errorMsg: string; md5: string; newPath: string }>;
-    translatePtt2Text(msgId: Int64String, contact: SharedModels.Contact, msgElement: MsgElement | null): Promise<{ result: number; errMsg: string }>;
-    translatePtt2TextAiVoice(msgId: Int64String, contact: SharedModels.Contact, msgElement: MsgElement | null): Promise<{ result: number; errMsg: string }>;
-    setPttPlayedState(msgId: Int64String, contact: SharedModels.Contact, elementId: Int64String): Promise<{ result: number; errMsg: string }>;
+    translatePtt2Text(msgId: Int64String, contact: ContactInput, msgElement: MsgElementInput | null): Promise<{ result: number; errMsg: string }>;
+    translatePtt2TextAiVoice(msgId: Int64String, contact: ContactInput, msgElement: MsgElementInput | null): Promise<{ result: number; errMsg: string }>;
+    setPttPlayedState(msgId: Int64String, contact: ContactInput, elementId: Int64String): Promise<{ result: number; errMsg: string }>;
     getArkMsgConfig(getArgMsgConfigReqInfo: GetArgMsgConfigReqInfo): Promise<{ result: number; errMsg: string; arkMsgConfigInfoLists: ArkMsgConfigInfo[] }>;
     getArkToMarkdownMsgTemplate(getArkToMarkdownMsgTemplateReqInfo: GetArkToMarkdownMsgTemplateReqInfo): Promise<{ result: number; errMsg: string; arkToMarkdownMsgTemplateInfo: ArkToMarkdownMsgTemplateInfo }>;
     fetchFavEmojiList(resId: string, reqCount: number, backwardFetch: boolean, forceRefresh: boolean): Promise<{ result: number; errMsg: string; emojiInfoList: FetchFavEmojiList.EmojiInfo[]; totalCnt: number }>;
@@ -1705,18 +1814,18 @@ export declare class NodeIKernelMsgService {
     modifyBottomEmojiTableSwitchStatus(modifyBottomEmojiTableSwitchStatusReq: ModifyBottomEmojiTableSwitchStatusReq): Promise<{ result: number; errMsg: string; sucess: boolean }>;
     fetchMarketEmoticonShowImage(marketEmoticonShowImageReq: MarketEmoticonShowImageReq): Promise<{ result: number; errMsg: string }>;
     fetchMarketEmoticonAioImage(marketEmoticonAioImageReq: MarketEmoticonAioImageReq): Promise<{ result: number; errMsg: string }>;
-    fetchMarketEmotionJsonFile(sourceType: number): Promise<{ result: number; errMsg: string }>;
+    fetchMarketEmotionJsonFile(type: number): Promise<{ result: number; errMsg: string }>;
     getMarketEmoticonPath(type: number, pathList: string[], marketEmojiPathServiceType: MarketEmojiPathServiceType): Promise<{ result: number; errMsg: string; pathMap: Map<string, MarketEmoticonPath> }>;
     getMarketEmoticonPathBySync(type: number, pathList: string[], code: number): Map<string, MarketEmoticonPath>;
     fetchMarketEmoticonFaceImages(marketEmoticonFaceImagesReqList: MarketEmoticonFaceImagesReq[]): void;
     fetchMarketEmoticonAuthDetail(marketEmoticonAuthDetailReq: MarketEmoticonAuthDetailReq): Promise<{ result: number; errMsg: string }>;
     getFavMarketEmoticonInfo(tabId: number, eId: string): Promise<{ result: number; errMsg: string; favMarketEmoticonInfo: FavMarketEmoticonInfo }>;
-    addRecentUsedFace(recentUsedFaceList: RecentUsedFace[]): void;
+    addRecentUsedFace(recentUsedFaceList: RecentUsedFaceInput[]): void;
     getRecentUsedFaceList(faceIndex: number): Promise<{ result: number; errMsg: string; recentUsedFaceList: RecentUsedFace[] }>;
     getMarketEmoticonEncryptKeys(timeStamp: number, peerUidList: string[]): Promise<{ result: number; errMsg: string; encryptKeyMap: Map<string, string> }>;
     downloadEmojiPic(downEmojiType: number, downloadEmojiPicParamList: DownloadEmojiPicParam[], downReqDefaultCnt: number, downExtraId: Map<string, string>): void;
     deleteFavEmoji(resId: string[]): Promise<{ result: number; errMsg: string }>;
-    modifyFavEmojiDesc(emojiDescInfoList: EmojiDescInfo[]): Promise<{ result: number; errMsg: string; descInfos: EmojiDescInfo[] }>;
+    modifyFavEmojiDesc(emojiDescInfoList: EmojiDescInfoInput[]): Promise<{ result: number; errMsg: string; descInfos: EmojiDescInfo[] }>;
     queryFavEmojiByDesc(selfDesc: string): Promise<{ result: number; errMsg: string; emojiInfoList: FetchFavEmojiList.EmojiInfo[]; totalCnt: number }>;
     getHotPicInfoListSearchString(picId: string, peerUid: string, picIndex: number, sourceType: MsgSourceType, isExist: boolean): Promise<{ result: number; errMsg: string; hotPicInfos: HotPicInfos[] }>;
     getHotPicSearchResult(emojiHotPicSearchReqBody: EmojiHotPicSearchReqBody | null): Promise<{ result: number; errMsg: string; rsp: HotPicSearchResultInfo | null }>;
@@ -1729,45 +1838,45 @@ export declare class NodeIKernelMsgService {
     refuseGetRichMediaElement(richMediaElementGetParam: RichMediaElementGetParam | null): void;
     switchToOfflineGetRichMediaElement(richMediaElementGetParam: RichMediaElementGetParam | null): void;
     downloadRichMedia(richMediaElementGetParam: RichMediaElementGetParam | null): void;
-    getFirstUnreadMsgSeq(contact: SharedModels.Contact): Promise<{ result: number; errMsg: string; seq: Int64String }>;
-    getFirstUnreadAtmeMsg(contact: SharedModels.Contact): Promise<{ result: number; errMsg: string; seq: Int64String }>;
-    getFirstUnreadAtallMsg(contact: SharedModels.Contact): Promise<{ result: number; errMsg: string; seq: Int64String }>;
+    getFirstUnreadMsgSeq(contact: ContactInput): Promise<{ result: number; errMsg: string; seq: Int64String }>;
+    getFirstUnreadAtmeMsg(contact: ContactInput): Promise<{ result: number; errMsg: string; seq: Int64String }>;
+    getFirstUnreadAtallMsg(contact: ContactInput): Promise<{ result: number; errMsg: string; seq: Int64String }>;
     getRecentUseEmojiList(): Promise<{ result: number; errMsg: string; emojiInfoList: GetRecentUseEmojiList.EmojiInfo[] }>;
     getRecentEmojiList(type: number): Promise<{ result: number; errMsg: string; emojiInfoList: GetRecentUseEmojiList.EmojiInfo[] }>;
-    setMsgEmojiLikes(contact: SharedModels.Contact, elementId: Int64String, peerUid: string, msgSeq: Int64String, enable: boolean): Promise<{ result: number; errMsg: string }>;
-    getMsgEmojiLikesList(contact: SharedModels.Contact, elementId: Int64String, peerUid: string, msgSeq: Int64String, name: string, flag: boolean, type: number): Promise<{ result: number; errMsg: string; emojiLikesList: EmojiLike[]; cookie: string; isLastPage: boolean; isFirstPage: boolean }>;
-    setMsgEmojiLikesForRole(contact: SharedModels.Contact, msgId: Int64String, senderUid: string, msgRandom: Int64String, msgSeq: Int64String, msgTime: Int64String, flag: boolean, filter: boolean, attaReportData: AttaReportData): Promise<{ result: number; errMsg: string; retCode: Int64String; retMsg: string }>;
+    setMsgEmojiLikes(contact: ContactInput, elementId: Int64String, peerUid: string, msgSeq: Int64String, enable: boolean): Promise<{ result: number; errMsg: string }>;
+    getMsgEmojiLikesList(contact: ContactInput, elementId: Int64String, peerUid: string, msgSeq: Int64String, name: string, flag: boolean, type: number): Promise<{ result: number; errMsg: string; emojiLikesList: EmojiLike[]; cookie: string; isLastPage: boolean; isFirstPage: boolean }>;
+    setMsgEmojiLikesForRole(contact: ContactInput, msgId: Int64String, senderUid: string, msgRandom: Int64String, msgSeq: Int64String, msgTime: Int64String, flag: boolean, filter: boolean, attaReportData: AttaReportDataInput): Promise<{ result: number; errMsg: string; retCode: Int64String; retMsg: string }>;
     clickInlineKeyboardButton(clickInlineKeyboardButtonParam: ClickInlineKeyboardButtonParam): Promise<{ result: number; errMsg: string; status: number; promptText: string; promptType: number; promptIcon: number }>;
-    setCurOnScreenMsgForMsgEvent(contact: SharedModels.Contact, curOnScreenMsgMap: Map<Int64String, Uint8Array>): void;
+    setCurOnScreenMsgForMsgEvent(contact: ContactInput, curOnScreenMsgMap: Map<Int64String, Uint8Array>): void;
     getMiscData(cacheKey: string): Promise<{ result: number; errMsg: string; value: string }>;
-    getMiscDataVer2(miscKeyInfo: MiscKeyInfo): Promise<{ result: number; errMsg: string; value: MiscData | null }>;
-    setMiscDataVer2(miscData: MiscData | null): Promise<{ result: number; errMsg: string }>;
+    getMiscDataVer2(miscKeyInfo: MiscKeyInfoInput): Promise<{ result: number; errMsg: string; value: MiscData | null }>;
+    setMiscDataVer2(miscData: MiscDataInput | null): Promise<{ result: number; errMsg: string }>;
     setMiscData(cacheKey: string, miscData: string): Promise<{ result: number; errMsg: string }>;
     getBookmarkData(peerUid: string): Promise<{ result: number; errMsg: string; value: string }>;
     setBookmarkData(peerUid: string, name: string): Promise<{ result: number; errMsg: string }>;
     sendShowInputStatusReq(chatType: ChatType, eventType: number, fromUin: string): Promise<{ result: number; errMsg: string }>;
-    queryCalendar(contact: SharedModels.Contact, queryMsByDateCurDate: Int64String): Promise<{ result: number; errMsg: string; calendar: number[] }>;
-    queryFirstMsgSeq(contact: SharedModels.Contact, queryMsgByDateTimestamp: Int64String): Promise<{ result: number; errMsg: string; msgSeq: Int64String }>;
-    queryRoamCalendar(contact: SharedModels.Contact, queryMsByDateCurDate: Int64String): Promise<{ result: number; errMsg: string; calendar: number[] }>;
-    queryFirstRoamMsg(contact: SharedModels.Contact, queryMsgByDateTimestamp: Int64String): Promise<{ result: number; errMsg: string; roamDatemsg: RoamDatemsg }>;
-    fetchLongMsg(contact: SharedModels.Contact, msgId: Int64String): void;
-    fetchLongMsgWithCb(contact: SharedModels.Contact, msgId: Int64String): Promise<{ result: number; errMsg: string }>;
+    queryCalendar(contact: ContactInput, queryMsByDateCurDate: Int64String): Promise<{ result: number; errMsg: string; calendar: number[] }>;
+    queryFirstMsgSeq(contact: ContactInput, queryMsgByDateTimestamp: Int64String): Promise<{ result: number; errMsg: string; msgSeq: Int64String }>;
+    queryRoamCalendar(contact: ContactInput, queryMsByDateCurDate: Int64String): Promise<{ result: number; errMsg: string; calendar: number[] }>;
+    queryFirstRoamMsg(contact: ContactInput, queryMsgByDateTimestamp: Int64String): Promise<{ result: number; errMsg: string; roamDatemsg: RoamDatemsg }>;
+    fetchLongMsg(contact: ContactInput, msgId: Int64String): void;
+    fetchLongMsgWithCb(contact: ContactInput, msgId: Int64String): Promise<{ result: number; errMsg: string }>;
     setIsStopKernelFetchLongMsg(setIsNeedStopKernelFetchLongMsg: boolean): Promise<{ result: number; errMsg: string }>;
-    getMultiMsg(contact: SharedModels.Contact, msgId: Int64String, parentMsgId: Int64String): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
-    setDraft(contact: SharedModels.Contact, msgElementList: MsgElement[]): Promise<{ result: number; errMsg: string }>;
-    getDraft(contact: SharedModels.Contact): Promise<{ result: number; errMsg: string; msgElements: MsgElement[]; draftTime: Int64String }>;
-    deleteDraft(contact: SharedModels.Contact): Promise<{ result: number; errMsg: string }>;
+    getMultiMsg(contact: ContactInput, msgId: Int64String, parentMsgId: Int64String): Promise<{ result: number; errMsg: string; msgList: MsgRecord[] }>;
+    setDraft(contact: ContactInput, msgElementList: MsgElementInput[]): Promise<{ result: number; errMsg: string }>;
+    getDraft(contact: ContactInput): Promise<{ result: number; errMsg: string; msgElements: MsgElement[]; draftTime: Int64String }>;
+    deleteDraft(contact: ContactInput): Promise<{ result: number; errMsg: string }>;
     getRecentHiddenSesionList(): Promise<{ result: number; errMsg: string; sessionList: RecentHiddenSesionInfo[] }>;
-    setRecentHiddenSession(recentHiddenSesionInfoList: RecentHiddenSesionInfo[]): Promise<{ result: number; errMsg: string }>;
-    delRecentHiddenSession(recentHiddenSesionInfoList: RecentHiddenSesionInfo[]): Promise<{ result: number; errMsg: string }>;
+    setRecentHiddenSession(recentHiddenSesionInfoList: RecentHiddenSesionInfoInput[]): Promise<{ result: number; errMsg: string }>;
+    delRecentHiddenSession(recentHiddenSesionInfoList: RecentHiddenSesionInfoInput[]): Promise<{ result: number; errMsg: string }>;
     getCurHiddenSession(): Promise<{ result: number; errMsg: string; sessionList: RecentHiddenSesionInfo[] }>;
-    setCurHiddenSession(recentHiddenSesionInfo: RecentHiddenSesionInfo): Promise<{ result: number; errMsg: string }>;
-    setReplyDraft(contact: SharedModels.Contact, senderUid: Int64String, msgElementList: MsgElement[]): Promise<{ result: number; errMsg: string }>;
-    getReplyDraft(contact: SharedModels.Contact, senderUid: Int64String): Promise<{ result: number; errMsg: string; msgElements: MsgElement[]; draftTime: Int64String }>;
-    deleteReplyDraft(contact: SharedModels.Contact, senderUid: Int64String): Promise<{ result: number; errMsg: string }>;
-    getFirstUnreadAtMsg(contact: SharedModels.Contact): Promise<{ result: number; errMsg: string; atInfoList: AtInfo[] }>;
-    clearMsgRecords(contact: SharedModels.Contact): Promise<{ result: number; errMsg: string; delLastSeq: Int64String }>;
-    clearLocalMsgRecordsByRoamFlag(contact: SharedModels.Contact, chatType: ChatType): Promise<{ result: number; errMsg: string; delLastSeq: Int64String }>;
+    setCurHiddenSession(recentHiddenSesionInfo: RecentHiddenSesionInfoInput): Promise<{ result: number; errMsg: string }>;
+    setReplyDraft(contact: ContactInput, senderUid: Int64String, msgElementList: MsgElementInput[]): Promise<{ result: number; errMsg: string }>;
+    getReplyDraft(contact: ContactInput, senderUid: Int64String): Promise<{ result: number; errMsg: string; msgElements: MsgElement[]; draftTime: Int64String }>;
+    deleteReplyDraft(contact: ContactInput, senderUid: Int64String): Promise<{ result: number; errMsg: string }>;
+    getFirstUnreadAtMsg(contact: ContactInput): Promise<{ result: number; errMsg: string; atInfoList: AtInfo[] }>;
+    clearMsgRecords(contact: ContactInput): Promise<{ result: number; errMsg: string; delLastSeq: Int64String }>;
+    clearLocalMsgRecordsByRoamFlag(contact: ContactInput, chatType: ChatType): Promise<{ result: number; errMsg: string; delLastSeq: Int64String }>;
     IsExistOldDb(): boolean;
     canImportOldDbMsg(): Promise<{ result: number; errMsg: string; tipLevel: number }>;
     getOldMsgDbInfo(): Promise<{ result: number; errMsg: string; info: OldMsgDbInfo }>;
@@ -1788,21 +1897,21 @@ export declare class NodeIKernelMsgService {
     registerSysMsgNotification(type: number, elementId: Int64String, msgSeqList: Int64String[]): Promise<{ result: number; errMsg: string }>;
     unregisterSysMsgNotification(type: number, elementId: Int64String, msgSeqList: Int64String[]): Promise<{ result: number; errMsg: string }>;
     sendSsoCmdReqByContend(contend: string, ssoCmdReq: string): Promise<{ result: number; errMsg: string; rsp: string }>;
-    registerBusinessNotification(businessInfoList: BusinessInfo[]): Promise<{ result: number; errMsg: string }>;
-    unregisterBusinessNotification(businessInfoList: BusinessInfo[]): Promise<{ result: number; errMsg: string }>;
+    registerBusinessNotification(businessInfoList: BusinessInfoInput[]): Promise<{ result: number; errMsg: string }>;
+    unregisterBusinessNotification(businessInfoList: BusinessInfoInput[]): Promise<{ result: number; errMsg: string }>;
     enterOrExitAio(enterOrExitAioInfoList: EnterOrExitAioInfo[]): Promise<{ result: number; errMsg: string }>;
     prepareTempChat(tempChatPrepareInfo: TempChatPrepareInfo | null): Promise<{ result: number; errMsg: string }>;
     getTempChatInfo(chatType: ChatType, peerUid: string): Promise<{ result: number; errMsg: string; tmpChatInfo: TmpChatInfo }>;
-    setContactLocalTop(contact: SharedModels.Contact, topFlag: boolean): Promise<{ result: number; errMsg: string }>;
+    setContactLocalTop(contact: ContactInput, topFlag: boolean): Promise<{ result: number; errMsg: string }>;
     switchAnonymousChat(peerUid: string, anonymousChat: boolean): Promise<{ result: number; errMsg: string; info: GroupAnonymousInfo; isFirst: boolean }>;
     renameAnonyChatNick(peerUid: string): Promise<{ result: number; errMsg: string; info: GroupAnonymousInfo }>;
     getAnonymousInfo(peerUid: string): GroupAnonymousInfo;
-    updateAnonymousInfo(anonymousInfo: string, groupAnonymousInfo: GroupAnonymousInfo): void;
+    updateAnonymousInfo(anonymousInfo: string, groupAnonymousInfo: GroupAnonymousInfoInput): void;
     checkMsgWithUrl(checkUrlInfo: CheckUrlInfo): Promise<{ result: number; errMsg: string; checkUrlsResult: CheckUrlsResult[] }>;
     checkTabListStatus(): Promise<{ result: number; errMsg: string }>;
-    getABatchOfContactMsgBoxInfo(contactList: SharedModels.Contact[]): Promise<{ result: number; errMsg: string; contactMsgBoxInfos: MsgBoxInfo[] }>;
-    insertMsgToMsgBox(contact: SharedModels.Contact, msgId: Int64String, eventTypeInMsgBox: number): Promise<{ result: number; errMsg: string }>;
-    operateSpecifiedMsgBoxEventTypes(contact: SharedModels.Contact, eventTypeInMsgBox: number, specificEventTypeInfoInMsgBoxList: SpecificEventTypeInfoInMsgBox[]): Promise<{ result: number; errMsg: string }>;
+    getABatchOfContactMsgBoxInfo(contactList: ContactInput[]): Promise<{ result: number; errMsg: string; contactMsgBoxInfos: MsgBoxInfo[] }>;
+    insertMsgToMsgBox(contact: ContactInput, msgId: Int64String, eventTypeInMsgBox: number): Promise<{ result: number; errMsg: string }>;
+    operateSpecifiedMsgBoxEventTypes(contact: ContactInput, eventTypeInMsgBox: number, specificEventTypeInfoInMsgBoxList: SpecificEventTypeInfoInMsgBoxInput[]): Promise<{ result: number; errMsg: string }>;
     isHitEmojiKeyword(relatedEmotionWordsInfo: RelatedEmotionWordsInfo): Promise<{ result: number; errMsg: string }>;
     getKeyWordRelatedEmoji(keyWordRelatedEmojiReq: KeyWordRelatedEmojiReq): Promise<{ result: number; errMsg: string }>;
     recordEmoji(epId: number, recordEmojiParamList: RecordEmojiParam[]): void;
@@ -1824,31 +1933,31 @@ export declare class NodeIKernelMsgService {
     dataMigrationGetDataAvaiableContactList(): Promise<{ result: number; errMsg: string; contactList: Contact[] }>;
     dataMigrationGetMsgList(queryMsgsParams: QueryMsgsParams, dataMigrationGetMsgListCalback: NodeIDataMigrationGetMsgListCalback): Int64String;
     dataMigrationStopOperation(appId: Int64String): void;
-    dataMigrationImportMsgPbRecord(dataMigrationMsgList: DataMigrationMsg[], dataMigrationMsgInfoGetList: DataMigrationMsgInfoGet[]): Promise<{ result: number; errMsg: string; taskId: Int64String }>;
-    dataMigrationGetResourceLocalDestinyPath(dataMigrationMsgInfoGet: DataMigrationMsgInfoGet): string;
+    dataMigrationImportMsgPbRecord(dataMigrationMsgList: DataMigrationMsgInput[], dataMigrationMsgInfoGetList: DataMigrationMsgInfoGetInput[]): Promise<{ result: number; errMsg: string; taskId: Int64String }>;
+    dataMigrationGetResourceLocalDestinyPath(dataMigrationMsgInfoGet: DataMigrationMsgInfoGetInput): string;
     dataMigrationSetIOSPathPrefix(path: string): void;
     getServiceAssistantSwitch(getServiceAssistantSwitchReq: GetServiceAssistantSwitchReq | null): Promise<{ result: number; errMsg: string; rsp: ServiceAssistantSwitchRsp | null }>;
     setServiceAssistantSwitch(setServiceAssistantSwitchReq: SetServiceAssistantSwitchReq | null): Promise<{ result: number; errMsg: string }>;
     setSubscribeFolderUsingSmallRedPoint(enable: boolean): void;
     IsC2CStyleChatType(type: number): boolean;
     IsTempChatType(type: number): boolean;
-    setFocusOnBase(contact: SharedModels.Contact): void;
+    setFocusOnBase(contact: ContactInput): void;
     queryArkInfo(queryArkInfoReq: QueryArkInfoReq): Promise<{ result: number; errMsg: string; rsp: QueryArkInfoRsp }>;
     queryUserSecQuality(): Promise<{ result: number; errMsg: string; rsp: UserSecQuality }>;
     getGroupMsgStorageTime(): Int64String;
-    likeOrDislikeReportForMsg(contact: SharedModels.Contact, feedBackMsgInfo: FeedBackMsgInfo, feedBackDataForMsg: FeedBackDataForMsg): Promise<{ result: number; errMsg: string }>;
-    feedBackReportForMsg(contact: SharedModels.Contact, feedBackMsgInfo: FeedBackMsgInfo, feedBackDataForMsg: FeedBackDataForMsg): Promise<{ result: number; errMsg: string }>;
+    likeOrDislikeReportForMsg(contact: ContactInput, feedBackMsgInfo: FeedBackMsgInfo, feedBackDataForMsg: FeedBackDataForMsg): Promise<{ result: number; errMsg: string }>;
+    feedBackReportForMsg(contact: ContactInput, feedBackMsgInfo: FeedBackMsgInfo, feedBackDataForMsg: FeedBackDataForMsg): Promise<{ result: number; errMsg: string }>;
     importEif(eif: string): Promise<{ result: number; errMsg: string; eifInfos: EifInfos[] }>;
     importPictures(picInfoList: PicInfo[]): Promise<{ result: number; errMsg: string; picInfos: PicInfos[] }>;
     importCancel(): void;
     orderEmoji(orderEmojiList: string[]): Promise<{ result: number; errMsg: string; orderResult: OrderEmojiResult }>;
     getNtMsgSyncContactUnreadState(): Promise<{ result: number; state: number }>;
-    insertRecentlyForwardContactInfos(recentlyForwardContactInfoList: RecentlyForwardContactInfo[]): Promise<{ result: number; errMsg: string }>;
+    insertRecentlyForwardContactInfos(recentlyForwardContactInfoList: RecentlyForwardContactInfoInput[]): Promise<{ result: number; errMsg: string }>;
     deleteRecentlyForwardContactInfo(uin: Int64String, uid: string, type: number): Promise<{ result: number; errMsg: string }>;
     queryRecentlyForwardContactInfo(uid: string): Promise<{ result: number; contactInfos: RecentlyForwardContactInfo[] }>;
     getSilenceUnreadCnt(): Promise<{ result: number; errMsg: string; isSilenceState: boolean; unreadCnt: Int64String }>;
-    reportButtonClick(contact: SharedModels.Contact, buttonClickReportReq: ButtonClickReportReq | null): Promise<{ rsp: ButtonClickReportRsp | null }>;
+    reportButtonClick(contact: ContactInput, buttonClickReportReq: ButtonClickReportReq | null): Promise<{ rsp: ButtonClickReportRsp | null }>;
     getNewOfflineFileList(peerUid: string): MsgRecord[];
     removeNewOfflineFileList(curSize: string, msgIds: Int64String[]): void;
-    addNewOfflineFileList(peerUid: string, msgRecordList: MsgRecord[]): void;
+    addNewOfflineFileList(peerUid: string, msgRecordList: MsgRecordInput[]): void;
 }

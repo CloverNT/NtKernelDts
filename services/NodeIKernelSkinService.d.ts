@@ -7,8 +7,17 @@ export interface AioInfo {
     texture?: Texture | null;
 }
 
+export interface AioInfoInput {
+    color?: number[];
+    texture?: TextureInput | null;
+}
+
 export interface BubbleInfo {
     color: number[];
+}
+
+export interface BubbleInfoInput {
+    color?: number[];
 }
 
 export interface SystemThemeInfo {
@@ -54,6 +63,14 @@ export interface TemplateThemeInfo {
     thumbnailDark: string;
 }
 
+export interface TemplateThemeInfoInput {
+    themeName?: string;
+    colorId?: number;
+    primaryColor?: number[];
+    thumbnailLight?: string;
+    thumbnailDark?: string;
+}
+
 export interface Texture {
     textureUrl: string;
     opaque: number;
@@ -61,10 +78,23 @@ export interface Texture {
     blendMode: number;
 }
 
+export interface TextureInput {
+    textureUrl?: string;
+    opaque?: number;
+    layout?: number;
+    blendMode?: number;
+}
+
 export interface ThemeInfo {
     primaryColor: number[];
     aioInfo?: AioInfo | null;
     bubbleInfo: BubbleInfo;
+}
+
+export interface ThemeInfoInput {
+    primaryColor?: number[];
+    aioInfo?: AioInfoInput | null;
+    bubbleInfo: BubbleInfoInput;
 }
 
 export interface TokenColor {
@@ -93,13 +123,13 @@ export declare class NodeIKernelSkinService {
     getSystemThemeList(): Promise<{ systemThemeInfoList: SystemThemeInfo[] }>;
     getSystemThemePackageList(): Promise<{ systemThemePackageList: SystemThemePackage[] }>;
     getTemplateThemeList(): Promise<{ templateInfoList: TemplateInfo[] }>;
-    setTemplateCustomPrimaryColor(type: number, primaryColor: number[]): void;
-    setThemeInfo(platform: number, templateThemeInfo: TemplateThemeInfo | null, themeInfo: ThemeInfo | null): Promise<{ result: number; errMsg: string }>;
+    setTemplateCustomPrimaryColor(templateId: number, primaryColor: number[]): void;
+    setThemeInfo(platform: number, templateThemeInfo: TemplateThemeInfoInput | null, themeInfo: ThemeInfoInput | null): Promise<{ result: number; errMsg: string }>;
     getThemeInfo(): Promise<{ result: number; errMsg: string }>;
     getThemeHistory(): Promise<{ themeList: GetThemeHistory.ThemeInfo[] }>;
-    previewTheme(themeId: number, templateThemeInfo: TemplateThemeInfo | null, themeInfo: ThemeInfo | null): Promise<{ tokenMap: Map<string, TokenColor> }>;
+    previewTheme(themeId: number, templateThemeInfo: TemplateThemeInfoInput | null, themeInfo: ThemeInfoInput | null): Promise<{ tokenMap: Map<string, TokenColor> }>;
     getThemeInfoFromImage(image: string): Promise<{ result: number; themeInfo: ThemeInfo | null }>;
     uploadImage(imagePath: string): Promise<{ result: number; url: string }>;
     getRecommendAIOColor(cardType: number, platform: number): number[];
-    getRecommendBubbleColor(platform: number, id: number): number[];
+    getRecommendBubbleColor(cardType: number, platform: number): number[];
 }

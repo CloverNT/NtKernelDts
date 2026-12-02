@@ -2,12 +2,18 @@
 
 import type { FileDownloadStatus } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { C2cUserInfo } from "../common/shared-models";
+import type { C2cUserInfoInput } from "../common/shared-models";
 
 export interface ExtInfo {
     guildId: Int64String;
     source: number;
     feedId: string;
+}
+
+export interface ExtInfoInput {
+    guildId: Int64String;
+    source?: number;
+    feedId?: string;
 }
 
 export interface File {
@@ -37,6 +43,19 @@ export interface FileGroupInfo {
     uploadFileExtInfo: ExtInfo;
 }
 
+export interface FileGroupInfoInput {
+    fileGroupId?: string;
+    uploadStatus?: number;
+    totalFileSize: Int64String;
+    totalUploadFileSize: Int64String;
+    errorCode?: number;
+    errorMsg?: string;
+    childFileIds?: string[];
+    extInfo?: string;
+    svrErrorCode?: number;
+    uploadFileExtInfo: ExtInfoInput;
+}
+
 export interface FileParams {
     fileGroupId: string;
     fileId: string;
@@ -63,17 +82,43 @@ export interface FileParams {
     svrErrorCode: number;
 }
 
+export interface FileParamsInput {
+    fileGroupId?: string;
+    fileId?: string;
+    appType?: number;
+    fileWidth: Int64String;
+    fileHeight: Int64String;
+    uploadStatus?: number;
+    totalFileSize: Int64String;
+    uploadFileSize: Int64String;
+    isOriginal?: boolean;
+    filePath?: string;
+    fileName?: string;
+    sha1?: string;
+    md5?: string;
+    fileType?: number;
+    lastModifyTime: Int64String;
+    front512kMd5?: string;
+    back512kMd5?: string;
+    cumulateSha1s?: string[];
+    svrFileId?: string;
+    svrUrl?: string;
+    errorCode?: number;
+    errorMsg?: string;
+    svrErrorCode?: number;
+}
+
 export interface FileTransferSyncReq {
-    msgBusType: number;
-    c2cUserInfo: C2cUserInfo;
+    msgBusType?: number;
+    c2cUserInfo: C2cUserInfoInput;
     groupUserInfo: GroupUserInfo;
-    srcFtnBizId: number;
-    fileUuid: string;
+    srcFtnBizId?: number;
+    fileUuid?: string;
     size: Int64String;
-    md5: string;
-    sha1: string;
-    filename: string;
-    extInfo: ExtInfo;
+    md5?: string;
+    sha1?: string;
+    filename?: string;
+    extInfo: ExtInfoInput;
 }
 
 export interface FileTransferSyncRsp {
@@ -84,8 +129,8 @@ export interface FileTransferSyncRsp {
 }
 
 export interface GProCreateUploadFileGroupParam {
-    fileGroupInfo: FileGroupInfo;
-    fileParams: FileParams[];
+    fileGroupInfo: FileGroupInfoInput;
+    fileParams?: FileParamsInput[];
 }
 
 export interface GProDownloadInfo {
@@ -102,6 +147,20 @@ export interface GProDownloadInfo {
     timeSecond: Int64String;
 }
 
+export interface GProDownloadInfoInput {
+    fileId?: string;
+    fileName?: string;
+    fileSize: Int64String;
+    bizTransInfo?: Uint8Array;
+    schema?: string;
+    guildId?: string;
+    filePath?: string;
+    taskId: Int64String;
+    downloadStatus?: number;
+    errMsg?: string;
+    timeSecond: Int64String;
+}
+
 export interface GetUploadFileGroupInfoResult {
     fileGroupInfo: FileGroupInfo;
     fileParams: FileParams[];
@@ -109,7 +168,7 @@ export interface GetUploadFileGroupInfoResult {
 
 export interface GroupUserInfo {
     groupCode: Int64String;
-    groupOpenId: string;
+    groupOpenId?: string;
 }
 
 export interface NodeIKernelGuildFileDownloadListener {
@@ -135,9 +194,9 @@ export declare class NodeIKernelGuildFileTransferService {
     removeFileUploadListener(fileUploadListenerId: Int64String): void;
     addFileDownloadListener(kernelGuildFileDownloadListener: NodeIKernelGuildFileDownloadListener): void;
     removeFileDownloadListener(kernelGuildFileDownloadListener: NodeIKernelGuildFileDownloadListener): void;
-    startFileDownload(gproDownloadInfo: GProDownloadInfo): Promise<{ result: number; errMsg: string }>;
-    startFileDownloadWithPath(gproDownloadInfo: GProDownloadInfo): Promise<{ result: number; errMsg: string }>;
-    stopFileDownload(gproDownloadInfo: GProDownloadInfo): Promise<{ result: number; errMsg: string }>;
+    startFileDownload(gproDownloadInfo: GProDownloadInfoInput): Promise<{ result: number; errMsg: string }>;
+    startFileDownloadWithPath(gproDownloadInfo: GProDownloadInfoInput): Promise<{ result: number; errMsg: string }>;
+    stopFileDownload(gproDownloadInfo: GProDownloadInfoInput): Promise<{ result: number; errMsg: string }>;
     getLocalDownloadInfo(guildIdList: string[]): GProDownloadInfo[];
     getLocalDownloadInfoAsyn(guildIdList: string[]): Promise<{ result: number; errMsg: string; resultInfo: GProDownloadInfo[] }>;
     getBaseFilePath(flag: boolean): string;
@@ -147,9 +206,9 @@ export declare class NodeIKernelGuildFileTransferService {
     cancelFileGroupUpload(fileGroupId: string): Promise<{ result: number; errMsg: string }>;
     resumeFileGroupUpload(fileGroupId: string): Promise<{ result: number; errMsg: string }>;
     getFileGroupInfo(fileGroupId: string): Promise<{ result: number; errMsg: string; resultInfo: GetUploadFileGroupInfoResult }>;
-    encodeUploadFileInfo(fileParams: FileParams): Uint8Array;
+    encodeUploadFileInfo(fileParams: FileParamsInput): Uint8Array;
     decoderUploadFileInfo(content: Uint8Array): FileParams;
-    encodeUploadFileGroupInfo(fileGroupInfo: FileGroupInfo): Uint8Array;
+    encodeUploadFileGroupInfo(fileGroupInfo: FileGroupInfoInput): Uint8Array;
     decoderUploadFileGroupInfo(content: Uint8Array): FileGroupInfo;
     fileTransferSync(fileTransferSyncReq: FileTransferSyncReq): Promise<{ result: number; errMsg: string; rsp: FileTransferSyncRsp }>;
 }

@@ -4,10 +4,10 @@ import type { Int64String } from "../common/primitives";
 
 export interface ApisixUploadParam {
     taskId: Int64String;
-    reqBuf: Uint8Array;
-    domain: string;
-    pskeyDomain: string;
-    businessType: number;
+    reqBuf?: Uint8Array;
+    domain?: string;
+    pskeyDomain?: string;
+    businessType?: number;
     headers?: Map<string, string> | null;
     urlParam?: Map<string, string> | null;
     isUseHttps?: boolean | null;

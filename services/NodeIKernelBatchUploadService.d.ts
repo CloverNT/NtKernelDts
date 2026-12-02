@@ -2,7 +2,7 @@
 
 import type { SceneType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { C2cUserInfo, GroupUserInfo, TaskInfo, TaskToSessionInfo } from "../common/shared-models";
+import type { C2cUserInfo, C2cUserInfoInput, GroupUserInfo, TaskInfo, TaskInfoInput, TaskToSessionInfo, TaskToSessionInfoInput } from "../common/shared-models";
 import type { NodeIBatchUploadManager } from "./NodeIBatchUploadManager";
 
 export interface BatchUploadManagerInfo {
@@ -14,11 +14,28 @@ export interface BatchUploadManagerInfo {
     bizConfig: BizConfig;
 }
 
+export interface BatchUploadManagerInfoInput {
+    maxConcurrentCount?: number;
+    isStopOnNotWifi?: boolean;
+    isDisableQuicUpload?: boolean;
+    isDisableBdhUpload?: boolean;
+    strategy?: number;
+    bizConfig: BizConfigInput;
+}
+
 export interface BizConfig {
     appType: number;
     agentType: number;
     sceneType: SceneType;
     c2cUserInfo: C2cUserInfo;
+    groupUserInfo: GroupUserInfo;
+}
+
+export interface BizConfigInput {
+    appType?: number;
+    agentType?: number;
+    sceneType?: SceneType;
+    c2cUserInfo: C2cUserInfoInput;
     groupUserInfo: GroupUserInfo;
 }
 
@@ -38,18 +55,18 @@ export interface NodeIBatchUploadManagerDelegate {
 export declare class NodeIKernelBatchUploadService {
     private constructor();
     createBatchUploadConfig(): BatchUploadManagerInfo;
-    getBatchUploadManager(batchUploadManagerInfo: BatchUploadManagerInfo, batchUploadManagerDelegate: NodeIBatchUploadManagerDelegate): NodeIBatchUploadManager;
-    getBatchUploadManagerId(batchUploadManagerInfo: BatchUploadManagerInfo, batchUploadManagerDelegate: NodeIBatchUploadManagerDelegate): number;
-    updateTaskInfo(status: number, taskInfo: TaskInfo): void;
+    getBatchUploadManager(batchUploadManagerInfo: BatchUploadManagerInfoInput, batchUploadManagerDelegate: NodeIBatchUploadManagerDelegate): NodeIBatchUploadManager;
+    getBatchUploadManagerId(batchUploadManagerInfo: BatchUploadManagerInfoInput, batchUploadManagerDelegate: NodeIBatchUploadManagerDelegate): number;
+    updateTaskInfo(status: number, taskInfo: TaskInfoInput): void;
     updateTaskReadyStatus(status: number, taskId: string, sessionId: string, allWaitingStatusTask: boolean): void;
-    suspendUploadTask(status: number, taskInfo: TaskInfo): void;
-    resumeUploadTask(status: number, taskInfo: TaskInfo): void;
-    cancelUploadTask(status: number, taskInfo: TaskInfo): void;
-    startUploadSession(status: number, taskToSessionInfo: TaskToSessionInfo): void;
-    addTaskToSession(status: number, taskInfo: TaskInfo, taskToSessionInfo: TaskToSessionInfo): void;
-    cancelUploadSession(status: number, taskToSessionInfo: TaskToSessionInfo): void;
-    suspendUploadSession(status: number, taskToSessionInfo: TaskToSessionInfo): void;
-    resumeUploadSession(status: number, taskToSessionInfo: TaskToSessionInfo): void;
+    suspendUploadTask(status: number, taskInfo: TaskInfoInput): void;
+    resumeUploadTask(status: number, taskInfo: TaskInfoInput): void;
+    cancelUploadTask(status: number, taskInfo: TaskInfoInput): void;
+    startUploadSession(status: number, taskToSessionInfo: TaskToSessionInfoInput): void;
+    addTaskToSession(status: number, taskInfo: TaskInfoInput, taskToSessionInfo: TaskToSessionInfoInput): void;
+    cancelUploadSession(status: number, taskToSessionInfo: TaskToSessionInfoInput): void;
+    suspendUploadSession(status: number, taskToSessionInfo: TaskToSessionInfoInput): void;
+    resumeUploadSession(status: number, taskToSessionInfo: TaskToSessionInfoInput): void;
     getCachedSessions(managerId: number): void;
     deleteCachedSession(status: number, sessionId: string): void;
     removeBatchUploadManagerDelegate(maxConcurrentCount: number, batchUploadManagerDelegate: NodeIBatchUploadManagerDelegate): void;

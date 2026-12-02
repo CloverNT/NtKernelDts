@@ -6,7 +6,7 @@ import type { Int64String } from "../common/primitives";
 export interface GProCreateDMSessionReq {
     peerTinyId: Int64String;
     sourceGuildId: Int64String;
-    isCreated: number;
+    isCreated?: number;
 }
 
 export interface GProCreateDMSessionRsp {
@@ -15,7 +15,7 @@ export interface GProCreateDMSessionRsp {
 
 export interface GProGetGuildGrayStatusRequest {
     guildId: Int64String;
-    grayScene: number;
+    grayScene?: number;
 }
 
 export interface GProGetGuildGrayStatusResponse {

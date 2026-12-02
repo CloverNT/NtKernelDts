@@ -5,8 +5,8 @@ import type { Int64String } from "../common/primitives";
 import type { OSReadLikeListRsp } from "../common/shared-models";
 
 export interface InitThirdPartySigConfig {
-    commonPath: string;
-    openidPath: string;
+    commonPath?: string;
+    openidPath?: string;
     bid?: string | null;
 }
 
@@ -27,9 +27,9 @@ export interface SigInfo {
 
 export interface VerifyPasswordReq {
     uin: Int64String;
-    passwordMd5: string;
-    guidStr: string;
-    serverType: number;
+    passwordMd5?: string;
+    guidStr?: string;
+    serverType?: number;
 }
 
 export interface VerifyPasswordRsp {

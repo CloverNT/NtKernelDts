@@ -10,7 +10,7 @@ export interface AppInfo {
 }
 
 export interface PublicAccountFollowExt {
-    sourceFrom: number;
+    sourceFrom?: number;
 }
 
 export interface PublicAccountFollowInfo {
@@ -26,17 +26,17 @@ export interface PublicAccountFollowReq {
 
 export interface PublicAccountTemplateQueryReq {
     appid: Int64String;
-    appType: number;
-    templateId: string[];
-    needSwitch: boolean;
+    appType?: number;
+    templateId?: string[];
+    needSwitch?: boolean;
 }
 
 export interface PublicAccountTemplateSubscribeReq {
-    appType: number;
+    appType?: number;
     appid: Int64String;
     templateSwitches: Map<string, number>;
-    templateSubscribeTs: number;
-    scene: number;
+    templateSubscribeTs?: number;
+    scene?: number;
 }
 
 export interface PublicAccountUnfollowReq {

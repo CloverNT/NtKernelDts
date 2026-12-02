@@ -13,8 +13,8 @@ export interface GroupAudioMemNumChangeInfo {
 }
 
 export interface GroupVideoCmdReq {
-    cmd_type: number;
-    pb_buf: Uint8Array;
+    cmd_type?: number;
+    pb_buf?: Uint8Array;
 }
 
 export interface GroupVideoCmdRequestRspResult {

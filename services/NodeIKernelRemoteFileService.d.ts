@@ -2,7 +2,7 @@
 
 import type { ChatType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { File } from "../common/shared-models";
+import type { FileInput } from "../common/shared-models";
 
 export interface ProgressInfo {
     seq: number;
@@ -29,25 +29,25 @@ export interface ProgressInfo {
 }
 
 export interface RemoteFileCancelReq {
-    seq: number;
+    seq?: number;
 }
 
 export interface RemoteFileSendReq {
-    seq: number;
-    files: File[];
-    peerUid: string;
-    chatType: ChatType;
+    seq?: number;
+    files?: FileInput[];
+    peerUid?: string;
+    chatType?: ChatType;
 }
 
 export interface RemoteFlashTransferFileSetReq {
-    seq: number;
-    files: File[];
-    fileSetName: string;
-    coverPath: string;
-    expireSeconds: number;
-    uploadScene: number;
-    source: number;
-    requireLocalFileSetReady: boolean;
+    seq?: number;
+    files?: FileInput[];
+    fileSetName?: string;
+    coverPath?: string;
+    expireSeconds?: number;
+    uploadScene?: number;
+    source?: number;
+    requireLocalFileSetReady?: boolean;
 }
 
 export interface NodeIKernelRemoteFileActionListener {

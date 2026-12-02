@@ -10,15 +10,22 @@ export interface LastTofus {
     structBuf: Uint8Array;
 }
 
+export interface LastTofusInput {
+    busiID: Int64String;
+    busiUUID?: string;
+    deleteFlag?: number | null;
+    structBuf?: Uint8Array;
+}
+
 export interface RevealParam {
-    uid: string;
+    uid?: string;
     bid: Int64String;
-    uuid: string;
+    uuid?: string;
 }
 
 export interface RevealTofuAuthorityReq {
     uin: Int64String;
-    lastTofus: LastTofus[];
+    lastTofus?: LastTofusInput[];
 }
 
 export interface RevealTofuAuthorityRsp {
@@ -33,8 +40,8 @@ export declare class NodeIKernelLiteBusinessService {
     private constructor();
     addListener(kernelLiteBusinessListener: NodeIKernelLiteBusinessListener): Int64String;
     removeListener(listenerId: Int64String): void;
-    getLiteBusiness(uid: string, liteBusinessTypeSet: Set<LiteBusinessType>): Promise<{ result: number; errMsg: string }>;
-    clearLiteBusiness(liteBusiness: string, liteBusinessClearTypeSet: Set<LiteBusinessClearType>): Promise<{ result: number; errMsg: string }>;
+    getLiteBusiness(uid: string, liteBusinessTypeSet: Set<LiteBusinessType> | LiteBusinessType[]): Promise<{ result: number; errMsg: string }>;
+    clearLiteBusiness(liteBusiness: string, liteBusinessClearTypeSet: Set<LiteBusinessClearType> | LiteBusinessClearType[]): Promise<{ result: number; errMsg: string }>;
     getRevealTofuAuthority(revealTofuAuthorityReq: RevealTofuAuthorityReq): Promise<{ result: number; errMsg: string; rsp: RevealTofuAuthorityRsp | null }>;
     insertRevealSuc(revealParam: RevealParam): void;
     recentRevealExposure(revealParam: RevealParam): void;

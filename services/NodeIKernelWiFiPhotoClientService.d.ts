@@ -9,6 +9,11 @@ export interface CompleteRecord {
     photoId: string;
 }
 
+export interface CompleteRecordInput {
+    albumId?: string;
+    photoId?: string;
+}
+
 export interface PhotoInfoBatchInfo {
     detailInfo: PhotoIdFileName;
     localThumbPath: string | null;
@@ -18,6 +23,11 @@ export interface PhotoInfoBatchInfo {
 export interface UncompleteDownloadRecords {
     completeRecords: CompleteRecord[];
     uncompleteRecords: CompleteRecord[];
+}
+
+export interface UncompleteDownloadRecordsInput {
+    completeRecords?: CompleteRecordInput[];
+    uncompleteRecords?: CompleteRecordInput[];
 }
 
 export interface NodeIKernelWiFiPhotoClientListener {
@@ -31,7 +41,7 @@ export interface NodeIKernelWiFiPhotoClientListener {
     onDownloadSpeedUpdate(speed: Int64String): void;
     onThumbDownloadComplete(tags: string, id: number, deviceName: string, userData: string): void;
     onFileDownloadProgress(fileName: string, srvFileId: string, creationTime: Int64String, srvLastModifyTimestamp: Int64String): void;
-    onFileDownloadComplete(fileName: string, tags: string, fileType: number, filePath: string, fileDownload: string, photoIdFileName: PhotoIdFileName): void;
+    onFileDownloadComplete(fileName: string, tags: string, fileType: number, filePath: string, deviceName: string, photoIdFileName: PhotoIdFileName): void;
     onTimeoutCanceled(): void;
 }
 
@@ -46,7 +56,7 @@ export declare class NodeIKernelWiFiPhotoClientService {
     disconnect(fileBridgeConnectionType: FileBridgeConnectionType): void;
     getPeerNetworkStatus(): Promise<{ errCode: number; errorMsg: string; result: number }>;
     queryUncompleteDownloadRecords(): Promise<{ errCode: number; errorMsg: string; records: UncompleteDownloadRecords }>;
-    resumeUncompleteDownloadRecords(uncompleteDownloadRecords: UncompleteDownloadRecords): void;
+    resumeUncompleteDownloadRecords(uncompleteDownloadRecords: UncompleteDownloadRecordsInput): void;
     clearUncompleteDownloadRecords(): Promise<{ errCode: number; errorMsg: string }>;
     getAlbumList(): Promise<{ errCode: number; errorMsg: string; result: AlbumList[] }>;
     getAlbumFileSavePath(logicFileId: string): Promise<{ errCode: number; errorMsg: string; directory: string }>;

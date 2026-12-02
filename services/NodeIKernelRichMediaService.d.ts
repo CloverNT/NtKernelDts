@@ -3,7 +3,7 @@
 import type * as SharedModels from "../common/shared-models";
 import type { ChatType, SceneType, UrlFileDownloadType, VideoCodecFormatType, VideoRequestWay } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { CommonFileInfo, Contact, GroupFileCommonResult, GroupFileResult, MsgElement, Result, ScreenOcrInfo, SearchGroupFileResult, TopLeft, UploadTaskInfo } from "../common/shared-models";
+import type { CommonFileInfoInput, ContactInput, GroupFileCommonResult, GroupFileResult, MsgElementInput, Result, ScreenOcrInfo, SearchGroupFileResult, TopLeft, UploadTaskInfo } from "../common/shared-models";
 
 export interface Angle {
     valid: boolean;
@@ -12,8 +12,8 @@ export interface Angle {
 }
 
 export interface BatchGetGroupFilePublicInfoReq {
-    files: BatchGetGroupFilePublicInfoReq.File[];
-    scene: number;
+    files?: BatchGetGroupFilePublicInfoReq.File[];
+    scene?: number;
 }
 
 export interface BatchGetGroupFilePublicInfoRsp {
@@ -35,26 +35,26 @@ export interface DecodeAbility {
 }
 
 export interface DownloadFileParam {
-    fileId: string;
-    fileName: string;
+    fileId?: string;
+    fileName?: string;
     fileSize: Int64String;
     fileModelId: Int64String;
 }
 
 export interface DownloadRichMediaInVisitParam {
-    downloadType: number;
-    thumbSize: number;
+    downloadType?: number;
+    thumbSize?: number;
     msgId: Int64String;
     msgRandom: Int64String;
     msgSeq: Int64String;
     msgTime: Int64String;
-    chatType: ChatType;
-    senderUid: string;
-    peerUid: string;
-    guildId: string;
-    elem?: MsgElement | null;
+    chatType?: ChatType;
+    senderUid?: string;
+    peerUid?: string;
+    guildId?: string;
+    elem?: MsgElementInput | null;
     useHttps?: number | null;
-    triggerType: number;
+    triggerType?: number;
 }
 
 export interface FileFlash {
@@ -104,7 +104,7 @@ export interface FolderInfo {
 
 export interface GetGroupFileListReq {
     listReq: ListReq;
-    type: number;
+    type?: number;
 }
 
 export interface GetGroupFileListRsp {
@@ -114,13 +114,13 @@ export interface GetGroupFileListRsp {
 }
 
 export interface GetSafeStatusReqInfo {
-    requestType: number;
-    businessType: number;
-    appType: number;
-    sceneType: SceneType;
+    requestType?: number;
+    businessType?: number;
+    appType?: number;
+    sceneType?: SceneType;
     groupCode: Int64String;
     fileInfo: UploadTaskInfo.FileInfo;
-    fileUuid: string;
+    fileUuid?: string;
     ownerType?: number | null;
     groupFileBizType?: number | null;
 }
@@ -182,27 +182,27 @@ export interface ListItem {
 
 export interface ListReq {
     groupCode: Int64String;
-    appId: number;
-    strFolderId: string;
-    startTimestamp: MaxTimestamp;
-    fileCount: number;
-    maxTimestamp: MaxTimestamp;
-    allFileCount: number;
-    reqFrom: number;
-    sortBy: number;
-    filterCode: number;
+    appId?: number;
+    strFolderId?: string;
+    startTimestamp: MaxTimestampInput;
+    fileCount?: number;
+    maxTimestamp: MaxTimestampInput;
+    allFileCount?: number;
+    reqFrom?: number;
+    sortBy?: number;
+    filterCode?: number;
     uin: Int64String;
-    fieldFlag: number;
-    startIndex: number;
-    context: Uint8Array;
-    clientVersion: number;
-    whiteList: number;
-    sortOrder: number;
-    showOnlinedocFolder: number;
-    filterUinList: Int64String[];
-    thirdFileFeatureFlag: number;
-    filterFileType: number;
-    filterBusiId: number;
+    fieldFlag?: number;
+    startIndex?: number;
+    context?: Uint8Array;
+    clientVersion?: number;
+    whiteList?: number;
+    sortOrder?: number;
+    showOnlinedocFolder?: number;
+    filterUinList?: Int64String[];
+    thirdFileFeatureFlag?: number;
+    filterFileType?: number;
+    filterBusiId?: number;
 }
 
 export interface ListRsp {
@@ -242,6 +242,11 @@ export interface MaxTimestamp {
     strFileId: string;
 }
 
+export interface MaxTimestampInput {
+    uploadTime?: number;
+    strFileId?: string;
+}
+
 export interface MoveGroupFileResult {
     result: GroupFileCommonResult;
     successFileIdList: string[];
@@ -256,23 +261,23 @@ export interface OnlineVideoElemStatusParam {
     msgId: Int64String;
     elemId: Int64String;
     modelId: Int64String;
-    peerUid: string;
-    chatType: ChatType;
-    status: number;
-    path: string;
+    peerUid?: string;
+    chatType?: ChatType;
+    status?: number;
+    path?: string;
 }
 
 export interface OnlyUploadFileParam {
-    fileName: string;
-    filePath: string;
+    fileName?: string;
+    filePath?: string;
     fileModelId: Int64String;
 }
 
 export interface PicDownloadSizeReq {
     chatType: ChatType;
-    peerUid: string;
-    picSize: number;
-    isGif: boolean;
+    peerUid?: string;
+    picSize?: number;
+    isGif?: boolean;
 }
 
 export interface PicDownloadSizeRsp {
@@ -295,27 +300,27 @@ export interface PublicInfo {
 
 export interface QueryGroupListParams {
     folderId?: string | null;
-    sortType: number;
-    fileCount: number;
-    startIndex: number;
-    sortOrder: number;
-    showOnlinedocFolder: number;
+    sortType?: number;
+    fileCount?: number;
+    startIndex?: number;
+    sortOrder?: number;
+    showOnlinedocFolder?: number;
 }
 
 export interface RMBeaconReportInfo {
-    eventCode: string;
-    bizType: number;
-    isSuc: boolean;
-    isRealTime: boolean;
-    reportInfos: Map<string, string>[];
-    storeID: number;
-    transType: number;
-    md5HexStr: string;
+    eventCode?: string;
+    bizType?: number;
+    isSuc?: boolean;
+    isRealTime?: boolean;
+    reportInfos?: Map<string, string>[];
+    storeID?: number;
+    transType?: number;
+    md5HexStr?: string;
 }
 
 export interface RMReqExParams {
-    downSourceType: number;
-    triggerType: number;
+    downSourceType?: number;
+    triggerType?: number;
 }
 
 export interface RenameGroupFileResult {
@@ -329,19 +334,19 @@ export interface ResultWithGroupItem {
 }
 
 export interface RichDownLoadReq {
-    downloadType: number;
-    thumbSize: number;
+    downloadType?: number;
+    thumbSize?: number;
     msgId: Int64String;
     msgRandom: Int64String;
     msgSeq: Int64String;
     msgTime: Int64String;
-    chatType: ChatType;
-    senderUid: string;
-    peerUid: string;
-    guildId: string;
-    elem?: MsgElement | null;
+    chatType?: ChatType;
+    senderUid?: string;
+    peerUid?: string;
+    guildId?: string;
+    elem?: MsgElementInput | null;
     useHttps?: number | null;
-    triggerType: number;
+    triggerType?: number;
 }
 
 export interface RichMediaCodecInfo {
@@ -356,11 +361,11 @@ export interface RspInfo {
 }
 
 export interface SearchGroupFileParams {
-    groupIds: Int64String[];
-    groupNames: string[];
-    sortType: number;
-    context: string;
-    count: number;
+    groupIds?: Int64String[];
+    groupNames?: string[];
+    sortType?: number;
+    context?: string;
+    count?: number;
 }
 
 export interface SrcMsgInfo {
@@ -384,11 +389,11 @@ export interface TransGroupFileResult {
 }
 
 export interface UploadRmFileWithoutMsgParam {
-    transferId: number;
-    bizType: number;
-    filePath: string;
-    peerUid: string;
-    useNTV2: boolean;
+    transferId?: number;
+    bizType?: number;
+    filePath?: string;
+    peerUid?: string;
+    useNTV2?: boolean;
 }
 
 export interface UrlResult {
@@ -406,13 +411,13 @@ export interface V4IpUrl {
 
 export interface ViewCountReq {
     groupCode: Int64String;
-    fileId: string;
-    scene: number;
+    fileId?: string;
+    scene?: number;
 }
 
 export namespace BatchGetGroupFilePublicInfoReq {
     export interface File {
-        fileId: string;
+        fileId?: string;
         groupCode: Int64String;
     }
 
@@ -447,25 +452,25 @@ export namespace Infos {
 
 export declare class NodeIKernelRichMediaService {
     private constructor();
-    getVideoPlayUrl(contact: Contact, msgId: Int64String, elementId: Int64String, videoCodecFormatType: VideoCodecFormatType, videoRequestWay: VideoRequestWay): Promise<{ result: number; errMsg: string; urlResult: UrlResult }>;
-    getVideoPlayUrlV2(contact: Contact, msgId: Int64String, elementId: Int64String, videoCodecFormatType: VideoCodecFormatType, rmReqExParams: RMReqExParams | null): Promise<{ result: number; errMsg: string; urlResult: UrlResult }>;
+    getVideoPlayUrl(contact: ContactInput, msgId: Int64String, elementId: Int64String, videoCodecFormatType: VideoCodecFormatType, videoRequestWay: VideoRequestWay): Promise<{ result: number; errMsg: string; urlResult: UrlResult }>;
+    getVideoPlayUrlV2(contact: ContactInput, msgId: Int64String, elementId: Int64String, videoCodecFormatType: VideoCodecFormatType, rmReqExParams: RMReqExParams | null): Promise<{ result: number; errMsg: string; urlResult: UrlResult }>;
     getRichMediaFileDir(downloadType: number, useHttps: number, needCreate: boolean): string;
     getVideoPlayUrlInVisit(richDownLoadReq: RichDownLoadReq | null): Promise<{ result: number; errMsg: string; urlResult: UrlResult }>;
     static isFileExpired(bizType: number): boolean;
     downloadRichMediaInVisit(downloadRichMediaInVisitParam: DownloadRichMediaInVisitParam | null): void;
-    downloadFileForModelId(contact: Contact, fileModelId: Int64String[], filePath: string): Promise<{ result: number; errMsg: string; success_size: number; fail_size: number }>;
-    downloadFileForFileUuid(contact: Contact, fileUuid: string, downloadFileParamList: DownloadFileParam[]): void;
+    downloadFileForModelId(contact: ContactInput, fileModelId: Int64String[], filePath: string): Promise<{ result: number; errMsg: string; success_size: number; fail_size: number }>;
+    downloadFileForFileUuid(contact: ContactInput, fileUuid: string, downloadFileParamList: DownloadFileParam[]): void;
     downloadFileByUrlList(urlList: number, filePathList: string[]): Promise<{ result: number; errMsg: string; return_list: Int64String[] }>;
     downloadFileByUrl(urlFileDownloadType: UrlFileDownloadType, url: string, file: boolean): Promise<{ result: number; errMsg: string; taskId: Int64String; hit_filepath: string }>;
-    downloadFileForFileInfo(commonFileInfoList: CommonFileInfo[], fileName: string): void;
-    downloadFile(commonFileInfo: CommonFileInfo | null, fileDownType: number, thumbSize: number, filePath: string): void;
+    downloadFileForFileInfo(commonFileInfoList: CommonFileInfoInput[], fileName: string): void;
+    downloadFile(commonFileInfo: CommonFileInfoInput | null, fileDownType: number, thumbSize: number, filePath: string): void;
     getSafeStatus(getSafeStatusReqInfo: GetSafeStatusReqInfo | null): Promise<{ result: number; errMsg: string; rspInfo: RspInfo }>;
     createGroupFolder(groupCode: Int64String, folderName: string): Promise<{ result: number; errMsg: string; resultWithGroupItem: ResultWithGroupItem }>;
     downloadGroupFolder(groupId: Int64String, folderId: string, folderName: string): Promise<{ result: number; errMsg: string }>;
     renameGroupFolder(groupId: Int64String, folderId: string, folderName: string): Promise<{ result: number; errMsg: string; resultWithGroupItem: ResultWithGroupItem }>;
     deleteGroupFolder(groupCode: Int64String, folderId: string): Promise<{ result: number; errMsg: string; groupFileCommonResult: GroupFileCommonResult }>;
-    deleteTransferInfo(contact: Contact, fileModelId: Int64String[]): Promise<{ result: number; errMsg: string; failList: Int64String[] }>;
-    cancelTransferTask(contact: Contact, fileModelId: Int64String[], transferStatusType: number[]): Promise<{ result: number; errMsg: string; failList: Int64String[] }>;
+    deleteTransferInfo(contact: ContactInput, fileModelId: Int64String[]): Promise<{ result: number; errMsg: string; failList: Int64String[] }>;
+    cancelTransferTask(contact: ContactInput, fileModelId: Int64String[], transferStatusType: number[]): Promise<{ result: number; errMsg: string; failList: Int64String[] }>;
     cancelUrlDownload(expireTimeList: Int64String[]): void;
     updateOnlineVideoElemStatus(onlineVideoElemStatusParam: OnlineVideoElemStatusParam): void;
     getGroupSpace(groupCode: Int64String): Promise<{ result: number; errMsg: string; groupSpaceResult: GroupSpaceResult }>;
@@ -486,8 +491,8 @@ export declare class NodeIKernelRichMediaService {
     searchGroupFile(groupName: string[], searchGroupFileParams: SearchGroupFileParams): Promise<{ result: number; errMsg: string }>;
     searchMoreGroupFile(id: number): void;
     cancelSearcheGroupFile(bizType: number, modifyTime: number, clientWording: string): void;
-    onlyDownloadFile(contact: Contact, fileUuid: string, downloadFileParamList: DownloadFileParam[]): void;
-    onlyUploadFile(contact: Contact, onlyUploadFileParamList: OnlyUploadFileParam[]): void;
+    onlyDownloadFile(contact: ContactInput, fileUuid: string, downloadFileParamList: DownloadFileParam[]): void;
+    onlyUploadFile(contact: ContactInput, onlyUploadFileParamList: OnlyUploadFileParam[]): void;
     static isExtraLargePic(expireTime: Int64String, uin: Int64String, id: Int64String): boolean;
     uploadRMFileWithoutMsg(uploadRmFileWithoutMsgParam: UploadRmFileWithoutMsgParam): void;
     getRichMediaCodecInfo(fileBizeType: number): RichMediaCodecInfo;

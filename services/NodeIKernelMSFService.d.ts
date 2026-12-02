@@ -2,7 +2,7 @@
 
 import type { MsfStatus } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { Config } from "../common/shared-models";
+import type { ConfigInput } from "../common/shared-models";
 
 export interface ProxyData {
     userName: string;
@@ -14,6 +14,16 @@ export interface ProxyData {
     isSocket: boolean;
 }
 
+export interface ProxyDataInput {
+    userName?: string;
+    userPwd?: string;
+    address?: string;
+    port?: number;
+    proxyType?: number;
+    domain?: string;
+    isSocket?: boolean;
+}
+
 export declare class NodeIKernelMSFService {
     private constructor();
     online(): boolean;
@@ -22,9 +32,9 @@ export declare class NodeIKernelMSFService {
     getMsfStatus(): MsfStatus;
     getNetworkProxy(): Promise<{ error: number; result: ProxyData }>;
     getBrowserAndSetLocalProxy(flag: boolean): Promise<{ error: number; result: ProxyData }>;
-    setNetworkProxy(proxyData: ProxyData): Promise<{ result: number; errMsg: string }>;
+    setNetworkProxy(proxyData: ProxyDataInput): Promise<{ result: number; errMsg: string }>;
     setNetworkProxySaveDir(address: string): void;
     testNetworkProxyConnection(): Promise<{ result: number; errMsg: string }>;
-    sendMsfRequest(requestId: string, cmd: string, buffer: Uint8Array, config: Config): void;
+    sendMsfRequest(requestId: string, cmd: string, buffer: Uint8Array, config: ConfigInput): void;
     onMsfPushForTesting(cmd: string, buffer: Uint8Array): void;
 }

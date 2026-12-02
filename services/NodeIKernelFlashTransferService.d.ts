@@ -2,7 +2,7 @@
 
 import type { ChatType, DownloadSceneType, FileDownloadStatus, FileSetDownloadStatus, FileSetStatus, FileSetUploadStatus, FileUploadStatus, FlashTransferPauseReason, FlashTransferPauseTaskType, FlashTransferPrivacyInfoType, FlashTransferSceneType, SceneType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { AutoReplyText, Cover, SupportSize } from "../common/shared-models";
+import type { AutoReplyText, AutoReplyTextInput, Cover, CoverInput, SupportSizeInput } from "../common/shared-models";
 
 export interface AiClusteringStatus {
     firstClusteringList: NTFirstClusteringInfo[];
@@ -25,11 +25,34 @@ export interface AlbumFilePath {
     tmpCopyPath: string;
 }
 
+export interface AlbumFilePathInput {
+    fileSetId?: string;
+    logicFileId?: string;
+    fileName?: string;
+    originFileName?: string;
+    fileId?: string;
+    fileSize: Int64String;
+    fileType?: number;
+    mediaType?: number;
+    originMediaType?: number;
+    mediaWidth?: number;
+    mediaHeight?: number;
+    hasPrivacyInfo?: boolean;
+    tmpCopyPath?: string;
+}
+
 export interface AlbumStorageCheckInfo {
     fileId: string;
     fileLocalAlbumIdentifier: string;
     albumStorageCheckResult: boolean;
     isFromCheckUpload: boolean;
+}
+
+export interface AlbumStorageCheckInfoInput {
+    fileId?: string;
+    fileLocalAlbumIdentifier?: string;
+    albumStorageCheckResult?: boolean;
+    isFromCheckUpload?: boolean;
 }
 
 export interface AlbumStorageInfo {
@@ -39,10 +62,23 @@ export interface AlbumStorageInfo {
     timeCost: number;
 }
 
+export interface AlbumStorageInfoInput {
+    status?: number;
+    localIdentifier?: string;
+    errorCode?: number;
+    timeCost?: number;
+}
+
 export interface Announcement {
     announcementSegments: AnnouncementSegment[];
     modifyTime: Int64String;
     avatarUrl: string;
+}
+
+export interface AnnouncementInput {
+    announcementSegments?: AnnouncementSegmentInput[];
+    modifyTime: Int64String;
+    avatarUrl?: string;
 }
 
 export interface AnnouncementSegment {
@@ -51,24 +87,30 @@ export interface AnnouncementSegment {
     mention?: Mention | null;
 }
 
+export interface AnnouncementSegmentInput {
+    type?: number;
+    text?: AutoReplyTextInput | null;
+    mention?: MentionInput | null;
+}
+
 export interface AppendFolderReq {
-    fileSetId: string;
+    fileSetId?: string;
     parentId?: string | null;
-    uploadSceneType: number;
-    isNeedDelDeviceInfo: boolean;
-    isNeedDelLocation: boolean;
-    excludePaths: string[];
+    uploadSceneType?: number;
+    isNeedDelDeviceInfo?: boolean;
+    isNeedDelLocation?: boolean;
+    excludePaths?: string[];
     pathsWithPrivacyInfo?: PathsWithPrivacyInfo[] | null;
-    detectPrivacyInfoResult?: DetectPrivacyInfoResult | null;
+    detectPrivacyInfoResult?: DetectPrivacyInfoResultInput | null;
     hybridFileInfos?: HybridFileInfos[] | null;
 }
 
 export interface BatchRemoveFileReq {
-    seq: number;
-    fileSetId: string;
-    fileList: File[];
-    removeReason: number;
-    deleteAllUploadFailedFiles: boolean;
+    seq?: number;
+    fileSetId?: string;
+    fileList?: FileInput[];
+    removeReason?: number;
+    deleteAllUploadFailedFiles?: boolean;
 }
 
 export interface BatchRemoveFileRsp {
@@ -79,10 +121,10 @@ export interface BatchRemoveFileRsp {
 }
 
 export interface BatchRemoveUserFileSetHistoryReq {
-    seq: number;
-    fileSetIdList: string[];
-    cancelOnDeleteUserRecords: boolean;
-    cancelFileSetIdList: string[];
+    seq?: number;
+    fileSetIdList?: string[];
+    cancelOnDeleteUserRecords?: boolean;
+    cancelFileSetIdList?: string[];
 }
 
 export interface BatchRemoveUserFileSetHistoryRsp {
@@ -92,14 +134,14 @@ export interface BatchRemoveUserFileSetHistoryRsp {
 }
 
 export interface BatchSelectReq {
-    seq: number;
-    fileSetId: string;
-    mode: number;
-    parentId: string;
-    fileIds: string[];
-    zipFileId: string;
-    clusteringId: string;
-    ancestorIds: string[];
+    seq?: number;
+    fileSetId?: string;
+    mode?: number;
+    parentId?: string;
+    fileIds?: string[];
+    zipFileId?: string;
+    clusteringId?: string;
+    ancestorIds?: string[];
 }
 
 export interface BatchSelectRsp {
@@ -119,10 +161,15 @@ export interface C2cOption {
     senderUid: string;
 }
 
+export interface C2cOptionInput {
+    senderUin: Int64String;
+    senderUid?: string;
+}
+
 export interface CancelPollFilesTransferProgressParam {
-    seq: number;
-    fileSetId: string;
-    svrFileIds: string[];
+    seq?: number;
+    fileSetId?: string;
+    svrFileIds?: string[];
 }
 
 export interface CategoryInfos {
@@ -132,8 +179,8 @@ export interface CategoryInfos {
 }
 
 export interface CheckDeviceStatusReq {
-    seq: number;
-    isDownload: boolean;
+    seq?: number;
+    isDownload?: boolean;
     totalDownloadSize: Int64String;
     totalUploadSize: Int64String;
 }
@@ -178,9 +225,20 @@ export interface CollectOption {
     cid: string;
 }
 
+export interface CollectOptionInput {
+    cid?: string;
+}
+
 export interface CompressFileFolderInfo {
     downloadStatus: number;
     saveFileDirPath: string;
+    totalFileCount: Int64String;
+    totalFileSize: Int64String;
+}
+
+export interface CompressFileFolderInfoInput {
+    downloadStatus?: number;
+    saveFileDirPath?: string;
     totalFileCount: Int64String;
     totalFileSize: Int64String;
 }
@@ -191,29 +249,29 @@ export interface ConditionalFilterOptions {
 }
 
 export interface CoverOriginalInfos {
-    path: string;
-    thumbnailPath: string;
+    path?: string;
+    thumbnailPath?: string;
 }
 
 export interface CreateFlashTransferParam {
-    scene: number;
-    name: string;
-    uploaders: Uploader[];
-    permission: Permission;
-    coverPath: string;
-    coverOriginalInfos: CoverOriginalInfos[];
-    paths: string[];
-    albumFilePathList: AlbumFilePath[];
-    excludePaths: string[];
-    expireLeftTime: number;
-    validitySeconds: number;
-    uploadSceneType: number;
-    isNeedDelDeviceInfo: boolean;
-    isNeedDelLocation: boolean;
+    scene?: number;
+    name?: string;
+    uploaders?: UploaderInput[];
+    permission: PermissionInput;
+    coverPath?: string;
+    coverOriginalInfos?: CoverOriginalInfos[];
+    paths?: string[];
+    albumFilePathList?: AlbumFilePathInput[];
+    excludePaths?: string[];
+    expireLeftTime?: number;
+    validitySeconds?: number;
+    uploadSceneType?: number;
+    isNeedDelDeviceInfo?: boolean;
+    isNeedDelLocation?: boolean;
     pathsWithPrivacyInfo?: PathsWithPrivacyInfo[] | null;
-    detectPrivacyInfoResult?: DetectPrivacyInfoResult | null;
+    detectPrivacyInfoResult?: DetectPrivacyInfoResultInput | null;
     hybridFileInfos?: HybridFileInfos[] | null;
-    announcement: Announcement;
+    announcement: AnnouncementInput;
 }
 
 export interface CreateFlashTransferResult {
@@ -225,30 +283,30 @@ export interface CreateFlashTransferResult {
 }
 
 export interface CreateMergeShareParam {
-    fileSetId: string;
-    shareFiles: File[];
+    fileSetId?: string;
+    shareFiles?: FileInput[];
     createSetParam?: CreateSetParam | null;
 }
 
 export interface CreateSetParam {
-    scene: number;
-    name: string;
-    uploaders: Uploader[];
-    permission: Permission;
-    coverPath: string;
-    coverOriginalInfos: CoverOriginalInfos[];
-    paths: string[];
-    albumFilePathList: AlbumFilePath[];
-    excludePaths: string[];
-    expireLeftTime: number;
-    validitySeconds: number;
-    uploadSceneType: number;
-    isNeedDelDeviceInfo: boolean;
-    isNeedDelLocation: boolean;
+    scene?: number;
+    name?: string;
+    uploaders?: UploaderInput[];
+    permission: PermissionInput;
+    coverPath?: string;
+    coverOriginalInfos?: CoverOriginalInfos[];
+    paths?: string[];
+    albumFilePathList?: AlbumFilePathInput[];
+    excludePaths?: string[];
+    expireLeftTime?: number;
+    validitySeconds?: number;
+    uploadSceneType?: number;
+    isNeedDelDeviceInfo?: boolean;
+    isNeedDelLocation?: boolean;
     pathsWithPrivacyInfo?: PathsWithPrivacyInfo[] | null;
-    detectPrivacyInfoResult?: DetectPrivacyInfoResult | null;
+    detectPrivacyInfoResult?: DetectPrivacyInfoResultInput | null;
     hybridFileInfos?: HybridFileInfos[] | null;
-    announcement: Announcement;
+    announcement: AnnouncementInput;
 }
 
 export interface DeletedFile {
@@ -267,6 +325,11 @@ export interface DetectPrivacyInfoResult {
     allDetectResults: Map<FlashTransferPrivacyInfoType, boolean>;
 }
 
+export interface DetectPrivacyInfoResultInput {
+    exists?: boolean;
+    allDetectResults: Map<FlashTransferPrivacyInfoType, boolean>;
+}
+
 export interface DownloadCntStatisticsChangeInfo {
     fileSetId: string;
     parentId: string;
@@ -277,7 +340,7 @@ export interface DownloadCntStatisticsChangeInfo {
 export interface DownloadSessionParam {
     senderUin: Int64String;
     peerUin: Int64String;
-    chatType: ChatType;
+    chatType?: ChatType;
     msgId: Int64String;
 }
 
@@ -353,6 +416,61 @@ export interface File {
     uploadAlbumFileInfo: UploadAlbumFileInfo;
 }
 
+export interface FileInput {
+    fileSetId?: string;
+    cliFileId?: string;
+    compressedFileFolderId?: string;
+    archiveIndex?: number;
+    indexPath?: string;
+    isDir?: boolean;
+    parentId?: string;
+    depth?: number;
+    cliFileIndex?: number;
+    fileType?: number;
+    name?: string;
+    namePinyin?: string;
+    isCover?: boolean;
+    isCoverOriginal?: boolean;
+    fileSize: Int64String;
+    fileCount?: number;
+    thumbnail: CoverInput;
+    physical: FilePhysicalInput;
+    srvFileId?: string;
+    srvParentFileId?: string;
+    svrLastUpdateTimestamp: Int64String;
+    svrCreateTimestamp: Int64String;
+    downloadInfo: File.DownloadInfoInput;
+    saveFilePath?: string;
+    search_relative_path?: string;
+    disk_relative_path?: string;
+    uploadInfo: File.UploadInfoInput;
+    status?: number;
+    uploadStatus?: FileUploadStatus;
+    downloadStatus?: FileDownloadStatus;
+    folderUploadInfo: FolderUploadInfoInput;
+    folderDownloadInfo: FolderDownloadInfoInput;
+    sha1?: string;
+    md5?: string;
+    bookmark?: string;
+    compressFileFolderInfo: CompressFileFolderInfoInput;
+    uploadPauseReason?: number;
+    downloadPauseReason?: number;
+    filePhysicalSize: Int64String;
+    thumbnail_sha1?: string | null;
+    thumbnail_size?: Int64String | null;
+    needAlbumStorage?: boolean;
+    albumStorageInfo: AlbumStorageInfoInput;
+    downloadSaveDirectoryVersion?: string;
+    isCloudFile?: boolean;
+    cloudFileInfo: File.CloudFileInfoInput;
+    taskId?: string;
+    isLocalCreate?: boolean;
+    folderLastAppendTime: Int64String;
+    folderLocalReadTimestamp: Int64String;
+    folderHasUpdate?: boolean;
+    uploadAlbumFileInfo: UploadAlbumFileInfoInput;
+}
+
 export interface FileDownloadOptionParams {
     isCheckNeedAlbumStorage?: boolean | null;
 }
@@ -389,6 +507,18 @@ export interface FilePhysical {
     height: number;
     time: number;
     localPathForNoPrivacyInfo: string;
+}
+
+export interface FilePhysicalInput {
+    id?: string;
+    url?: string;
+    status?: number;
+    processing?: string;
+    localPath?: string;
+    width?: number;
+    height?: number;
+    time?: number;
+    localPathForNoPrivacyInfo?: string;
 }
 
 export interface FileProgress {
@@ -543,18 +673,18 @@ export interface FileSetUploadProgressChangedInfo {
 }
 
 export interface Filter {
-    expireStatus: number;
-    downloadStatus: number;
+    expireStatus?: number;
+    downloadStatus?: number;
 }
 
 export interface FilterCondition {
-    fileCategory: number;
-    filterType: number;
+    fileCategory?: number;
+    filterType?: number;
 }
 
 export interface FlashTransferGetFileThumbnailURLReq {
-    fileSetId: string;
-    getUrlReqList: GetUrlReq[];
+    fileSetId?: string;
+    getUrlReqList?: GetUrlReq[];
 }
 
 export interface FlashTransferGetFileThumbnailURLRsp {
@@ -563,11 +693,11 @@ export interface FlashTransferGetFileThumbnailURLRsp {
 }
 
 export interface FlashTransferGetLongTermFileSetListReq {
-    seq: number;
-    paginationInfo: Uint8Array;
-    limit: number;
-    sortField: number;
-    sortOrder: number;
+    seq?: number;
+    paginationInfo?: Uint8Array;
+    limit?: number;
+    sortField?: number;
+    sortOrder?: number;
 }
 
 export interface FlashTransferGetLongTermFileSetListRsp {
@@ -580,7 +710,7 @@ export interface FlashTransferGetLongTermFileSetListRsp {
 }
 
 export interface FlashTransferGetLongTermQuotaReq {
-    seq: number;
+    seq?: number;
 }
 
 export interface FlashTransferGetLongTermQuotaRsp {
@@ -597,10 +727,15 @@ export interface FlashTransferOption {
     fileId: string;
 }
 
+export interface FlashTransferOptionInput {
+    fileSetId?: string;
+    fileId?: string;
+}
+
 export interface FlashTransferRenewFileSetReq {
-    seq: number;
-    fileSetId: string;
-    validitySeconds: number;
+    seq?: number;
+    fileSetId?: string;
+    validitySeconds?: number;
 }
 
 export interface FlashTransferRenewFileSetRsp {
@@ -632,8 +767,8 @@ export interface FlashTransferRsp {
 }
 
 export interface FlashTransferSendMsgReq {
-    targets: Target[];
-    fileSetId: string;
+    targets?: TargetInput[];
+    fileSetId?: string;
 }
 
 export interface FlashTransferSendMsgRsp {
@@ -654,21 +789,41 @@ export interface FolderDownloadInfo {
     curLevelUnDownloadedFileCount: number;
 }
 
+export interface FolderDownloadInfoInput {
+    totalDownloadedFileSize: Int64String;
+    totalFileSize: Int64String;
+    totalDownloadFileCount?: number;
+    successCount?: number;
+    failedCount?: number;
+    pausedCount?: number;
+    cancelCount?: number;
+    downloadingCount?: number;
+    partialDownloadCount?: number;
+    curLevelDownloadedFileCount?: number;
+    curLevelUnDownloadedFileCount?: number;
+}
+
 export interface FolderUploadInfo {
     totalUploadedFileSize: Int64String;
     successCount: number;
     failedCount: number;
 }
 
+export interface FolderUploadInfoInput {
+    totalUploadedFileSize: Int64String;
+    successCount?: number;
+    failedCount?: number;
+}
+
 export interface GetCompressedFileFolderReq {
-    seq: number;
-    fileSetId: string;
-    cliFileId: string;
-    srvFileId: string;
-    reqInfos: ReqInfos[];
-    sceneType: SceneType;
-    isUseCache: boolean;
-    isUseLocal: boolean;
+    seq?: number;
+    fileSetId?: string;
+    cliFileId?: string;
+    srvFileId?: string;
+    reqInfos?: ReqInfos[];
+    sceneType?: SceneType;
+    isUseCache?: boolean;
+    isUseLocal?: boolean;
 }
 
 export interface GetCompressedFileFolderRsp {
@@ -684,16 +839,16 @@ export interface GetCompressedFileFolderRsp {
 }
 
 export interface GetDeletedFileListReq {
-    fileSetId: string;
-    paginationToken: Uint8Array;
-    limit: number;
-    sceneType: SceneType;
-    parentId: string;
+    fileSetId?: string;
+    paginationToken?: Uint8Array;
+    limit?: number;
+    sceneType?: SceneType;
+    parentId?: string;
 }
 
 export interface GetDownloadedFileCountReq {
-    seq: number;
-    fileSetId: string;
+    seq?: number;
+    fileSetId?: string;
     reqInfo: ReqInfo;
 }
 
@@ -705,21 +860,21 @@ export interface GetDownloadedFileCountRsp {
 }
 
 export interface GetFailedFileListReq {
-    seq: number;
-    fileSetId: string;
-    type: number;
-    paginationToken: Uint8Array;
-    count: number;
-    sceneType: SceneType;
+    seq?: number;
+    fileSetId?: string;
+    type?: number;
+    paginationToken?: Uint8Array;
+    count?: number;
+    sceneType?: SceneType;
 }
 
 export interface GetFileCategoryReq {
-    seq: number;
-    fileSetId: string;
-    parentId: string;
-    parentIndexPath: string;
-    filterType: number;
-    sceneType: SceneType;
+    seq?: number;
+    fileSetId?: string;
+    parentId?: string;
+    parentIndexPath?: string;
+    filterType?: number;
+    sceneType?: SceneType;
 }
 
 export interface GetFileCategoryRsp {
@@ -730,11 +885,11 @@ export interface GetFileCategoryRsp {
 }
 
 export interface GetFileListReq {
-    seq: number;
-    fileSetId: string;
-    reqInfos: ReqInfo[];
-    sceneType: SceneType;
-    isUseCache: boolean;
+    seq?: number;
+    fileSetId?: string;
+    reqInfos?: ReqInfo[];
+    sceneType?: SceneType;
+    isUseCache?: boolean;
 }
 
 export interface GetFileListRsp {
@@ -745,10 +900,10 @@ export interface GetFileListRsp {
 }
 
 export interface GetFileMetasReq {
-    seq: number;
-    fileSetId: string;
-    fileIds: string[];
-    sceneType: SceneType;
+    seq?: number;
+    fileSetId?: string;
+    fileIds?: string[];
+    sceneType?: SceneType;
 }
 
 export interface GetFileMetasRsp {
@@ -759,8 +914,8 @@ export interface GetFileMetasRsp {
 }
 
 export interface GetFileSetListCountReq {
-    seq: boolean;
-    needReceivedCount: boolean;
+    seq?: boolean;
+    needReceivedCount?: boolean;
 }
 
 export interface GetFileSetListCountRsp {
@@ -772,11 +927,11 @@ export interface GetFileSetListCountRsp {
 }
 
 export interface GetFileSetListReq {
-    seq: number;
-    listType: number;
-    paginationInfo: Uint8Array;
-    limit: number;
-    isUseCache: boolean;
+    seq?: number;
+    listType?: number;
+    paginationInfo?: Uint8Array;
+    limit?: number;
+    isUseCache?: boolean;
     filter?: Filter | null;
     orderField?: number | null;
     sortOrder?: number | null;
@@ -796,19 +951,19 @@ export interface GetFileSetListRsp {
 }
 
 export interface GetFileSetReq {
-    seq: number;
-    fileSetId: string;
-    sceneType: SceneType;
-    isUseCache: boolean;
-    isNoReqSvr: boolean;
-    forceNoReqSvrWhenLocalNoFound: boolean;
+    seq?: number;
+    fileSetId?: string;
+    sceneType?: SceneType;
+    isUseCache?: boolean;
+    isNoReqSvr?: boolean;
+    forceNoReqSvrWhenLocalNoFound?: boolean;
 }
 
 export interface GetFilesTransferProgressReq {
-    seq: number;
-    fileSetId: string;
-    svrFileIds: string[];
-    sceneType: SceneType;
+    seq?: number;
+    fileSetId?: string;
+    svrFileIds?: string[];
+    sceneType?: SceneType;
     sinceTimestamp: Int64String;
 }
 
@@ -822,10 +977,10 @@ export interface GetFilesTransferProgressRsp {
 }
 
 export interface GetLocalFileListByStatusesReq {
-    fileSetId: string;
-    parentId: string;
-    indexPath: string;
-    filterType: number;
+    fileSetId?: string;
+    parentId?: string;
+    indexPath?: string;
+    filterType?: number;
 }
 
 export interface GetLocalFileListByStatusesRsp {
@@ -845,8 +1000,8 @@ export interface GetLocalFileListRsp {
 }
 
 export interface GetUrlReq {
-    fileThumbnailId: string;
-    fileId: string;
+    fileThumbnailId?: string;
+    fileId?: string;
 }
 
 export interface GetUrlRsp {
@@ -860,8 +1015,13 @@ export interface GroupOption {
     groupCode: Int64String;
 }
 
+export interface GroupOptionInput {
+    groupFileBusId?: number;
+    groupCode: Int64String;
+}
+
 export interface HybridFileInfos {
-    isCloudFile: boolean;
+    isCloudFile?: boolean;
     localFileInfo: LocalFileInfo;
     cloudFileInfo: HybridFileInfos.CloudFileInfo;
 }
@@ -872,10 +1032,10 @@ export interface JumpLink {
 }
 
 export interface ListRecentOpRecordsReq {
-    fileSetId: string;
-    pageSize: number;
-    pageToken: Uint8Array;
-    opType: number;
+    fileSetId?: string;
+    pageSize?: number;
+    pageToken?: Uint8Array;
+    opType?: number;
     startTime: Int64String;
     endTime: Int64String;
 }
@@ -887,19 +1047,19 @@ export interface ListRecentOpRecordsRsp {
 }
 
 export interface LocalFileInfo {
-    path: string;
-    aliasName: string;
+    path?: string;
+    aliasName?: string;
 }
 
 export interface MediaClusteringDetailReq {
-    seq: number;
-    fileSetId: string;
-    type: number;
-    clusteringId: string;
-    filterType: number;
-    paginationInfo: Uint8Array;
-    count: number;
-    sceneType: SceneType;
+    seq?: number;
+    fileSetId?: string;
+    type?: number;
+    clusteringId?: string;
+    filterType?: number;
+    paginationInfo?: Uint8Array;
+    count?: number;
+    sceneType?: SceneType;
 }
 
 export interface Mention {
@@ -909,6 +1069,15 @@ export interface Mention {
     auth: string;
     avatarUrl: string;
     uid: string;
+}
+
+export interface MentionInput {
+    type?: number;
+    id?: string;
+    name?: string;
+    auth?: string;
+    avatarUrl?: string;
+    uid?: string;
 }
 
 export interface NTAppendFolderRsp {
@@ -939,12 +1108,12 @@ export interface NTMediaClusteringDetailRsp {
 }
 
 export interface NTMediaClusteringListReq {
-    seq: number;
-    fileSetId: string;
-    type: number;
-    count: number;
-    faceAvatarResize: SupportSize;
-    sceneType: SceneType;
+    seq?: number;
+    fileSetId?: string;
+    type?: number;
+    count?: number;
+    faceAvatarResize: SupportSizeInput;
+    sceneType?: SceneType;
 }
 
 export interface OperatorInfo {
@@ -953,17 +1122,21 @@ export interface OperatorInfo {
 }
 
 export interface PathsWithPrivacyInfo {
-    path: string;
-    isRemoved: boolean;
-    errCode: number;
+    path?: string;
+    isRemoved?: boolean;
+    errCode?: number;
     timeCost: Int64String;
-    isNeedDelPrivacyInfo: boolean;
-    isNeedServerDelPrivacyInfo: boolean;
-    aliasName: string;
+    isNeedDelPrivacyInfo?: boolean;
+    isNeedServerDelPrivacyInfo?: boolean;
+    aliasName?: string;
 }
 
 export interface Permission {
     code: number;
+}
+
+export interface PermissionInput {
+    code?: number;
 }
 
 export interface PollControl {
@@ -972,10 +1145,10 @@ export interface PollControl {
 }
 
 export interface PollFilesTransferProgressParam {
-    seq: number;
-    fileSetId: string;
-    svrFileIds: string[];
-    sceneType: SceneType;
+    seq?: number;
+    fileSetId?: string;
+    svrFileIds?: string[];
+    sceneType?: SceneType;
     sinceTimestamp: Int64String;
 }
 
@@ -999,9 +1172,9 @@ export interface RecentOpRecord {
 }
 
 export interface RemoveFolderFilesReq {
-    fileSetId: string;
-    cliFolderFileId: string;
-    cliFileIds: string[];
+    fileSetId?: string;
+    cliFolderFileId?: string;
+    cliFileIds?: string[];
 }
 
 export interface RemoveFolderFilesRsp {
@@ -1012,28 +1185,28 @@ export interface RemoveFolderFilesRsp {
 }
 
 export interface ReqInfo {
-    parentId: string;
-    reqDepth: number;
-    reqIndexPath: string;
-    count: number;
-    paginationInfo: Uint8Array;
+    parentId?: string;
+    reqDepth?: number;
+    reqIndexPath?: string;
+    count?: number;
+    paginationInfo?: Uint8Array;
     filterCondition: FilterCondition;
-    sortConditions: SortCondition[];
-    isNeedPhysicalInfoReady: boolean;
+    sortConditions?: SortCondition[];
+    isNeedPhysicalInfoReady?: boolean;
 }
 
 export interface ReqInfos {
-    parentId: string;
-    parentIndexPath: string;
-    reqDepth: number;
-    count: number;
-    paginationInfo: Uint8Array;
-    filterType: number;
+    parentId?: string;
+    parentIndexPath?: string;
+    reqDepth?: number;
+    count?: number;
+    paginationInfo?: Uint8Array;
+    filterType?: number;
 }
 
 export interface ResumePausedTasksAfterDeviceStatusReq {
-    seq: number;
-    pauseReason: FlashTransferPauseReason;
+    seq?: number;
+    pauseReason?: FlashTransferPauseReason;
 }
 
 export interface ResumePausedTasksAfterDeviceStatusRsp {
@@ -1043,9 +1216,9 @@ export interface ResumePausedTasksAfterDeviceStatusRsp {
 }
 
 export interface SaveToQzoneAlbumReq {
-    seq: number;
-    selectSessionId: string;
-    dstAlbumId: string;
+    seq?: number;
+    selectSessionId?: string;
+    dstAlbumId?: string;
 }
 
 export interface SaveToQzoneAlbumRsp {
@@ -1075,10 +1248,10 @@ export interface ShareInfo {
 export interface ShouldUseFlashTransferParam {
     totalSize: Int64String;
     maxFileSize: Int64String;
-    hasFolder: boolean;
-    fileCount: number;
-    destination: number;
-    isVip: boolean;
+    hasFolder?: boolean;
+    fileCount?: number;
+    destination?: number;
+    isVip?: boolean;
 }
 
 export interface ShouldUseFlashTransferRsp {
@@ -1087,8 +1260,8 @@ export interface ShouldUseFlashTransferRsp {
 }
 
 export interface SortCondition {
-    sortField: number;
-    sortOrder: number;
+    sortField?: number;
+    sortOrder?: number;
 }
 
 export interface SourceGroupInfo {
@@ -1141,9 +1314,9 @@ export interface StatusFileSetDownloadTaskInfo {
 }
 
 export interface SyncDeletedFilesReq {
-    fileSetId: string;
-    sceneType: SceneType;
-    parentId: string;
+    fileSetId?: string;
+    sceneType?: SceneType;
+    parentId?: string;
 }
 
 export interface SyncDeletedFilesRsp {
@@ -1154,6 +1327,11 @@ export interface SyncDeletedFilesRsp {
 export interface Target {
     destType: number;
     destUid: string;
+}
+
+export interface TargetInput {
+    destType?: number;
+    destUid?: string;
 }
 
 export interface ThumbnailDownloadResult {
@@ -1179,6 +1357,13 @@ export interface ThumbnailListDownloadParam {
     url: string;
 }
 
+export interface ThumbnailListDownloadParamInput {
+    fileSetId?: string;
+    fileId?: string;
+    spec?: number;
+    url?: string;
+}
+
 export interface TotalInfo {
     count: number;
     size: Int64String;
@@ -1189,16 +1374,16 @@ export interface TransferStateUpdateInfo {
 }
 
 export interface UpdateAnnouncementParam {
-    fileSetId: string;
-    announcement: Announcement;
-    isDelete: boolean;
+    fileSetId?: string;
+    announcement: AnnouncementInput;
+    isDelete?: boolean;
 }
 
 export interface UpdateFlashTransferParam {
-    fileSetId: string;
-    name: string;
-    status: number;
-    deleteUserRecordsOnCancel: boolean;
+    fileSetId?: string;
+    name?: string;
+    status?: number;
+    deleteUserRecordsOnCancel?: boolean;
 }
 
 export interface UploadAlbumFileInfo {
@@ -1212,11 +1397,29 @@ export interface UploadAlbumFileInfo {
     tmpCopyPath: string;
 }
 
+export interface UploadAlbumFileInfoInput {
+    fileName?: string;
+    originFileName?: string;
+    localIdentifier?: string;
+    mediaType?: number;
+    originMediaType?: number;
+    mediaWidth?: number;
+    mediaHeight?: number;
+    tmpCopyPath?: string;
+}
+
 export interface Uploader {
     uin: string;
     nickname: string;
     uid: string;
     sendEntrance: string;
+}
+
+export interface UploaderInput {
+    uin?: string;
+    nickname?: string;
+    uid?: string;
+    sendEntrance?: string;
 }
 
 export interface UserDownloadOperationResultNotifyInfo {
@@ -1238,11 +1441,28 @@ export namespace File {
         flashTransferOption: FlashTransferOption;
     }
 
+    export interface CloudFileInfoInput {
+        srcType?: number;
+        fileId?: string;
+        groupOption: GroupOptionInput;
+        collectOption: CollectOptionInput;
+        c2cOption: C2cOptionInput;
+        flashTransferOption: FlashTransferOptionInput;
+    }
+
     export interface DownloadInfo {
         status: number;
         curDownLoadedBytes: Int64String;
         totalFileBytes: Int64String;
         errorCode: number;
+        svrErrorCode: Int64String;
+    }
+
+    export interface DownloadInfoInput {
+        status?: number;
+        curDownLoadedBytes: Int64String;
+        totalFileBytes: Int64String;
+        errorCode?: number;
         svrErrorCode: Int64String;
     }
 
@@ -1256,6 +1476,18 @@ export namespace File {
         thumbnailUploadState: number;
         isSecondHit: boolean;
         hasModifiedErr: boolean;
+    }
+
+    export interface UploadInfoInput {
+        uploadedBytes: Int64String;
+        errCode?: number;
+        svrErrCode?: number;
+        errMsg?: string;
+        isNeedDelDeviceInfo?: boolean;
+        isNeedDelLocation?: boolean;
+        thumbnailUploadState?: number;
+        isSecondHit?: boolean;
+        hasModifiedErr?: boolean;
     }
 
 }
@@ -1298,21 +1530,21 @@ export namespace GetFileSetListRsp {
 
 export namespace HybridFileInfos {
     export interface CloudFileInfo {
-        fileId: string;
-        srcType: number;
-        fileName: string;
-        fileType: number;
+        fileId?: string;
+        srcType?: number;
+        fileName?: string;
+        fileType?: number;
         fileSize: Int64String;
-        isDir: boolean;
-        fileCount: number;
-        thumbnailUrl: string;
-        thumbnailLocalPath: string;
-        groupOption: GroupOption;
-        collectOption: CollectOption;
-        c2cOption: C2cOption;
-        flashTransferOption: FlashTransferOption;
-        sha1: string;
-        md5: string;
+        isDir?: boolean;
+        fileCount?: number;
+        thumbnailUrl?: string;
+        thumbnailLocalPath?: string;
+        groupOption: GroupOptionInput;
+        collectOption: CollectOptionInput;
+        c2cOption: C2cOptionInput;
+        flashTransferOption: FlashTransferOptionInput;
+        sha1?: string;
+        md5?: string;
     }
 
 }
@@ -1434,9 +1666,9 @@ export declare class NodeIKernelFlashTransferService {
     getFileSetIdByCode(code: string): Promise<{ fileSetId: string; result: number; errMsg: string }>;
     batchRemoveFile(batchRemoveFileReq: BatchRemoveFileReq): Promise<{ response: BatchRemoveFileRsp }>;
     checkUploadPathValid(pathList: string[]): Promise<{ hasUnReadableFile: boolean; unReadableFilePathList: string[] }>;
-    appendFolder(timeStamp: number, appendFolderReq: AppendFolderReq | null): Promise<{ seq: number; rsp: NTAppendFolderRsp; result: number; errMsg: string }>;
+    appendFolder(seq: number, appendFolderReq: AppendFolderReq | null): Promise<{ seq: number; rsp: NTAppendFolderRsp; result: number; errMsg: string }>;
     removeFolderFiles(seq: number, removeFolderFilesReq: RemoveFolderFilesReq): Promise<{ seq: number; rsp: RemoveFolderFilesRsp; result: number; errMsg: string }>;
-    cleanFailedFiles(failedFiles: number, fileList: File[]): Promise<{ ret: number; msg: string }>;
+    cleanFailedFiles(failedFiles: number, fileList: FileInput[]): Promise<{ ret: number; msg: string }>;
     resumeAllUnfinishedTasks(): void;
     addFileSetUploadListener(flashTransferUploadListener: NodeIFlashTransferUploadListener): void;
     removeFileSetUploadListener(flashTransferUploadListener: NodeIFlashTransferUploadListener): void;
@@ -1460,14 +1692,14 @@ export declare class NodeIKernelFlashTransferService {
     stopFileSetDownload(fileName: string, fileSetDownloadParam: FileSetDownloadParam | null): Promise<{ result: number; errMsg: string; extraInfo: number }>;
     pauseFileSetDownload(fileName: string, fileSetDownloadParam: FileSetDownloadParam | null): Promise<{ result: number; errMsg: string; extraInfo: number }>;
     resumeFileSetDownload(fileName: string, fileSetDownloadParam: FileSetDownloadParam | null): Promise<{ result: number; errMsg: string; extraInfo: number }>;
-    startFileListDownLoad(filePath: string, seq: number, fileList: File[], startFileListDownLoadParam: StartFileListDownLoadParam | null): Promise<{ result: number; errMsg: string; extraInfo: number }>;
-    pauseFileListDownLoad(filePath: string, fileList: File[]): Promise<{ result: number; errMsg: string; extraInfo: number }>;
-    resumeFileListDownLoad(filePath: string, fileList: File[]): Promise<{ result: number; errMsg: string; extraInfo: number }>;
-    stopFileListDownLoad(filePath: string, fileList: File[]): Promise<{ result: number; errMsg: string; extraInfo: number }>;
-    startThumbnailListDownload(thumbnailListDownloadParamList: ThumbnailListDownloadParam[]): Promise<{ result: number; errMsg: string }>;
-    stopThumbnailListDownload(thumbnailListDownloadParamList: ThumbnailListDownloadParam[]): Promise<{ result: number; errMsg: string }>;
+    startFileListDownLoad(filePath: string, seq: number, fileList: FileInput[], startFileListDownLoadParam: StartFileListDownLoadParam | null): Promise<{ result: number; errMsg: string; extraInfo: number }>;
+    pauseFileListDownLoad(filePath: string, fileList: FileInput[]): Promise<{ result: number; errMsg: string; extraInfo: number }>;
+    resumeFileListDownLoad(filePath: string, fileList: FileInput[]): Promise<{ result: number; errMsg: string; extraInfo: number }>;
+    stopFileListDownLoad(filePath: string, fileList: FileInput[]): Promise<{ result: number; errMsg: string; extraInfo: number }>;
+    startThumbnailListDownload(thumbnailListDownloadParamList: ThumbnailListDownloadParamInput[]): Promise<{ result: number; errMsg: string }>;
+    stopThumbnailListDownload(thumbnailListDownloadParamList: ThumbnailListDownloadParamInput[]): Promise<{ result: number; errMsg: string }>;
     asyncRequestDownLoadStatus(name: string): Promise<{ result: number; fileSetId: string; status: FileSetStatus; info: StatusFileSetDownloadTaskInfo }>;
-    startFileTransferUrl(file: File | null): Promise<{ ret: number; url: string; expireTimestampSeconds: Int64String }>;
+    startFileTransferUrl(file: FileInput | null): Promise<{ ret: number; url: string; expireTimestampSeconds: Int64String }>;
     startFileListDownLoadBySessionId(sessionId: string, fileDownloadOptionParams: FileDownloadOptionParams | null): Promise<{ result: number; errMsg: string; extraInfo: number }>;
     fetchSelectedFilesBySessionId(sessionId: string): Promise<{ response: SelectedFilesBySessionIdRsp }>;
     addFileSetSimpleStatusListener(saveFileSetDir: string, flashTransferFileSetStatusListener: NodeIFlashTransferFileSetStatusListener): void;
@@ -1521,10 +1753,10 @@ export declare class NodeIKernelFlashTransferService {
     detectPrivacyInfoInPaths(detectPrivacyInfoList: string[]): Promise<{ result: DetectPrivacyInfoResult }>;
     getFileThumbnailUrl(flashTransferGetFileThumbnailURLReq: FlashTransferGetFileThumbnailURLReq): Promise<{ result: number; errMsg: string; rsp: FlashTransferGetFileThumbnailURLRsp }>;
     getFileMetas(getFileMetasReq: GetFileMetasReq): Promise<{ response: GetFileMetasRsp }>;
-    handleDownloadFinishAfterSaveToAlbum(fileSetId: string, fileList: File[]): void;
-    checkBatchFilesDownloadStatus(name: string, fileList: File[], seq: number): Promise<{ seq: number; result: number; msg: string; fileId: string; fileDownloadStatus: FileDownloadStatus }>;
-    checkBatchFilesUploadStatus(fileSetId: string, fileList: File[], cnt: number): Promise<{ seq: number; result: number; msg: string; fileIds: string[] }>;
-    onCheckAlbumStorageStatusResult(localIdentifier: string, albumStorageCheckInfoList: AlbumStorageCheckInfo[], status: number): void;
+    handleDownloadFinishAfterSaveToAlbum(fileSetId: string, fileList: FileInput[]): void;
+    checkBatchFilesDownloadStatus(name: string, fileList: FileInput[], seq: number): Promise<{ seq: number; result: number; msg: string; fileId: string; fileDownloadStatus: FileDownloadStatus }>;
+    checkBatchFilesUploadStatus(fileSetId: string, fileList: FileInput[], cnt: number): Promise<{ seq: number; result: number; msg: string; fileIds: string[] }>;
+    onCheckAlbumStorageStatusResult(localIdentifier: string, albumStorageCheckInfoList: AlbumStorageCheckInfoInput[], status: number): void;
     addFileAlbumStorageListener(flashTransferAlbumStorageListener: NodeIFlashTransferAlbumStorageListener): void;
     removeFileAlbumStorageListener(flashTransferAlbumStorageListener: NodeIFlashTransferAlbumStorageListener): void;
     refreshFolderStatus(name: string, nameList: string[]): void;

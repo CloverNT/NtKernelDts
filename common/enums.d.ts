@@ -42,9 +42,9 @@ export type BuddyListReqType = number;
 
 export type BulletinFeedsFileType = number;
 
-export type CacheFileType = number;
+export type CacheFileType = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
-export type CacheOrderType = number;
+export type CacheOrderType = 0 | 1 | 2 | 3;
 
 export type CacheType = number;
 
@@ -140,10 +140,12 @@ export enum ElemType {
     kElemTypeCalendar = 19,
     kElemTypeYoloGameResult = 20,
     kElemTypeAvRecord = 21,
+    kElemTypeOnlineFile = 23,
     kElemTypeTofuRecord = 26,
     kElemTypeFaceBubble = 27,
     kElemTypeShareLocation = 28,
     kElemTypeTaskTopMsg = 29,
+    kElemTypeOnlineFolder = 30,
     kElemTypeStructMsg = 40,
     kElemTypeRecommendedMsg = 43,
     kElemTypeActionBar = 44,
@@ -524,7 +526,7 @@ export type RecentContactState = number;
 
 export type RecommentEmojiType = number;
 
-export type RemotingVideoCodec = number;
+export type RemotingVideoCodec = 0 | 1 | 2;
 
 export type ReqBuddySettingType = number;
 

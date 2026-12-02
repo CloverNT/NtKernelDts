@@ -3,7 +3,7 @@
 import type * as SharedModels from "../common/shared-models";
 import type { ChatType, FetchScene } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { AioConfig, Answer, BotCommonInfo, BotFeatureNextPage, EmojiAd, GProScheduleSendArkGuildInfo, InfoBg, InputBox, MapInfo, PrivateData, RealtimeSpeechCfg, Recommend, RspInfos, TemplateId, TtsList } from "../common/shared-models";
+import type { AioConfig, Answer, AnswerInput, BotCommonInfo, BotFeatureNextPage, ContactInput, EmojiAd, GProScheduleSendArkGuildInfo, InfoBg, InputBox, MapInfo, PrivateData, RealtimeSpeechCfg, Recommend, RspInfos, TemplateId, TemplateIdInput, TtsList } from "../common/shared-models";
 
 export interface AIWriteInfo {
     title: string;
@@ -54,15 +54,15 @@ export interface AiDrawInfo {
 }
 
 export interface AiGenAvatarReq {
-    avatarPrompt: string;
-    avatarNum: number;
-    myBotInfo: MyBotInfo;
+    avatarPrompt?: string;
+    avatarNum?: number;
+    myBotInfo: MyBotInfoInput;
 }
 
 export interface AiGenBotInfoReq {
-    myBotInfo: MyBotInfo;
-    genType: number;
-    botTemplate: string;
+    myBotInfo: MyBotInfoInput;
+    genType?: number;
+    botTemplate?: string;
 }
 
 export interface AiGenTemplateInfo {
@@ -107,8 +107,8 @@ export interface AuthItem {
 }
 
 export interface AuthSetInfos {
-    id: number;
-    flag: number;
+    id?: number;
+    flag?: number;
 }
 
 export interface BaseInfo {
@@ -119,18 +119,18 @@ export interface BaseInfo {
 }
 
 export interface BatchGetBotsMenuParam {
-    uins: Int64String[];
-    num: number;
+    uins?: Int64String[];
+    num?: number;
     guild: Int64String;
     channel: Int64String;
     client_info: ClientInfo;
-    tinyids: Int64String[];
-    page: number;
-    scene: number;
+    tinyids?: Int64String[];
+    page?: number;
+    scene?: number;
     filter: Int64String;
     group_code: Int64String;
     c2c_uin: Int64String;
-    bkn: string;
+    bkn?: string;
 }
 
 export interface BatchGetBotsMenuResponse {
@@ -191,8 +191,8 @@ export interface CategoryRobot {
 }
 
 export interface ChangeMyBotReq {
-    operationType: number;
-    myBotInfo: MyBotInfo;
+    operationType?: number;
+    myBotInfo: MyBotInfoInput;
 }
 
 export interface ClassInfos {
@@ -205,9 +205,9 @@ export interface ClearAllSessionReq {
 }
 
 export interface ClientInfo {
-    platform: number;
-    version: string;
-    buildNum: number;
+    platform?: number;
+    version?: string;
+    buildNum?: number;
 }
 
 export interface CommandCallbackParam {
@@ -215,14 +215,14 @@ export interface CommandCallbackParam {
     channelId: Int64String;
     botAppId: Int64String;
     botUin: Int64String;
-    featureId: string;
-    callbackData: string;
-    dmFlag: number;
+    featureId?: string;
+    callbackData?: string;
+    dmFlag?: number;
     groupId: Int64String;
     c2cUin: Int64String;
-    chatType: ChatType;
-    storyAction: number;
-    botUid: string;
+    chatType?: ChatType;
+    storyAction?: number;
+    botUid?: string;
 }
 
 export interface CommandCbRequest {
@@ -230,14 +230,14 @@ export interface CommandCbRequest {
     channelId: Int64String;
     botAppId: Int64String;
     botUin: Int64String;
-    featureId: string;
-    callbackData: string;
-    dmFlag: number;
+    featureId?: string;
+    callbackData?: string;
+    dmFlag?: number;
     groupId: Int64String;
     c2cUin: Int64String;
-    chatType: ChatType;
-    storyAction: number;
-    botUid: string;
+    chatType?: ChatType;
+    storyAction?: number;
+    botUid?: string;
 }
 
 export interface CommandInfo {
@@ -254,9 +254,9 @@ export interface CommandInfo {
 }
 
 export interface Contact {
-    uid: string;
-    isRestHistory: boolean;
-    chatType: ChatType;
+    uid?: string;
+    isRestHistory?: boolean;
+    chatType?: ChatType;
 }
 
 export interface Conversation {
@@ -281,26 +281,26 @@ export interface CreatorIdentity {
 
 export interface DelRedDotReq {
     botUin: Int64String;
-    position: number;
-    sessionId: string;
+    position?: number;
+    sessionId?: string;
     msgId?: MsgId | null;
 }
 
 export interface DelSessionMsgsReq {
     botUin: Int64String;
     sessionId: Int64String;
-    msgids: MsgId[];
+    msgids?: MsgId[];
 }
 
 export interface DelSessionReq {
     botUin: Int64String;
-    sessionIds: Int64String[];
+    sessionIds?: Int64String[];
 }
 
 export interface EditSessionReq {
     botUin: Int64String;
     sessionId: Int64String;
-    sessionName: string;
+    sessionName?: string;
 }
 
 export interface EntranceCards {
@@ -324,26 +324,26 @@ export interface FeatureInfo {
 }
 
 export interface FetchShareInfoReq {
-    scene: number;
-    target: number;
-    uid: string;
+    scene?: number;
+    target?: number;
+    uid?: string;
 }
 
 export interface Filter {
-    audio: boolean;
+    audio?: boolean;
 }
 
 export interface GProAddGuildRobotReq {
     guildId: Int64String;
     robotUin: Int64String;
-    role: number;
-    authSetInfos: AuthSetInfos[];
+    role?: number;
+    authSetInfos?: AuthSetInfos[];
 }
 
 export interface GProAudioLiveRobotStatusReq {
     guildId: Int64String;
     channelId: Int64String;
-    botIds: Int64String[];
+    botIds?: Int64String[];
 }
 
 export interface GProFetchGuildRobotDirectMsgSettingReq {
@@ -353,12 +353,12 @@ export interface GProFetchGuildRobotDirectMsgSettingReq {
 
 export interface GProGetGuildRobotListReq {
     guildId: Int64String;
-    start: number;
-    num: number;
+    start?: number;
+    num?: number;
     filter: Filter;
     channelId: Int64String;
     clientInfo: ClientInfo;
-    cardRecommendUins: Int64String[];
+    cardRecommendUins?: Int64String[];
 }
 
 export interface GProGuildRobotDownMicReq {
@@ -374,7 +374,7 @@ export interface GProGuildRobotInfoReq {
     robotTid: Int64String;
     channelId: Int64String;
     clientInfo: ClientInfo;
-    fetchScene: FetchScene;
+    fetchScene?: FetchScene;
     featureScene: Int64String;
     robotAppid: Int64String;
 }
@@ -383,7 +383,7 @@ export interface GProGuildRobotInlineSearchReq {
     guildId: Int64String;
     channelId: Int64String;
     botTinyid: Int64String;
-    keyword: string;
+    keyword?: string;
 }
 
 export interface GProGuildRobotPermissionReq {
@@ -394,43 +394,43 @@ export interface GProGuildRobotPermissionReq {
 export interface GProGuildRobotPlusPanelReq {
     guildId: Int64String;
     channelId: Int64String;
-    filter: number;
-    page: number;
+    filter?: number;
+    page?: number;
     clientInfo: ClientInfo;
-    pageSize: number;
+    pageSize?: number;
 }
 
 export interface GProGuildRobotSetPermissionReq {
     guildId: Int64String;
     robotUin: Int64String;
-    role: number;
-    authSetInfos: AuthSetInfos[];
-    setType: number;
+    role?: number;
+    authSetInfos?: AuthSetInfos[];
+    setType?: number;
 }
 
 export interface GProGuildRobotUpMicReq {
     guildId: Int64String;
     channelId: Int64String;
     robotUin: Int64String;
-    needJoinPush: boolean;
-    targetUsers: Int64String[];
+    needJoinPush?: boolean;
+    targetUsers?: Int64String[];
     robotTinyid: Int64String;
 }
 
 export interface GProQueryGlobalRobotSubscriptionReq {
-    subscriptionId: string;
+    subscriptionId?: string;
     guildId: Int64String;
 }
 
 export interface GProRobotCommonGuildReq {
     robotUin: Int64String;
-    start: number;
-    num: number;
+    start?: number;
+    num?: number;
     robotTinyid: Int64String;
-    fetchType: number;
+    fetchType?: number;
     robotAppid: Int64String;
-    robotsUinList: Int64String[];
-    robotsAppidList: Int64String[];
+    robotsUinList?: Int64String[];
+    robotsAppidList?: Int64String[];
 }
 
 export interface GProSetGuildRobotDirectMsgSettingReq {
@@ -440,21 +440,21 @@ export interface GProSetGuildRobotDirectMsgSettingReq {
 }
 
 export interface GProSubscribeGlobalRobotReq {
-    subscriptionId: string;
+    subscriptionId?: string;
     guildId: Int64String;
-    isSwitchOn: boolean;
+    isSwitchOn?: boolean;
 }
 
 export interface GetRedDotReq {
     botUin: Int64String;
-    position: number;
+    position?: number;
 }
 
 export interface GroupCmd0xce5Req {
     group_id: Int64String;
-    robot_info_list: RobotInfoList[];
-    no_graytips: number;
-    service_type: number;
+    robot_info_list?: RobotInfoListInput[];
+    no_graytips?: number;
+    service_type?: number;
 }
 
 export interface GroupInfo {
@@ -520,22 +520,22 @@ export interface GroupRobotProfile {
 export interface GroupRobotProfileReq {
     robotUin: Int64String;
     groupId: Int64String;
-    bkn: string;
-    robotBizType: number;
-    robotUid: string;
-    fetchType: number;
+    bkn?: string;
+    robotBizType?: number;
+    robotUid?: string;
+    fetchType?: number;
 }
 
 export interface GroupRobotStoreCategoryListReq {
     group_id: Int64String;
-    category_id: number;
-    session_info: Uint8Array;
-    scene_id: number;
+    category_id?: number;
+    session_info?: Uint8Array;
+    scene_id?: number;
 }
 
 export interface GroupRobotStoreDiscoveryReq {
     group_id: Int64String;
-    scene_id: number;
+    scene_id?: number;
 }
 
 export interface GroupRobotStoreDiscoveryRsp {
@@ -552,11 +552,11 @@ export interface GroupRobotStoreRsp {
 }
 
 export interface GroupRobotStoreSearchReq {
-    trace_id: string;
-    keywords: string;
+    trace_id?: string;
+    keywords?: string;
     group_id: Int64String;
-    session_info: Uint8Array;
-    scene_id: number;
+    session_info?: Uint8Array;
+    scene_id?: number;
 }
 
 export interface Guide {
@@ -663,13 +663,13 @@ export interface LayoutData {
 }
 
 export interface ListRobotReq {
-    reqPagingCookie: Uint8Array;
-    dataVersion: string;
-    listId: string;
-    pageNum: number;
+    reqPagingCookie?: Uint8Array;
+    dataVersion?: string;
+    listId?: string;
+    pageNum?: number;
     groupId: Int64String;
-    queryTab: boolean;
-    queryAddedRobot: boolean;
+    queryTab?: boolean;
+    queryAddedRobot?: boolean;
 }
 
 export interface ListRobotRsp {
@@ -732,15 +732,39 @@ export interface MyBotInfo {
     robotPromptConversationList: Answer[];
 }
 
+export interface MyBotInfoInput {
+    uid?: string;
+    uin: Int64String;
+    botAvatar?: string;
+    botName?: string;
+    botPrompt?: string;
+    botWelcomeMsg?: string;
+    botDesc?: string;
+    botGender?: number;
+    c2cDayBackground?: string;
+    c2cNightBackground?: string;
+    avatarDominantColor?: string;
+    dayDynamicPic?: string;
+    nightDynamicPic?: string;
+    dayColor?: string;
+    nightColor?: string;
+    imgDesc?: string;
+    ttsId?: string;
+    ttsName?: string;
+    imgInfo?: Uint8Array;
+    robotActivityLabelList?: RobotActivityLabelInput[];
+    robotPromptConversationList?: AnswerInput[];
+}
+
 export interface MyRobotSettingReq {
-    accessible: boolean;
+    accessible?: boolean;
 }
 
 export interface MyRobotsListReq {
-    pagingCookie: Uint8Array;
-    dataVersion: string;
-    pageNum: number;
-    isLocal: boolean;
+    pagingCookie?: Uint8Array;
+    dataVersion?: string;
+    pageNum?: number;
+    isLocal?: boolean;
 }
 
 export interface OfficialGuild {
@@ -788,8 +812,8 @@ export interface PicInfo {
 }
 
 export interface PicRecomQueryReq {
-    filePath: string;
-    serialNo: number;
+    filePath?: string;
+    serialNo?: number;
 }
 
 export interface PicRecomQueryRsp {
@@ -818,30 +842,30 @@ export interface PromptLabel {
 
 export interface QueryAddRobotGroupListReq {
     robotUin: Int64String;
-    cookie: Uint8Array;
+    cookie?: Uint8Array;
 }
 
 export interface QueryGroupRobotProfileParams {
     robotUin: Int64String;
     groupId: Int64String;
-    bkn: string;
-    robotBizType: number;
-    robotUid: string;
-    fetchType: number;
+    bkn?: string;
+    robotBizType?: number;
+    robotUid?: string;
+    fetchType?: number;
 }
 
 export interface QueryHalfViewDataReq {
-    uid: string;
-    optId: number;
-    filterData: string;
-    getLocalData: boolean;
-    pagingCookie: Uint8Array;
+    uid?: string;
+    optId?: number;
+    filterData?: string;
+    getLocalData?: boolean;
+    pagingCookie?: Uint8Array;
 }
 
 export interface QuerySessionListReq {
     botUin: Int64String;
     num: Int64String;
-    pageInfo: string;
+    pageInfo?: string;
 }
 
 export interface QuerySessionMsgReq {
@@ -850,28 +874,28 @@ export interface QuerySessionMsgReq {
 }
 
 export interface QueryShareMsgIDReq {
-    msgId: string;
-    msgSeqList: MsgSeq[];
-    shareType: number;
+    msgId?: string;
+    msgSeqList?: MsgSeq[];
+    shareType?: number;
     botUin: Int64String;
     sessionId: Int64String;
 }
 
 export interface QueryShareMsgReq {
-    shareMsgId: string;
+    shareMsgId?: string;
 }
 
 export interface QuerySubscribeMsgTemplateReq {
     robotUin: Int64String;
-    templateId: TemplateId[];
+    templateId?: TemplateIdInput[];
 }
 
 export interface QuerySubscribeMsgTemplateStatusReq {
     groupId: Int64String;
     guildId: Int64String;
     robotUin: Int64String;
-    start: number;
-    pageNum: number;
+    start?: number;
+    pageNum?: number;
 }
 
 export interface QzoneInfo {
@@ -882,8 +906,8 @@ export interface QzoneInfo {
 }
 
 export interface RecentUsedRobotsReq {
-    offset: number;
-    num: number;
+    offset?: number;
+    num?: number;
 }
 
 export interface RecentUsedRobotsRsp {
@@ -987,12 +1011,19 @@ export interface RobotActivityLabel {
     join: boolean;
 }
 
+export interface RobotActivityLabelInput {
+    id?: string;
+    name?: string;
+    jumpUrl?: string;
+    join?: boolean;
+}
+
 export interface RobotAddFriendRequest {
     robotUin: Int64String;
-    robotUid: string;
-    scene: string;
-    sceneData: string;
-    authInfo: SharedModels.RobotAddFriendRequest.AuthInfo[];
+    robotUid?: string;
+    scene?: string;
+    sceneData?: string;
+    authInfo?: SharedModels.RobotAddFriendRequest.AuthInfo[];
 }
 
 export interface RobotAioEventChangedInfo {
@@ -1002,7 +1033,7 @@ export interface RobotAioEventChangedInfo {
 
 export interface RobotAuthRequest {
     robotUin: Int64String;
-    permissionType: number;
+    permissionType?: number;
 }
 
 export interface RobotCardRsp {
@@ -1023,6 +1054,13 @@ export interface RobotCategoryInfo {
     pageNum: number;
 }
 
+export interface RobotCategoryInfoInput {
+    listenerId: Int64String;
+    categoryId?: string;
+    name?: string;
+    pageNum?: number;
+}
+
 export interface RobotCommonGuildRsp {
     guilds: Guild[];
     total: number;
@@ -1034,21 +1072,21 @@ export interface RobotFeature {
 }
 
 export interface RobotFeatureReq {
-    robotUid: string;
-    fetchType: number;
-    sourceType: number;
+    robotUid?: string;
+    fetchType?: number;
+    sourceType?: number;
 }
 
 export interface RobotFunctionsReq {
-    uins: Int64String[];
-    num: number;
+    uins?: Int64String[];
+    num?: number;
     client_info: SharedModels.ClientInfo;
-    tinyids: Int64String[];
-    page: number;
-    full_fetch: boolean;
-    scene: number;
-    filter: number;
-    bkn: string;
+    tinyids?: Int64String[];
+    page?: number;
+    full_fetch?: boolean;
+    scene?: number;
+    filter?: number;
+    bkn?: string;
 }
 
 export interface RobotGroupInfo {
@@ -1090,6 +1128,28 @@ export interface RobotInfoList {
     showAddFriend: number;
 }
 
+export interface RobotInfoListInput {
+    robotUin: Int64String;
+    name?: string;
+    status?: number;
+    desc?: string;
+    enabledGroups?: number;
+    welcomeMsg?: string;
+    callName?: string;
+    showInvite?: number;
+    offline?: number;
+    verify?: string;
+    fallbackList?: string[];
+    joinTime?: number;
+    order?: number;
+    appid: Int64String;
+    apiMark: Int64String;
+    miniappIds?: Int64String[];
+    robotType?: number;
+    extraInfo?: string;
+    showAddFriend?: number;
+}
+
 export interface RobotLabel {
     id: Int64String;
     name: string;
@@ -1117,23 +1177,23 @@ export interface RobotMetricsInfo {
 
 export interface RobotMsgPushSetReq {
     robotUin: Int64String;
-    settingType: number;
-    isReceive: boolean;
+    settingType?: number;
+    isReceive?: boolean;
     groupId: Int64String;
 }
 
 export interface RobotRecommendCardReq {
-    getNext: boolean;
-    lastCardId: number;
-    location: number;
+    getNext?: boolean;
+    lastCardId?: number;
+    location?: number;
 }
 
 export interface RobotRecommendCardsReq {
-    pagingCookie: Uint8Array;
-    dataVersion: string;
-    tabId: string;
-    pageNum: number;
-    queryTab: boolean;
+    pagingCookie?: Uint8Array;
+    dataVersion?: string;
+    tabId?: string;
+    pageNum?: number;
+    queryTab?: boolean;
 }
 
 export interface RobotRedpointList {
@@ -1144,7 +1204,7 @@ export interface RobotRedpointList {
 
 export interface RobotRemoveFriendRequest {
     robotUin: Int64String;
-    robotUid: string;
+    robotUid?: string;
 }
 
 export interface RobotRsp {
@@ -1157,16 +1217,16 @@ export interface RobotRsp {
 export interface RobotSelectAIModelReq {
     botAppId: Int64String;
     botUin: Int64String;
-    callbackData: string;
+    callbackData?: string;
     c2cUin: Int64String;
-    chatType: ChatType;
-    botUid: string;
-    action: number;
-    callBackType: number;
+    chatType?: ChatType;
+    botUid?: string;
+    action?: number;
+    callBackType?: number;
 }
 
 export interface RobotShareLimitReq {
-    shareType: number;
+    shareType?: number;
 }
 
 export interface RobotShareLimitRsp {
@@ -1174,14 +1234,14 @@ export interface RobotShareLimitRsp {
 }
 
 export interface RobotStoryActionSetReq {
-    robotUid: string;
+    robotUid?: string;
     storyKV: StoryKv;
 }
 
 export interface RobotTTsConfigReq {
-    robotUid: string;
-    pickTtsId: string;
-    autoTts: number;
+    robotUid?: string;
+    pickTtsId?: string;
+    autoTts?: number;
 }
 
 export interface RobotUinRange {
@@ -1191,9 +1251,9 @@ export interface RobotUinRange {
 
 export interface RobotUinRangeReq {
     justFetchMsgConfig: Int64String;
-    type: number;
-    version: number;
-    aioKeywordVersion: number;
+    type?: number;
+    version?: number;
+    aioKeywordVersion?: number;
 }
 
 export interface RobotUinRangeResp {
@@ -1208,18 +1268,18 @@ export interface RobotsStatus {
 }
 
 export interface SaveAIModelReq {
-    modelId: string;
-    uid: string;
-    buttonIds: string[];
-    unSelectedbtnIds: string[];
+    modelId?: string;
+    uid?: string;
+    buttonIds?: string[];
+    unSelectedbtnIds?: string[];
 }
 
 export interface SendCommonRobotReq {
     robotAppId: Int64String;
-    shareScene: number;
+    shareScene?: number;
     guildId: Int64String;
     channelId: Int64String;
-    shareTarget: number;
+    shareTarget?: number;
 }
 
 export interface SessionChangeInfo {
@@ -1250,8 +1310,8 @@ export interface SessionNode {
 }
 
 export interface SetOp {
-    templateId: TemplateId;
-    op: number;
+    templateId: TemplateIdInput;
+    op?: number;
 }
 
 export interface ShareInfo {
@@ -1303,10 +1363,26 @@ export interface StoryInfo {
     callbackData: string;
 }
 
+export interface StoryInfoInput {
+    storyId: Int64String;
+    name?: string;
+    title?: string;
+    introduce?: string;
+    pic?: string;
+    dayBackground?: string;
+    nightBackground?: string;
+    dayBackgroundColor?: string;
+    nightBackgroundColor?: string;
+    dayDynamicPic?: string;
+    nightDynamicPic?: string;
+    storyType?: number;
+    callbackData?: string;
+}
+
 export interface StoryKv {
-    keyType: number;
-    storyInfo: StoryInfo;
-    isClear: boolean;
+    keyType?: number;
+    storyInfo: StoryInfoInput;
+    isClear?: boolean;
 }
 
 export interface Style {
@@ -1341,7 +1417,7 @@ export interface SubscribeMsgTemplateSetReq {
     groupId: Int64String;
     guildId: Int64String;
     robotUin: Int64String;
-    setOp: SetOp[];
+    setOp?: SetOp[];
 }
 
 export interface Subscription {
@@ -1419,11 +1495,11 @@ export interface UgcSettingInfo {
 }
 
 export interface UgcSettingReq {
-    FilterTtsList: number;
-    FilterLabels: number;
-    FilterPromptMaxLength: number;
-    FilterConversation: number;
-    FilterRecycle: number;
+    FilterTtsList?: number;
+    FilterLabels?: number;
+    FilterPromptMaxLength?: number;
+    FilterConversation?: number;
+    FilterRecycle?: number;
 }
 
 export interface UnionResult {
@@ -1436,9 +1512,9 @@ export interface UpMicGuildRobotRsp {
 }
 
 export interface UpdateShareInfoReq {
-    shareMsgId: string;
-    encryptedShareMsgId: string;
-    status: number;
+    shareMsgId?: string;
+    encryptedShareMsgId?: string;
+    status?: number;
 }
 
 export interface UpdateShareInfoRsp {
@@ -1472,7 +1548,7 @@ export namespace EntranceCards {
 
 export namespace FetchAiGenTemplateInfo {
     export interface AiGenTemplateInfo {
-        getLocalData: boolean;
+        getLocalData?: boolean;
         offset: Int64String;
     }
 
@@ -1658,7 +1734,7 @@ export declare class NodeIKernelRobotService {
     private constructor();
     fetchShareInfo(fetchShareInfoReq: FetchShareInfoReq): Promise<{ result: number; errMsg: string; response: ShareInfoRsp }>;
     resetConversation(contact: Contact): Promise<{ result: number; errMsg: string; response: RobotRsp }>;
-    getRobotFunctions(contact: SharedModels.Contact, robotFunctionsReq: RobotFunctionsReq): Promise<{ result: number; errMsg: string; response: BotFeatureNextPage }>;
+    getRobotFunctions(contact: ContactInput, robotFunctionsReq: RobotFunctionsReq): Promise<{ result: number; errMsg: string; response: BotFeatureNextPage }>;
     batchGetBotsMenu(batchGetBotsMenuParam: BatchGetBotsMenuParam): Promise<{ result: number; errMsg: string; response: BatchGetBotsMenuResponse }>;
     fetchGroupRobotProfile(groupRobotProfileReq: GroupRobotProfileReq): Promise<{ result: number; errMsg: string; robotProfile: GroupRobotProfile }>;
     getGroupRobotProfile(queryGroupRobotProfileParams: QueryGroupRobotProfileParams): Promise<{ result: number; errMsg: string; robotProfile: GroupRobotProfile }>;
@@ -1693,7 +1769,7 @@ export declare class NodeIKernelRobotService {
     getAllRobotFriendsFromCache(): SharedModels.Robot[];
     fetchRecommendRobotCard(robotRecommendCardReq: RobotRecommendCardReq): Promise<{ result: number; errMsg: string; cards: Card[] }>;
     batchFetchRobotCoreInfos(tags: string[]): Promise<{ result: number; errMsg: string; robots: SharedModels.Robot[] }>;
-    fetchAllRobots(flag: boolean, robotCategoryInfo: RobotCategoryInfo): Promise<{ result: number; errMsg: string; Robots: SharedModels.Robot[]; category: RobotCategoryInfo[]; is_end: boolean }>;
+    fetchAllRobots(flag: boolean, robotCategoryInfo: RobotCategoryInfoInput): Promise<{ result: number; errMsg: string; Robots: SharedModels.Robot[]; category: RobotCategoryInfo[]; is_end: boolean }>;
     fetchMobileRobotRecommendCards(robotRecommendCardsReq: RobotRecommendCardsReq): Promise<{ result: number; errMsg: string; robotCardRsp: RobotCardRsp }>;
     removeAllRecommendCache(): Promise<{ result: number; errMsg: string }>;
     backFlowRobotCoreInfos(sessionInfoList: Uint8Array[]): Promise<{ result: number; errMsg: string }>;

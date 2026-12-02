@@ -4,7 +4,7 @@ import type { Int64String } from "../common/primitives";
 
 export interface DeleteRecentHandOffReq {
     appId?: string | null;
-    deleteAll: boolean;
+    deleteAll?: boolean;
 }
 
 export interface HandOffActivity {
@@ -19,14 +19,26 @@ export interface HandOffActivity {
     updateType: number;
 }
 
+export interface HandOffActivityInput {
+    appId?: string;
+    avatarUrl?: string;
+    fromScene?: string;
+    name?: string;
+    activityType?: number;
+    schema?: string;
+    actionType?: number;
+    timeStamp: Int64String;
+    updateType?: number;
+}
+
 export interface HandOffReportData {
-    hitPath: boolean;
-    timeOut: boolean;
+    hitPath?: boolean;
+    timeOut?: boolean;
 }
 
 export interface HandOffUpdateData {
-    appId: string;
-    type: number;
+    appId?: string;
+    type?: number;
 }
 
 export interface NodeIKernelHandOffListener {
@@ -42,8 +54,8 @@ export declare class NodeIKernelHandOffService {
     private constructor();
     addKernelHandOffListener(kernelHandOffListener: NodeIKernelHandOffListener): Int64String;
     removeKernelHandOffListener(id: Int64String): void;
-    sendCapsulePanelActivities(text: string, handOffActivity: HandOffActivity): Promise<{ result: number; errMsg: string }>;
-    changeHandOffActivities(handOffActivity: HandOffActivity): Promise<{ result: number; errMsg: string }>;
+    sendCapsulePanelActivities(text: string, handOffActivity: HandOffActivityInput): Promise<{ result: number; errMsg: string }>;
+    changeHandOffActivities(handOffActivity: HandOffActivityInput): Promise<{ result: number; errMsg: string }>;
     getHandOffActivities(handOffUpdateData: HandOffUpdateData): Promise<{ result: number; data: HandOffActivity }>;
     getRecentHandOffActivities(): Promise<{ result: number; data: HandOffActivity[] }>;
     deleteRecentHandOffActivities(deleteRecentHandOffReq: DeleteRecentHandOffReq | null): Promise<{ result: number; errMsg: string }>;

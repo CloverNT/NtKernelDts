@@ -14,11 +14,11 @@ export interface WindowsMe2MeHostEnvironment {
 export interface NodeIKernelRemotingMe2MeHostListener {
     onReceivedMobileAuthRequest(receivedMobileAuthRequestInfo: ReceivedMobileAuthRequestInfo): void;
     onMobileAuthCancelled(mobileDeviceId: string): void;
-    onDevicePermissionSmsVerified(reason: number, deviceName: string): void;
+    onDevicePermissionSmsVerified(reason: number, device: string): void;
     onHostEnvironmentAbnormal(hostEnvironment: number): void;
-    onClientAutoApproved(desc: string, id: string, uid: string): void;
+    onClientAutoApproved(id: string, uid: string, uin: string): void;
     onSessionStateChanged(status: number): void;
-    onSessionEnded(status: number, sessionEnded: number, sessionId: string): void;
+    onSessionEnded(status: number, reason: number, sessionId: string): void;
     onRequestSdkProcess(sdkProcess: number): void;
     onReleaseSdkProcess(reason: number): void;
 }

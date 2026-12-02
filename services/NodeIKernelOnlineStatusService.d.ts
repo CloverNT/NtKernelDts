@@ -15,7 +15,7 @@ export interface LikeInfo {
 
 export interface LikeItem {
     likeType: number;
-    extInfo?: ExtInfo | null;
+    extInfo: ExtInfo | null;
 }
 
 export interface LikeStatus {
@@ -42,8 +42,8 @@ export interface NotifyItem {
 }
 
 export interface OSCheckLikeReq {
-    businessType: number;
-    uins: Int64String[];
+    businessType?: number;
+    uins?: Int64String[];
 }
 
 export interface OSGetAggregationPageEntranceInfo {
@@ -62,18 +62,18 @@ export interface OSGetLikeListReq {
 }
 
 export interface OSLikeExtInfo {
-    click_times: number;
+    click_times?: number;
 }
 
 export interface OSLikeItem {
-    likeType: number;
+    likeType?: number;
     extInfo?: OSLikeExtInfo | null;
 }
 
 export interface OSLikeStatusReq {
-    businessType: number;
+    businessType?: number;
     uin: Int64String;
-    likeItems: OSLikeItem[];
+    likeItems?: OSLikeItem[];
     isCancel: Int64String;
 }
 

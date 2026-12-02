@@ -2,42 +2,42 @@
 
 import type * as SharedModels from "../common/shared-models";
 import type { Int64String } from "../common/primitives";
-import type { C2cUserInfo, GroupUserInfo } from "../common/shared-models";
+import type { C2cUserInfoInput, GroupUserInfo } from "../common/shared-models";
 
 export interface ChannelUserInfo {
     guildId: Int64String;
     channelId: Int64String;
-    channelType: number;
+    channelType?: number;
 }
 
 export interface DownloadTaskInfo {
     taskId: Int64String;
     isUrgentTask?: boolean | null;
     cmdType?: number | null;
-    businessTag: string;
-    fileName: string;
+    businessTag?: string;
+    fileName?: string;
     fileSize: Int64String;
-    fileUuid: string;
-    downloadScene: number;
-    storeRegion: number;
-    businessType: number;
-    appType: number;
-    agentType: number;
-    md5: string;
+    fileUuid?: string;
+    downloadScene?: number;
+    storeRegion?: number;
+    businessType?: number;
+    appType?: number;
+    agentType?: number;
+    md5?: string;
     httpRequestHeader?: Map<string, string> | null;
-    bizTransInfo: Uint8Array;
-    downloadType: number;
-    thumbSize: number;
-    fileClass: number;
-    c2cUserInfo?: C2cUserInfo | null;
+    bizTransInfo?: Uint8Array;
+    downloadType?: number;
+    thumbSize?: number;
+    fileClass?: number;
+    c2cUserInfo?: C2cUserInfoInput | null;
     groupUserInfo?: GroupUserInfo | null;
     channelUserInfo?: ChannelUserInfo | null;
-    saveDir: string;
-    tempDir: string;
-    useInnerPathFallback: boolean;
-    useHttps: boolean;
-    downloadMode: number;
-    isFetchUrlOnly: boolean;
+    saveDir?: string;
+    tempDir?: string;
+    useInnerPathFallback?: boolean;
+    useHttps?: boolean;
+    downloadMode?: number;
+    isFetchUrlOnly?: boolean;
 }
 
 export interface ResultExtInfo {
@@ -65,11 +65,11 @@ export interface UploadTaskInfo {
     taskId: Int64String;
     fileInfo: SharedModels.UploadTaskInfo.FileInfo;
     cmdType?: number | null;
-    businessType: number;
-    appType: number;
-    agentType: number;
-    bizTransInfo: Uint8Array;
-    c2cUserInfo?: C2cUserInfo | null;
+    businessType?: number;
+    appType?: number;
+    agentType?: number;
+    bizTransInfo?: Uint8Array;
+    c2cUserInfo?: C2cUserInfoInput | null;
     groupUserInfo?: GroupUserInfo | null;
     channelUserInfo?: ChannelUserInfo | null;
     isUrgentTask?: boolean | null;

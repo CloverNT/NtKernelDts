@@ -2,7 +2,7 @@
 
 import type { ChatType, SendStatus } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { BaseEmojiPathByIds, BaseEmojiPathInfo, CompareC2cMsgOrderParam, RecentContactInfo, RobotAddFriendRequest, SupportSize, ThumbConfigInfo, TopLeft, UnregisterInfo } from "../common/shared-models";
+import type { BaseEmojiPathByIds, BaseEmojiPathInfo, CompareC2cMsgOrderParam, RecentContactInfo, RobotAddFriendRequest, SupportSizeInput, ThumbConfigInfo, TopLeft, UnregisterInfo } from "../common/shared-models";
 import type { NodeISpan } from "./NodeISpan";
 
 export interface AppMainWindowBoundsInfo {
@@ -39,12 +39,12 @@ export interface OidbRspInfo {
 export namespace ClientSeq {
     export interface FindSourceOfReplyMsgFromParam {
         msgId: Int64String;
-        chatType: ChatType;
+        chatType?: ChatType;
         msgSeq: Int64String;
-        msgTime: number;
+        msgTime?: number;
         clientSeq: Int64String;
-        sendType: number;
-        sendStatus: SendStatus;
+        sendType?: number;
+        sendStatus?: SendStatus;
     }
 
 }
@@ -52,11 +52,11 @@ export namespace ClientSeq {
 export namespace ReplyMsgSeq {
     export interface FindSourceOfReplyMsgFromParam {
         msgId: Int64String;
-        chatType: ChatType;
+        chatType?: ChatType;
         msgSeq: Int64String;
-        msgTime: number;
+        msgTime?: number;
         replyMsgSeq: Int64String;
-        replyMsgTime: number;
+        replyMsgTime?: number;
         replyClientSeq: Int64String;
     }
 
@@ -112,9 +112,9 @@ export declare class NodeQQNTWrapperUtil {
     static pathIsReadableAndWriteable(path: string, type: number): number;
     static resetUserDataSavePathToDocument(): void;
     static getSoBuildInfo(): string;
-    static registerCountInstruments(id: string, keySet: Set<string>, type: number, status: number): boolean;
-    static registerValueInstruments(id: string, keySet: Set<string>, type: number, status: number): boolean;
-    static registerValueInstrumentsWithBoundary(id: string, keySet: Set<string>, boundary: number[], type: number, status: number): boolean;
+    static registerCountInstruments(id: string, keySet: Set<string> | string[], type: number, status: number): boolean;
+    static registerValueInstruments(id: string, keySet: Set<string> | string[], type: number, status: number): boolean;
+    static registerValueInstrumentsWithBoundary(id: string, keySet: Set<string> | string[], boundary: number[], type: number, status: number): boolean;
     static reportCountIndicators(id: string, extInfo: Map<string, string>, uid: string, type: number, flag: boolean): boolean;
     static reportValueIndicators(id: string, extInfo: Map<string, string>, uid: string, type: number, flag: boolean): boolean;
     static askForFullDiskAccess(): void;
@@ -126,7 +126,7 @@ export declare class NodeQQNTWrapperUtil {
     static stopListenAppMainWindowBounds(): void;
     static getSecurityScopedBookmarkData(token: string): string;
     static stopAccessingSecurityScopedResource(idList: string[]): void;
-    static createThumbnailImage(id: string, uid: string, uin: string, supportSize: SupportSize | null, name: string | null, width: number | null): Promise<{ result: number; errMsg: string }>;
+    static createThumbnailImage(id: string, uid: string, uin: string, supportSize: SupportSizeInput | null, name: string | null, type: number | null): Promise<{ result: number; errMsg: string }>;
     static setCreateThumbailSupportedFileExtensions(filePath: string, filePathList: string[]): void;
     static startListenFileDragEvent(fileDragEventListener: NodeFileDragEventListener): void;
     static ignoreNextDragEvent(): void;

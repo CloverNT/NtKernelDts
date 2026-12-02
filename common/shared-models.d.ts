@@ -8,6 +8,11 @@ export interface Abstract {
     canCutOff: number;
 }
 
+export interface AbstractInput {
+    abstractContent?: AbstractContentInput[];
+    canCutOff?: number;
+}
+
 export interface AbstractContent {
     elementType: number;
     elementSubType?: number | null;
@@ -33,11 +38,43 @@ export interface AbstractContent {
     mdSummary?: string | null;
 }
 
+export interface AbstractContentInput {
+    elementType?: number;
+    elementSubType?: number | null;
+    content?: string | null;
+    custom_content?: string | null;
+    index?: number | null;
+    isSetProclamation?: boolean | null;
+    isSetEssence?: boolean | null;
+    operatorRole?: number | null;
+    operatorTinyId?: string | null;
+    fileName?: string | null;
+    tinyId?: Int64String | null;
+    msgSeq?: Int64String | null;
+    msgId?: Int64String | null;
+    emojiId?: number | null;
+    emojiType?: number | null;
+    localGrayTipType?: number | null;
+    grayTiPElement?: GrayTipElementInput | null;
+    textGiftElement?: TextGiftElementInput | null;
+    calendarElement?: CalendarElementInput | null;
+    channelStateElement?: ChannelStateElementInput | null;
+    onlineFileMsgCnt?: number | null;
+    mdSummary?: string | null;
+}
+
 export interface AccountInfo {
     uid?: string | null;
     uin?: Int64String | null;
     phoneNum?: string | null;
     openid?: OpenId | null;
+}
+
+export interface AccountInfoInput {
+    uid?: string | null;
+    uin?: Int64String | null;
+    phoneNum?: string | null;
+    openid?: OpenIdInput | null;
 }
 
 export interface ActionBarElement {
@@ -46,9 +83,20 @@ export interface ActionBarElement {
     keyboardStyle: KeyboardStyle;
 }
 
+export interface ActionBarElementInput {
+    rows?: RowInput[];
+    botAppid: Int64String;
+    keyboardStyle: KeyboardStyleInput;
+}
+
 export interface ActiveAlbum {
     isActiveAlbum: boolean;
     jumpUrl: string;
+}
+
+export interface ActiveAlbumInput {
+    isActiveAlbum?: boolean;
+    jumpUrl?: string;
 }
 
 export interface AdelieMsgAttr {
@@ -61,10 +109,22 @@ export interface AiAssistantChatElement {
     aiAssistantChatInfos: AiAssistantChatInfos[];
 }
 
+export interface AiAssistantChatElementInput {
+    aiAssistantChatInfos?: AiAssistantChatInfosInput[];
+}
+
 export interface AiAssistantChatInfos {
     chatType: ChatType;
     peerId: string;
     peerName: string;
+    msgIds?: Int64String[] | null;
+    timeRange?: TimeRange | null;
+}
+
+export interface AiAssistantChatInfosInput {
+    chatType: ChatType;
+    peerId?: string;
+    peerName?: string;
     msgIds?: Int64String[] | null;
     timeRange?: TimeRange | null;
 }
@@ -76,8 +136,19 @@ export interface AiAssistantCommonExtInfo {
     disableShowRefInfo: boolean;
 }
 
+export interface AiAssistantCommonExtInfoInput {
+    pushType?: number;
+    taskId: Int64String;
+    isPushDirect?: boolean;
+    disableShowRefInfo?: boolean;
+}
+
 export interface AiAssistantExtInfo {
     extraInfo: string;
+}
+
+export interface AiAssistantExtInfoInput {
+    extraInfo?: string;
 }
 
 export interface AiAssistantInfo {
@@ -88,14 +159,32 @@ export interface AiAssistantInfo {
     isRecallSilent: boolean;
 }
 
+export interface AiAssistantInfoInput {
+    attribute?: string;
+    stage?: string;
+    extraInfo?: string;
+    isRecalled?: boolean;
+    isRecallSilent?: boolean;
+}
+
 export interface AiChatPageCardsElement {
     chatPageCards: ChatPageCard[];
+}
+
+export interface AiChatPageCardsElementInput {
+    chatPageCards?: ChatPageCardInput[];
 }
 
 export interface AiVoiceInfo {
     groupCode: Int64String;
     voiceTimbreID: string;
     text: string;
+}
+
+export interface AiVoiceInfoInput {
+    groupCode: Int64String;
+    voiceTimbreID?: string;
+    text?: string;
 }
 
 export interface AioButton {
@@ -128,6 +217,12 @@ export interface AioOpGrayTipElement {
     operateType: number;
     peerUid: string;
     fromGrpCodeOfTmpChat: string;
+}
+
+export interface AioOpGrayTipElementInput {
+    operateType?: number;
+    peerUid?: string;
+    fromGrpCodeOfTmpChat?: string;
 }
 
 export interface AlbumInfo {
@@ -165,9 +260,50 @@ export interface AlbumInfo {
     comment_info: CellComment;
 }
 
+export interface AlbumInfoInput {
+    album_id?: string;
+    owner?: string;
+    name?: string;
+    desc?: string;
+    create_time: Int64String;
+    modify_time: Int64String;
+    last_upload_time: Int64String;
+    upload_number: Int64String;
+    cover?: MediasInput | null;
+    creator?: BlackListInput | null;
+    top_flag: Int64String;
+    busi_type?: number;
+    status?: number;
+    permission?: PermissionInput | null;
+    allow_share?: boolean;
+    is_subscribe?: boolean;
+    bitmap?: string;
+    is_share_album?: boolean;
+    share_album?: ShareAlbumInput | null;
+    qz_album_type?: number;
+    family_album?: FamilyAlbumInput | null;
+    lover_album?: LoverAlbumInput | null;
+    cover_type?: number;
+    travel_album?: TravelAlbum | null;
+    visitor_info?: CellVisitorInput | null;
+    default_desc?: string;
+    op_info?: OpInfoInput | null;
+    active_album?: ActiveAlbumInput | null;
+    memory_info?: MemoryInfoInput | null;
+    sort_type?: number;
+    like_info: CellLikeInput;
+    comment_info: CellCommentInput;
+}
+
 export interface AlbumList {
     albumId: string;
     albumName: string;
+    fileCount: Int64String;
+}
+
+export interface AlbumListInput {
+    albumId?: string;
+    albumName?: string;
     fileCount: Int64String;
 }
 
@@ -181,9 +317,24 @@ export interface AnonymousExtInfo {
     rankColor: string;
 }
 
+export interface AnonymousExtInfoInput {
+    anonymousFlag?: number;
+    anonymousId?: Uint8Array;
+    anonymousNick?: string;
+    headPicIndex: Int64String;
+    expireTime: Int64String;
+    bubbleId: Int64String;
+    rankColor?: string;
+}
+
 export interface Answer {
     question: string;
     answer: string;
+}
+
+export interface AnswerInput {
+    question?: string;
+    answer?: string;
 }
 
 export interface ArkElement {
@@ -193,10 +344,23 @@ export interface ArkElement {
     buildMultiMsgReqInfo?: BuildMultiMsgReqInfo | null;
 }
 
+export interface ArkElementInput {
+    bytesData?: string;
+    linkInfo?: LinkInfoInput | null;
+    subElementType?: number | null;
+    buildMultiMsgReqInfo?: BuildMultiMsgReqInfoInput | null;
+}
+
 export interface AttaReportData {
     sgrpStreamPginSourceName: string;
     sgrpVisitFrom: string;
     sgrpSessionId: string;
+}
+
+export interface AttaReportDataInput {
+    sgrpStreamPginSourceName?: string;
+    sgrpVisitFrom?: string;
+    sgrpSessionId?: string;
 }
 
 export interface Attr {
@@ -211,10 +375,28 @@ export interface Attr {
     family_role: number;
 }
 
+export interface AttrInput {
+    status?: number;
+    nick?: string;
+    priv?: number;
+    share_albumid?: string;
+    add_time: Int64String;
+    qa?: string;
+    join_time: Int64String;
+    total?: number;
+    family_role?: number;
+}
+
 export interface AudioSummary {
     duration: number;
     stt: string;
     note: string;
+}
+
+export interface AudioSummaryInput {
+    duration?: number;
+    stt?: string;
+    note?: string;
 }
 
 export interface AuthInfo {
@@ -240,6 +422,15 @@ export interface Author {
     uid: string;
 }
 
+export interface AuthorInput {
+    type?: number;
+    numId: Int64String;
+    strId?: string;
+    groupId: Int64String;
+    groupName?: string;
+    uid?: string;
+}
+
 export interface AuthorJump {
     tinyid: Int64String;
     followType: number;
@@ -251,12 +442,25 @@ export interface AutoReplyText {
     content: string;
 }
 
+export interface AutoReplyTextInput {
+    content?: string;
+}
+
 export interface AvRecordElement {
     type: number;
     time: Int64String;
     text: string;
     mainType: number;
     hasRead: boolean;
+    extraType?: number | null;
+}
+
+export interface AvRecordElementInput {
+    type?: number;
+    time: Int64String;
+    text?: string;
+    mainType?: number;
+    hasRead?: boolean;
     extraType?: number | null;
 }
 
@@ -274,6 +478,14 @@ export interface AvifTranscodeJpgAndGenAioThumbInfo {
     picHeight: Int64String;
 }
 
+export interface AvifTranscodeJpgAndGenAioThumbInfoInput {
+    avifPath?: string;
+    dstJpgPath?: string;
+    aioPath?: string | null;
+    picWidth: Int64String;
+    picHeight: Int64String;
+}
+
 export interface Banner {
     background: Icon;
     icon: Icon;
@@ -284,8 +496,8 @@ export interface Banner {
 }
 
 export interface BaseEmojiPathByIds {
-    emojiId: string;
-    type: number;
+    emojiId?: string;
+    type?: number;
 }
 
 export interface BaseEmojiPathInfo {
@@ -312,6 +524,21 @@ export interface BaseInfo {
     richBuffer: Uint8Array;
 }
 
+export interface BaseInfoInput {
+    qid?: string;
+    longNick?: string;
+    birthday_year?: number;
+    birthday_month?: number;
+    birthday_day?: number;
+    age?: number;
+    sex?: number;
+    eMail?: string;
+    phoneNum?: string;
+    categoryId?: number;
+    richTime?: number;
+    richBuffer?: Uint8Array;
+}
+
 export interface Batch {
     link_id: Int64String;
     desc: string;
@@ -335,16 +562,28 @@ export interface BatchExt {
     number_key: number;
 }
 
+export interface BatchExtInput {
+    key?: string;
+    value?: string;
+    number_key?: number;
+}
+
 export interface BindUin {
     bindUin: Int64String;
-    binduinUnread: number;
-    cookie: Uint8Array;
+    binduinUnread?: number;
+    cookie?: Uint8Array;
 }
 
 export interface BizErrorInfo {
     errCode: Int64String;
     errMsg: string;
     errTransInfo: Uint8Array;
+}
+
+export interface BizErrorInfoInput {
+    errCode: Int64String;
+    errMsg?: string;
+    errTransInfo?: Uint8Array;
 }
 
 export interface BlackList {
@@ -364,10 +603,33 @@ export interface BlackList {
     ditto_uin: string;
 }
 
+export interface BlackListInput {
+    uid?: string;
+    nick?: string;
+    yellow_info?: YellowInfoInput | null;
+    star_info?: StarInfoInput | null;
+    is_sweet?: boolean;
+    is_special?: boolean;
+    is_super_like?: boolean;
+    custom_id?: string;
+    poly_id?: string;
+    portrait?: string;
+    can_follow?: number;
+    isfollowed?: number;
+    uin?: string;
+    ditto_uin?: string;
+}
+
 export interface BlockGrayTipElement {
     peerUid: string;
     block: boolean;
     isBuddy: boolean;
+}
+
+export interface BlockGrayTipElementInput {
+    peerUid?: string;
+    block?: boolean;
+    isBuddy?: boolean;
 }
 
 export interface BotCommonInfo {
@@ -410,6 +672,11 @@ export interface BuddyElement {
     elem?: BuddyElementElem | null;
 }
 
+export interface BuddyElementInput {
+    type?: number;
+    elem?: BuddyElementElemInput | null;
+}
+
 export interface BuddyElementElem {
     time: Int64String;
     sourceId: number;
@@ -418,9 +685,22 @@ export interface BuddyElementElem {
     friendNick: string;
 }
 
+export interface BuddyElementElemInput {
+    time: Int64String;
+    sourceId?: number;
+    subSourceId?: number;
+    isInitiator?: boolean;
+    friendNick?: string;
+}
+
 export interface BuildMultiMsgReqInfo {
     srcMsgIds: Int64String[];
     srcContact: Contact;
+}
+
+export interface BuildMultiMsgReqInfoInput {
+    srcMsgIds?: Int64String[];
+    srcContact: ContactInput;
 }
 
 export interface Button {
@@ -437,6 +717,12 @@ export interface C2cUserInfo {
     tempSessionKey: Uint8Array;
 }
 
+export interface C2cUserInfoInput {
+    accountType?: number;
+    uid?: string;
+    tempSessionKey?: Uint8Array;
+}
+
 export interface CalendarElement {
     summary: string;
     msg: string;
@@ -445,15 +731,34 @@ export interface CalendarElement {
     schema: string;
 }
 
+export interface CalendarElementInput {
+    summary?: string;
+    msg?: string;
+    expireTimeMs: Int64String;
+    schemaType?: number;
+    schema?: string;
+}
+
 export interface CellBottomRecomm {
     title: string;
     icon_token: string;
     action_url: string;
 }
 
+export interface CellBottomRecommInput {
+    title?: string;
+    icon_token?: string;
+    action_url?: string;
+}
+
 export interface CellComment {
     num: number;
     comments: StComment[];
+}
+
+export interface CellCommentInput {
+    num?: number;
+    comments?: StCommentInput[];
 }
 
 export interface CellCommon {
@@ -467,9 +772,25 @@ export interface CellCommon {
     extend_info: MapInfo[];
 }
 
+export interface CellCommonInput {
+    app_id?: number;
+    sub_id?: number;
+    time: Int64String;
+    feed_id?: string;
+    cur_like_key?: string;
+    biz_id?: number;
+    client_key?: string;
+    extend_info?: MapInfoInput[];
+}
+
 export interface CellLbs {
     lbs?: Lbs | null;
     icon_token: string;
+}
+
+export interface CellLbsInput {
+    lbs?: LbsInput | null;
+    icon_token?: string;
 }
 
 export interface CellLike {
@@ -477,6 +798,13 @@ export interface CellLike {
     liked: boolean;
     like_mans: StLikeMan[];
     text: string;
+}
+
+export interface CellLikeInput {
+    num?: number;
+    liked?: boolean;
+    like_mans?: StLikeManInput[];
+    text?: string;
 }
 
 export interface CellMedia {
@@ -489,8 +817,22 @@ export interface CellMedia {
     album_upload_num: number;
 }
 
+export interface CellMediaInput {
+    media_items?: MediasInput[];
+    album_name?: string;
+    album_id?: string;
+    upload_num?: number;
+    batch_id: Int64String;
+    album_cover?: PicInfoInput | null;
+    album_upload_num?: number;
+}
+
 export interface CellQunInfo {
     qun_id: string;
+}
+
+export interface CellQunInfoInput {
+    qun_id?: string;
 }
 
 export interface CellSpaceInfo {
@@ -498,14 +840,29 @@ export interface CellSpaceInfo {
     space_type: number;
 }
 
+export interface CellSpaceInfoInput {
+    space_id?: string;
+    space_type?: number;
+}
+
 export interface CellSummary {
     summary: Content[];
     has_more: boolean;
 }
 
+export interface CellSummaryInput {
+    summary?: ContentInput[];
+    has_more?: boolean;
+}
+
 export interface CellTitle {
     title: Content[];
     title_url: string;
+}
+
+export interface CellTitleInput {
+    title?: ContentInput[];
+    title_url?: string;
 }
 
 export interface CellVisitor {
@@ -514,9 +871,20 @@ export interface CellVisitor {
     visitors?: BlackList[] | null;
 }
 
+export interface CellVisitorInput {
+    view_num?: number;
+    visitor_num?: number;
+    visitors?: BlackListInput[] | null;
+}
+
 export interface CertificationInfo {
     flag: number;
     organization: string;
+}
+
+export interface CertificationInfoInput {
+    flag?: number;
+    organization?: string;
 }
 
 export interface ChannState {
@@ -524,6 +892,13 @@ export interface ChannState {
     priority: number;
     updateTs: Int64String;
     channelStateStr: string;
+}
+
+export interface ChannStateInput {
+    channelState?: number;
+    priority?: number;
+    updateTs: Int64String;
+    channelStateStr?: string;
 }
 
 export interface ChannelStateElement {
@@ -542,9 +917,25 @@ export interface ChannelStateElement {
     channStateList: ChannState[];
 }
 
+export interface ChannelStateElementInput {
+    guildId: Int64String;
+    channelId: Int64String;
+    memberCount?: number;
+    memberMax?: number;
+    firstMemberTinyid: Int64String;
+    firstMemberDisplayName?: string;
+    guildState?: number;
+    channelState?: number;
+    channelStateReq: Int64String;
+    updateTime: Int64String;
+    roomId: Int64String;
+    roomTitle?: string;
+    channStateList?: ChannStateInput[];
+}
+
 export interface ChatInfo {
     chatType: ChatType;
-    peerUid: string;
+    peerUid?: string;
 }
 
 export interface ChatPageCard {
@@ -555,10 +946,18 @@ export interface ChatPageCard {
     chatId: string;
 }
 
+export interface ChatPageCardInput {
+    cardType?: number;
+    todoCardData: TodoCardDataInput;
+    subscriptionCardData: SubscriptionCardDataInput;
+    cardTag?: string;
+    chatId?: string;
+}
+
 export interface ClientInfo {
-    platform: number;
-    version: string;
-    build_num: number;
+    platform?: number;
+    version?: string;
+    build_num?: number;
 }
 
 export interface CollectionFileInfo {
@@ -575,6 +974,22 @@ export interface CollectionFileInfo {
     savePath: string;
     defaultPath: string;
     thumbPicPath: string;
+}
+
+export interface CollectionFileInfoInput {
+    src?: number;
+    uid: Int64String;
+    bid?: number;
+    fid?: string;
+    name?: string;
+    size: Int64String;
+    md5?: string;
+    sha1?: string;
+    category?: number;
+    nt_uid?: string;
+    savePath?: string;
+    defaultPath?: string;
+    thumbPicPath?: string;
 }
 
 export interface CollectionItem {
@@ -598,6 +1013,27 @@ export interface CollectionItem {
     topTime: Int64String;
 }
 
+export interface CollectionItemInput {
+    cid?: string;
+    type?: CollectionType;
+    status?: number;
+    author: AuthorInput;
+    bid?: number;
+    category?: number;
+    createTime: Int64String;
+    collectTime: Int64String;
+    modifyTime: Int64String;
+    sequence: Int64String;
+    shareUrl?: string;
+    customGroupId?: number;
+    securityBeat?: boolean;
+    bizDataList?: string[];
+    bizKey?: string;
+    qzoneUgcKey?: string;
+    summary?: SummaryInput | null;
+    topTime: Int64String;
+}
+
 export interface CollectionPicInfo {
     uri: string;
     md5: string;
@@ -613,6 +1049,21 @@ export interface CollectionPicInfo {
     savePath: string;
 }
 
+export interface CollectionPicInfoInput {
+    uri?: string;
+    md5?: string;
+    sha1?: string;
+    name?: string;
+    note?: string;
+    width?: number;
+    height?: number;
+    size?: number;
+    type?: number;
+    owner: AuthorInput;
+    picId?: string;
+    savePath?: string;
+}
+
 export interface CommandInfos {
     id: number;
     name: string;
@@ -626,6 +1077,10 @@ export interface CommandInfos {
 
 export interface Comment {
     num: number;
+}
+
+export interface CommentInput {
+    num?: number;
 }
 
 export interface CommonFileInfo {
@@ -659,6 +1114,37 @@ export interface CommonFileInfo {
     filePath?: string | null;
 }
 
+export interface CommonFileInfoInput {
+    fileModelId: Int64String;
+    msgId: Int64String;
+    elemId: Int64String;
+    uuid?: string;
+    subId?: string;
+    fileName?: string;
+    fileSize: Int64String;
+    msgTime: Int64String;
+    peerUid?: string;
+    chatType?: ChatType;
+    md5?: string;
+    md510m?: string;
+    sha?: string;
+    sha3?: string;
+    parent?: string | null;
+    favId?: string | null;
+    bizType?: number | null;
+    picThumbPath?: Map<number, string> | null;
+    sourceType?: number | null;
+    extensionFields?: Uint8Array | null;
+    fileAssistantModelMainKey?: Int64String | null;
+    fileAssistantID?: string | null;
+    fileUploaderUin?: Int64String | null;
+    fileUploaderUid?: string | null;
+    fileUploaderNick?: string | null;
+    fileWidth?: number | null;
+    fileHeight?: number | null;
+    filePath?: string | null;
+}
+
 export interface CompareC2cMsgOrderParam {
     msgId: Int64String;
     msgSeq: Int64String;
@@ -673,6 +1159,17 @@ export interface Config {
     reqTargetAccountType: number;
     account: string;
     accountType: number;
+    transInfoMap: Map<string, Uint8Array>;
+}
+
+export interface ConfigInput {
+    sendTimeout?: number;
+    sendTimeoutOnSlowNet?: number;
+    resendNum?: number;
+    sendOptions?: number;
+    reqTargetAccountType?: number;
+    account?: string;
+    accountType?: number;
     transInfoMap: Map<string, Uint8Array>;
 }
 
@@ -691,6 +1188,12 @@ export interface Contact {
     guildId: string;
 }
 
+export interface ContactInput {
+    chatType: ChatType;
+    peerUid?: string;
+    guildId?: string;
+}
+
 export interface Content {
     type: number;
     content: string;
@@ -700,6 +1203,17 @@ export interface Content {
     url: string;
     uin: string;
     media_items: Medias[];
+}
+
+export interface ContentInput {
+    type?: number;
+    content?: string;
+    uid?: string;
+    name?: string;
+    who?: number;
+    url?: string;
+    uin?: string;
+    media_items?: MediasInput[];
 }
 
 export interface ContentList {
@@ -714,6 +1228,13 @@ export interface CoreInfo {
     remark?: string | null;
 }
 
+export interface CoreInfoInput {
+    uid?: string;
+    uin: Int64String;
+    nick?: string | null;
+    remark?: string | null;
+}
+
 export interface Cover {
     id: string;
     urls: Url[];
@@ -722,14 +1243,32 @@ export interface Cover {
     height: Int64String;
 }
 
+export interface CoverInput {
+    id?: string;
+    urls?: UrlInput[];
+    localCachePath?: string;
+    width: Int64String;
+    height: Int64String;
+}
+
 export interface CreateGroup {
     memberInfo: MemberInfo[];
+}
+
+export interface CreateGroupInput {
+    memberInfo?: MemberInfoInput[];
 }
 
 export interface CustomStatus {
     faceId: Int64String;
     faceType: Int64String;
     wording: string;
+}
+
+export interface CustomStatusInput {
+    faceId: Int64String;
+    faceType: Int64String;
+    wording?: string;
 }
 
 export interface CustomStatusDescInfo {
@@ -739,11 +1278,18 @@ export interface CustomStatusDescInfo {
     updateInterval: number;
 }
 
+export interface CustomStatusDescInfoInput {
+    hasCustomInfo?: number;
+    customDesc?: string;
+    customModel?: string;
+    updateInterval?: number;
+}
+
 export interface CustomUnread {
-    type: number;
-    key: number;
-    unreadNum: number;
-    status: number;
+    type?: number;
+    key?: number;
+    unreadNum?: number;
+    status?: number;
 }
 
 export interface DebugNotifyInfo {
@@ -756,13 +1302,24 @@ export interface DefaultIdentity {
     identities: Identity;
 }
 
+export interface DefaultIdentityInput {
+    clientId?: number;
+    identities: IdentityInput;
+}
+
 export interface DesktopPathConfig {
-    account_path: string;
+    account_path?: string;
 }
 
 export interface DeviceNameAuthorizationStatus {
     deviceName: string;
     authorizationStatus: number;
+    userData?: string | null;
+}
+
+export interface DeviceNameAuthorizationStatusInput {
+    deviceName?: string;
+    authorizationStatus?: number;
     userData?: string | null;
 }
 
@@ -776,9 +1333,24 @@ export interface DirectMsgMember {
     memberType: number;
 }
 
+export interface DirectMsgMemberInput {
+    tinyId: Int64String;
+    srcGuildId: Int64String;
+    srcGuildName?: string;
+    nickName?: string;
+    memberName?: string;
+    msgNotifyType?: number;
+    memberType?: number;
+}
+
 export interface EmojiAd {
     url: string;
     desc: string;
+}
+
+export interface EmojiAdInput {
+    url?: string;
+    desc?: string;
 }
 
 export interface EmojiLike {
@@ -788,9 +1360,21 @@ export interface EmojiLike {
     isClicked: boolean;
 }
 
+export interface EmojiLikeInput {
+    emojiId?: string;
+    emojiType: Int64String;
+    likesCnt: Int64String;
+    isClicked?: boolean;
+}
+
 export interface EmojiMall {
     packageId: number;
     emojiId: number;
+}
+
+export interface EmojiMallInput {
+    packageId?: number;
+    emojiId?: number;
 }
 
 export interface EmojiReplyElement {
@@ -801,6 +1385,14 @@ export interface EmojiReplyElement {
     emojiType: number;
 }
 
+export interface EmojiReplyElementInput {
+    tinyId: Int64String;
+    msgSeq: Int64String;
+    msgId: Int64String;
+    emojiId?: number;
+    emojiType?: number;
+}
+
 export interface EmojiZplan {
     actionId: number;
     actionName: string;
@@ -808,6 +1400,15 @@ export interface EmojiZplan {
     playerNumber: number;
     peerUid: Int64String;
     bytesReserveInfo: string;
+}
+
+export interface EmojiZplanInput {
+    actionId?: number;
+    actionName?: string;
+    actionType?: number;
+    playerNumber?: number;
+    peerUid: Int64String;
+    bytesReserveInfo?: string;
 }
 
 export interface EmptyPageExtraInfo {
@@ -825,10 +1426,24 @@ export interface ErrorInfo {
     bizErrorInfo: BizErrorInfo;
 }
 
+export interface ErrorInfoInput {
+    stepErr?: number;
+    detailErrCode: Int64String;
+    srvErrCode: Int64String;
+    errMsg?: string;
+    bizErrorInfo: BizErrorInfoInput;
+}
+
 export interface EssenceElement {
     tinyId: Int64String;
     msgSeq: Int64String;
     isSetEssence: number;
+}
+
+export interface EssenceElementInput {
+    tinyId: Int64String;
+    msgSeq: Int64String;
+    isSetEssence?: number;
 }
 
 export interface Event {
@@ -848,9 +1463,22 @@ export interface Events {
     copywriter: string;
 }
 
+export interface EventsInput {
+    time: Int64String;
+    type?: number;
+    content?: string;
+    copywriter?: string;
+}
+
 export interface ExtAttr {
     game_session?: TmpChatInfo | null;
     service_assistant_session?: ServiceAssistantSession | null;
+    msgStatus?: MsgStatus | null;
+}
+
+export interface ExtAttrInput {
+    game_session?: TmpChatInfoInput | null;
+    service_assistant_session?: ServiceAssistantSessionInput | null;
     msgStatus?: MsgStatus | null;
 }
 
@@ -861,10 +1489,23 @@ export interface ExtBizInfo {
     bizTransInfo: Uint8Array;
 }
 
+export interface ExtBizInfoInput {
+    picExtBizInfo: PicExtBizInfoInput;
+    videoExtBizInfo: VideoExtBizInfoInput;
+    busiType?: number;
+    bizTransInfo?: Uint8Array;
+}
+
 export interface ExtInfo {
     originalParameter: string;
     bigParameter: string;
     thumbParameter: string;
+}
+
+export interface ExtInfoInput {
+    originalParameter?: string;
+    bigParameter?: string;
+    thumbParameter?: string;
 }
 
 export interface ExtModel {
@@ -899,11 +1540,50 @@ export interface ExtModel {
     recentOperationType: number;
 }
 
+export interface ExtModelInput {
+    jobId: Int64String;
+    elmentId: Int64String;
+    peerUin: Int64String;
+    fileUrl?: string | null;
+    weiyunUuid?: string | null;
+    weiyunLinkedJobID: Int64String;
+    zipFileId?: string | null;
+    zipRealtiveId?: string | null;
+    operationType?: number;
+    uniMsgSeq: Int64String;
+    msgUid: Int64String;
+    sourceType?: number;
+    destType?: number;
+    isUploadProcessing?: boolean;
+    extensionFields?: Uint8Array | null;
+    isFromDataMigration?: boolean;
+    isDuplicateFile?: boolean;
+    duplicateFileJobId?: Int64String | null;
+    duplicateFileAssistantId?: string | null;
+    lastSuccessTime: Int64String;
+    lastModifiedTime?: Int64String | null;
+    isNotifyUpdateStatus?: boolean | null;
+    fileAlbumIdentifier?: string;
+    isMsgRecall?: boolean;
+    notExistWhenEntering?: boolean;
+    tencentDocId: Int64String;
+    busId?: number;
+    recentUseTime: Int64String;
+    recentOperationType?: number;
+}
+
 export interface ExtOnlineBusinessInfo {
     buf: Uint8Array;
     customStatus?: CustomStatus | null;
     videoBizInfo: VideoBizInfo;
     videoInfo: VideoInfo;
+}
+
+export interface ExtOnlineBusinessInfoInput {
+    buf?: Uint8Array;
+    customStatus?: CustomStatusInput | null;
+    videoBizInfo: VideoBizInfoInput;
+    videoInfo: VideoInfoInput;
 }
 
 export interface ExtendBusinessAttr {
@@ -922,10 +1602,27 @@ export interface FaceBubbleElement {
     yellowFaceInfo?: YellowFaceInfo | null;
 }
 
+export interface FaceBubbleElementInput {
+    faceType?: number;
+    faceCount?: number | null;
+    faceSummary?: string | null;
+    faceFlag?: number | null;
+    content?: string | null;
+    oldVersionStr?: string | null;
+    others?: string | null;
+    yellowFaceInfo?: YellowFaceInfoInput | null;
+}
+
 export interface FaceElem {
     faceIndex: number;
     faceText?: string | null;
     faceType: number;
+}
+
+export interface FaceElemInput {
+    faceIndex?: number;
+    faceText?: string | null;
+    faceType?: number;
 }
 
 export interface FaceElement {
@@ -954,8 +1651,38 @@ export interface FaceElement {
     chainCount?: number | null;
 }
 
+export interface FaceElementInput {
+    faceIndex?: number;
+    faceText?: string | null;
+    faceType?: number;
+    packId?: string | null;
+    stickerId?: string | null;
+    sourceType?: number | null;
+    stickerType?: number | null;
+    resultId?: string | null;
+    surpriseId?: string | null;
+    randomType?: number | null;
+    imageType?: number | null;
+    pokeType?: number | null;
+    spokeSummary?: string | null;
+    doubleHit?: number | null;
+    vaspokeId?: number | null;
+    vaspokeName?: string | null;
+    vaspokeMinver?: string | null;
+    pokeStrength?: number | null;
+    msgType?: number | null;
+    faceBubbleCount?: number | null;
+    oldVersionStr?: string | null;
+    pokeFlag?: number | null;
+    chainCount?: number | null;
+}
+
 export interface FamilyAlbum {
     birth_time: string;
+}
+
+export interface FamilyAlbumInput {
+    birth_time?: string;
 }
 
 export interface Feature {
@@ -979,12 +1706,25 @@ export interface FeedBackData {
     optStatus: number;
 }
 
+export interface FeedBackDataInput {
+    opt?: number;
+    optStatus?: number;
+}
+
 export interface FeedBackStateInfo {
     likeOrDislike: number;
 }
 
+export interface FeedBackStateInfoInput {
+    likeOrDislike?: number;
+}
+
 export interface FeedData {
     feeds: FeedData.Feed[];
+}
+
+export interface FeedDataInput {
+    feeds?: FeedData.FeedInput[];
 }
 
 export interface FeedMsgElement {
@@ -992,11 +1732,23 @@ export interface FeedMsgElement {
     content: string;
 }
 
+export interface FeedMsgElementInput {
+    tinyId: Int64String;
+    content?: string;
+}
+
 export interface Feedback {
     shortcutId: number;
     desc: Uint8Array;
     param: Uint8Array;
     dynamicTable: string;
+}
+
+export interface FeedbackInput {
+    shortcutId?: number;
+    desc?: Uint8Array;
+    param?: Uint8Array;
+    dynamicTable?: string;
 }
 
 export interface File {
@@ -1019,6 +1771,28 @@ export interface File {
     isHidden: boolean;
     childCount: number;
     encrypted: boolean;
+}
+
+export interface FileInput {
+    fileId?: string;
+    nodeType?: number;
+    fileType?: number;
+    dirType?: number;
+    pathOnDesktop?: string;
+    name?: string;
+    fileSize: Int64String;
+    creationTime: Int64String;
+    lastModificationTime: Int64String;
+    downloadState?: number;
+    downloadProgress: Int64String;
+    downloadSpeed: Int64String;
+    localSavePath?: string | null;
+    searchHitInfo?: SearchHitInfoInput[];
+    thumbPath?: string | null;
+    parentFileIds?: string[];
+    isHidden?: boolean;
+    childCount?: number;
+    encrypted?: boolean;
 }
 
 export interface FileAssistantModel {
@@ -1063,6 +1837,48 @@ export interface FileAssistantModel {
     srvFileId: string;
 }
 
+export interface FileAssistantModelInput {
+    id?: string;
+    fileName?: string;
+    fileNameHits?: RemarkHitInput[];
+    fileStatus?: FileAssistantStatus;
+    fileSize: Int64String;
+    isSend?: boolean;
+    source?: FileAssistantSource;
+    fileTime: Int64String;
+    expTime: Int64String;
+    session?: FileAssistantSessionInput | null;
+    thumbPath?: string;
+    filePath?: string;
+    msgId: Int64String;
+    chatType?: ChatType;
+    peerUid?: string;
+    guildId?: string;
+    sourceDesc?: string;
+    msg?: MsgRecordInput | null;
+    msgSeq: Int64String;
+    peerUin: Int64String;
+    fileUuid?: string | null;
+    fileMd5?: string | null;
+    fileSha?: string | null;
+    picHeight?: number;
+    picWidth?: number;
+    progress: Int64String;
+    isFileExist?: boolean;
+    fileFullMd5?: string | null;
+    fileSha3?: string | null;
+    fileIDCrc?: string | null;
+    msgRandom: Int64String;
+    clientSeq: Int64String;
+    extModel?: ExtModelInput | null;
+    elemId: Int64String;
+    fileBizType?: FileAssistantFileBizType;
+    fileNameExtension?: number;
+    fileSetId?: string;
+    cliFileId?: string;
+    srvFileId?: string;
+}
+
 export interface FileAssistantSession {
     context?: string | null;
     uid: string;
@@ -1090,6 +1906,35 @@ export interface FileAssistantSession {
     guildNameHits: RemarkHit[];
     channelName: string;
     channelNameHits: RemarkHit[];
+}
+
+export interface FileAssistantSessionInput {
+    context?: string | null;
+    uid?: string;
+    uin: Int64String;
+    nick?: string;
+    nickHits?: RemarkHitInput[];
+    remark?: string;
+    remarkHits?: RemarkHitInput[];
+    memberCard?: string;
+    memberCardHits?: RemarkHitInput[];
+    groupCode: Int64String;
+    groupName?: string;
+    groupNameHits?: RemarkHitInput[];
+    groupRemark?: string;
+    groupRemarkHits?: RemarkHitInput[];
+    count?: number;
+    peerUid?: string;
+    peerNick?: string;
+    peerNickHits?: RemarkHitInput[];
+    peerRemark?: string;
+    peerRemarkHits?: RemarkHitInput[];
+    guildId?: string;
+    channelId?: string;
+    guildName?: string;
+    guildNameHits?: RemarkHitInput[];
+    channelName?: string;
+    channelNameHits?: RemarkHitInput[];
 }
 
 export interface FileElement {
@@ -1123,8 +1968,43 @@ export interface FileElement {
     isInApplicationDataPath?: boolean | null;
 }
 
+export interface FileElementInput {
+    fileMd5?: string;
+    fileName?: string;
+    filePath?: string;
+    fileSize: Int64String;
+    picHeight?: number | null;
+    picWidth?: number | null;
+    picThumbPath?: Map<number, string> | null;
+    expireTime?: Int64String | null;
+    file10MMd5?: string;
+    fileSha?: string;
+    fileSha3?: string;
+    videoDuration?: number | null;
+    transferStatus?: number | null;
+    progress?: number | null;
+    invalidState?: number | null;
+    fileUuid?: string;
+    fileSubId?: string;
+    thumbFileSize?: number;
+    fileBizId?: number | null;
+    thumbMd5?: string | null;
+    folderId?: string | null;
+    fileGroupIndex?: number | null;
+    fileTransType?: number | null;
+    subElementType?: number | null;
+    storeID?: number;
+    faSource?: number | null;
+    extensionFields?: Uint8Array | null;
+    isInApplicationDataPath?: boolean | null;
+}
+
 export interface FileReceiptElement {
     fileName: string;
+}
+
+export interface FileReceiptElementInput {
+    fileName?: string;
 }
 
 export interface FileSummary {
@@ -1132,11 +2012,23 @@ export interface FileSummary {
     srcFileInfo: CollectionFileInfo;
 }
 
+export interface FileSummaryInput {
+    fileInfo: CollectionFileInfoInput;
+    srcFileInfo: CollectionFileInfoInput;
+}
+
 export interface FileType {
     klass: number;
     pictureFormat: number;
     videoCodecFormat: number;
     audioCodecFormat: number;
+}
+
+export interface FileTypeInput {
+    klass?: number;
+    pictureFormat?: number;
+    videoCodecFormat?: number;
+    audioCodecFormat?: number;
 }
 
 export interface FilterMsgElement {
@@ -1169,6 +2061,36 @@ export interface FilterMsgElement {
     isInApplicationDataPath?: boolean | null;
 }
 
+export interface FilterMsgElementInput {
+    filterId?: string;
+    filePath?: string;
+    fileName?: string;
+    videoMd5?: string;
+    thumbMd5?: string;
+    fileTime?: number;
+    thumbSize?: number;
+    fileFormat?: number;
+    fileSize: Int64String;
+    thumbWidth?: number;
+    thumbHeight?: number;
+    busiType?: number;
+    subBusiType?: number;
+    thumbPath?: Map<number, string> | null;
+    transferStatus?: number | null;
+    progress?: number | null;
+    invalidState?: number | null;
+    fileUuid?: string;
+    fileSubId?: string;
+    fileBizId?: number | null;
+    originVideoMd5?: string;
+    importRichMediaContext?: Uint8Array | null;
+    sourceVideoCodecFormat?: number;
+    storeID?: number;
+    original?: boolean;
+    videoFrom?: number;
+    isInApplicationDataPath?: boolean | null;
+}
+
 export interface FindPageRecommendGroupInfo {
     isEnd: boolean;
     curPage: number;
@@ -1189,6 +2111,13 @@ export interface FlashTransferInfo {
     thnumbnail: Cover;
 }
 
+export interface FlashTransferInfoInput {
+    filesetId?: string;
+    name?: string;
+    fileSize: Int64String;
+    thnumbnail: CoverInput;
+}
+
 export interface FolderInfo {
     folderId: string;
     parentFolderId: string;
@@ -1204,16 +2133,22 @@ export interface FolderInfo {
 }
 
 export interface FolderUnread {
-    folderType: number;
-    folderStatus: number;
-    folderUnread: number;
-    timeStamp: number;
+    folderType?: number;
+    folderStatus?: number;
+    folderUnread?: number;
+    timeStamp?: number;
 }
 
 export interface FoldingInfo {
     beatType: number;
     greyPrompt: string;
     toast: string;
+}
+
+export interface FoldingInfoInput {
+    beatType?: number;
+    greyPrompt?: string;
+    toast?: string;
 }
 
 export interface ForwardMsgElement {
@@ -1223,9 +2158,22 @@ export interface ForwardMsgElement {
     bytesData: string;
 }
 
+export interface ForwardMsgElementInput {
+    srcMsgIds?: string[];
+    srcContact: ContactInput;
+    forwardMsgId?: string;
+    bytesData?: string;
+}
+
 export interface FreqLimitInfo {
     isLimited: number;
     leftCount: number;
+    limitTimestamp: Int64String;
+}
+
+export interface FreqLimitInfoInput {
+    isLimited?: number;
+    leftCount?: number;
     limitTimestamp: Int64String;
 }
 
@@ -1244,8 +2192,18 @@ export interface GProClientIdentity {
     identityBytes: IdentityBytes;
 }
 
+export interface GProClientIdentityInput {
+    clientId?: number;
+    desc?: string;
+    identityBytes: IdentityBytesInput;
+}
+
 export interface GProFeedReportData {
     feed: StFeed | null;
+}
+
+export interface GProFeedReportDataInput {
+    feed: StFeedInput | null;
 }
 
 export interface GProScheduleSendArkGuildInfo {
@@ -1258,6 +2216,11 @@ export interface GallerySummary {
     notes: string;
 }
 
+export interface GallerySummaryInput {
+    picList?: CollectionPicInfoInput[];
+    notes?: string;
+}
+
 export interface GetSchoolNameRsp {
     name: string;
 }
@@ -1267,6 +2230,13 @@ export interface GiphyElement {
     isClip: boolean;
     width: number;
     height: number;
+}
+
+export interface GiphyElementInput {
+    id?: string;
+    isClip?: boolean;
+    width?: number;
+    height?: number;
 }
 
 export interface Gps {
@@ -1292,8 +2262,18 @@ export interface GrayAbstractType {
     reportType: number;
 }
 
+export interface GrayAbstractTypeInput {
+    mainType?: number;
+    subType?: number;
+    reportType?: number;
+}
+
 export interface GrayTip {
     grayType: number;
+}
+
+export interface GrayTipInput {
+    grayType?: number;
 }
 
 export interface GrayTipElement {
@@ -1314,9 +2294,32 @@ export interface GrayTipElement {
     walletGrayTipElement?: WalletGrayTipElement | null;
 }
 
+export interface GrayTipElementInput {
+    subElementType: GrayTipElementSubType;
+    revokeElement?: RevokeElementInput | null;
+    proclamationElement?: ProclamationElementInput | null;
+    emojiReplyElement?: EmojiReplyElementInput | null;
+    groupElement?: GroupElementInput | null;
+    buddyElement?: BuddyElementInput | null;
+    feedMsgElement?: FeedMsgElementInput | null;
+    essenceElement?: EssenceElementInput | null;
+    xmlElement?: XmlElementInput | null;
+    fileReceiptElement?: FileReceiptElementInput | null;
+    localGrayTipElement?: LocalGrayTipElementInput | null;
+    blockGrayTipElement?: BlockGrayTipElementInput | null;
+    aioOpGrayTipElement?: AioOpGrayTipElementInput | null;
+    jsonGrayTipElement?: JsonGrayElementInput | null;
+    walletGrayTipElement?: WalletGrayTipElementInput | null;
+}
+
 export interface GroupDragonLadder {
     dragonLadderId: Int64String;
     selfItemOffsets: number[];
+}
+
+export interface GroupDragonLadderInput {
+    dragonLadderId: Int64String;
+    selfItemOffsets?: number[];
 }
 
 export interface GroupElement {
@@ -1332,6 +2335,21 @@ export interface GroupElement {
     createGroup?: CreateGroup | null;
     memberAdd?: MemberAdd | null;
     shutUp?: ShutUp | null;
+}
+
+export interface GroupElementInput {
+    type: GroupGrayElementType;
+    role?: GroupGrayElementRole;
+    groupName?: string;
+    memberUid?: string;
+    memberNick?: string;
+    memberRemark?: string;
+    adminUid?: string;
+    adminNick?: string;
+    adminRemark?: string;
+    createGroup?: CreateGroupInput | null;
+    memberAdd?: MemberAddInput | null;
+    shutUp?: ShutUpInput | null;
 }
 
 export interface GroupFileCommonResult {
@@ -1414,9 +2432,19 @@ export interface GroupRecommendInfo {
     firstShow: boolean;
 }
 
+export interface GroupRecommendInfoInput {
+    appId?: number;
+    lastPage?: number;
+    classParam?: string;
+    className?: string;
+    sessionInfo?: Uint8Array;
+    styleType?: number;
+    firstShow?: boolean;
+}
+
 export interface GroupSpecialFocusMember {
     uin: Int64String;
-    uid: string;
+    uid?: string;
 }
 
 export interface GroupUserInfo {
@@ -1434,6 +2462,15 @@ export interface GuildAgentInfo {
     welcomeData?: WelcomeData | null;
     feedData?: FeedData | null;
     grayTip?: GrayTip | null;
+    queryMsgSeq: Int64String;
+}
+
+export interface GuildAgentInfoInput {
+    thinkTime: Int64String;
+    dataReport?: string;
+    welcomeData?: WelcomeDataInput | null;
+    feedData?: FeedDataInput | null;
+    grayTip?: GrayTipInput | null;
     queryMsgSeq: Int64String;
 }
 
@@ -1464,6 +2501,33 @@ export interface GuildContactInfo {
     commonNotifyFlag: Int64String;
 }
 
+export interface GuildContactInfoInput {
+    guildId?: string;
+    channelId?: string;
+    unreadCntInfo: UnreadCntInfoInput;
+    guildName?: string;
+    channelName?: string;
+    channelType?: number;
+    nodeSubType?: number;
+    activityType?: number;
+    channel_High_Light?: boolean;
+    avatar_seq: Int64String;
+    msg_type: Int64String;
+    msg_seq: Int64String;
+    is_sticky?: boolean;
+    is_entered?: boolean;
+    isShowChannelName?: boolean;
+    grayAbstractType: GrayAbstractTypeInput;
+    feed_id?: string | null;
+    schema?: string;
+    tocken?: Uint8Array | null;
+    redAbstractType: GrayAbstractTypeInput;
+    unNotifyFlag?: number;
+    newPostUnreadCnt?: number;
+    abstractList?: AbstractInput[];
+    commonNotifyFlag: Int64String;
+}
+
 export interface GuildInfos {
     guildId: Int64String;
     guildName: string;
@@ -1483,10 +2547,10 @@ export interface GuildJump {
 }
 
 export interface GuildUnread {
-    grpProUnread: number;
-    grpProPsvboxUnread: number;
-    grpProSubscribedUnread: number;
-    grpGuildUnread: number;
+    grpProUnread?: number;
+    grpProPsvboxUnread?: number;
+    grpProSubscribedUnread?: number;
+    grpGuildUnread?: number;
 }
 
 export interface HotEvent {
@@ -1544,16 +2608,36 @@ export interface Identity {
     thirdPartyDataJson: Uint8Array;
 }
 
+export interface IdentityInput {
+    type?: number;
+    value?: string;
+    identityType?: number;
+    thirdPartyData?: Uint8Array;
+    thirdPartyDataJson?: Uint8Array;
+}
+
 export interface IdentityBytes {
     clientId: number;
     identitys: Identity[];
     defaultIdentities: DefaultIdentity[];
 }
 
+export interface IdentityBytesInput {
+    clientId?: number;
+    identitys?: IdentityInput[];
+    defaultIdentities?: DefaultIdentityInput[];
+}
+
 export interface Image {
     url: string;
     width: number;
     height: number;
+}
+
+export interface ImageInput {
+    url?: string;
+    width?: number;
+    height?: number;
 }
 
 export interface IndexNode {
@@ -1565,6 +2649,17 @@ export interface IndexNode {
     subType: number;
     storeAppid: number;
     bigDataAppid: number;
+}
+
+export interface IndexNodeInput {
+    fileInfo: IndexNode.FileInfoInput;
+    fileUuid?: string;
+    storeId?: number;
+    uploadTime: Int64String;
+    ttl: Int64String;
+    subType?: number;
+    storeAppid?: number;
+    bigDataAppid?: number;
 }
 
 export interface InfoBg {
@@ -1580,6 +2675,10 @@ export interface InfoGroup {
     infos: Infos[];
 }
 
+export interface InfoGroupInput {
+    infos?: Infos[];
+}
+
 export interface Infos {
     groupCode: Int64String;
     isConfGroup: number;
@@ -1593,6 +2692,12 @@ export interface InlineKeyboardElement {
     rows: Row[];
     botAppid: Int64String;
     keyboardStyle: KeyboardStyle;
+}
+
+export interface InlineKeyboardElementInput {
+    rows?: RowInput[];
+    botAppid: Int64String;
+    keyboardStyle: KeyboardStyleInput;
 }
 
 export interface InputBox {
@@ -1621,9 +2726,20 @@ export interface Intimate {
     mutual: Mutual[];
 }
 
+export interface IntimateInput {
+    iconFlag?: number;
+    isListenTogetherOpen?: boolean;
+    mutual?: MutualInput[];
+}
+
 export interface Inviter {
     uid: string;
     name: string;
+}
+
+export interface InviterInput {
+    uid?: string;
+    name?: string;
 }
 
 export interface Ipv4 {
@@ -1634,6 +2750,14 @@ export interface Ipv4 {
     ipType: number;
 }
 
+export interface Ipv4Input {
+    outIp?: string;
+    outPort?: number;
+    innerIp?: string;
+    innerPort?: number;
+    ipType?: number;
+}
+
 export interface Ipv6 {
     ipv6: string;
     ipv6Port: number;
@@ -1642,8 +2766,20 @@ export interface Ipv6 {
     ipType: number;
 }
 
+export interface Ipv6Input {
+    ipv6?: string;
+    ipv6Port?: number;
+    innerIpv6?: string;
+    innerPort?: number;
+    ipType?: number;
+}
+
 export interface Item {
     items: UrlDisplayText[];
+}
+
+export interface ItemInput {
+    items?: UrlDisplayText[];
 }
 
 export interface JsonGrayElement {
@@ -1654,8 +2790,20 @@ export interface JsonGrayElement {
     xmlToJsonParam?: XmlToJsonParam | null;
 }
 
+export interface JsonGrayElementInput {
+    busiId: Int64String;
+    jsonStr?: string;
+    recentAbstract?: string;
+    isServer?: boolean;
+    xmlToJsonParam?: XmlToJsonParamInput | null;
+}
+
 export interface Jump {
     url: string;
+}
+
+export interface JumpInput {
+    url?: string;
 }
 
 export interface JumpLink {
@@ -1676,6 +2824,11 @@ export interface JumpLink {
 export interface KeyboardStyle {
     fontSize: string;
     col: number;
+}
+
+export interface KeyboardStyleInput {
+    fontSize?: string;
+    col?: number;
 }
 
 export interface KingHonor {
@@ -1713,10 +2866,23 @@ export interface Lbs {
     address: string;
 }
 
+export interface LbsInput {
+    gps: Gps;
+    location?: string;
+    lbsId?: string;
+    address?: string;
+}
+
 export interface Like {
     key: string;
     num: number;
     liked: boolean;
+}
+
+export interface LikeInput {
+    key?: string;
+    num?: number;
+    liked?: boolean;
 }
 
 export interface LinkInfo {
@@ -1726,6 +2892,15 @@ export interface LinkInfo {
     richStatus: number;
     tencentDocType?: number | null;
     isDefaultPicture: boolean;
+}
+
+export interface LinkInfoInput {
+    title?: string | null;
+    icon?: string | null;
+    desc?: string | null;
+    richStatus?: number;
+    tencentDocType?: number | null;
+    isDefaultPicture?: boolean;
 }
 
 export interface LinkSummary {
@@ -1738,10 +2913,26 @@ export interface LinkSummary {
     resourceUrl: string;
 }
 
+export interface LinkSummaryInput {
+    url?: string;
+    title?: string;
+    publisher?: string;
+    brief?: string;
+    picList?: CollectionPicInfoInput[];
+    type?: number;
+    resourceUrl?: string;
+}
+
 export interface LiteAction {
     type: number;
     subType: number;
     objectType: number;
+}
+
+export interface LiteActionInput {
+    type?: number;
+    subType?: number;
+    objectType?: number;
 }
 
 export interface LiveGiftElement {
@@ -1757,6 +2948,19 @@ export interface LiveGiftElement {
     receiverMemberInfo: SenderMemberInfo;
 }
 
+export interface LiveGiftElementInput {
+    kStrReceiverTinyId?: string;
+    kUInt64GiftNum: Int64String;
+    kUInt64GiftId: Int64String;
+    kStrGiftName?: string;
+    materialId?: number;
+    effectLevel?: number;
+    sendType?: number;
+    senderTinyId?: string;
+    senderMemberInfo: SenderMemberInfoInput;
+    receiverMemberInfo: SenderMemberInfoInput;
+}
+
 export interface LocalGrayTipElement {
     type: number;
     robot?: LocalGrayTipElement.Robot | null;
@@ -1764,10 +2968,23 @@ export interface LocalGrayTipElement {
     extraJson: string;
 }
 
+export interface LocalGrayTipElementInput {
+    type?: number;
+    robot?: LocalGrayTipElement.RobotInput | null;
+    direct?: LocalGrayTipElementDirectInput | null;
+    extraJson?: string;
+}
+
 export interface LocalGrayTipElementDirect {
     robotTid: Int64String;
     robotUin: Int64String;
     robotName: string;
+}
+
+export interface LocalGrayTipElementDirectInput {
+    robotTid: Int64String;
+    robotUin: Int64String;
+    robotName?: string;
 }
 
 export interface LocationSummary {
@@ -1777,6 +2994,15 @@ export interface LocationSummary {
     altitude: number;
     address: string;
     note: string;
+}
+
+export interface LocationSummaryInput {
+    name?: string;
+    latitude?: number;
+    longitude?: number;
+    altitude?: number;
+    address?: string;
+    note?: string;
 }
 
 export interface LongMsgAttr {
@@ -1789,9 +3015,20 @@ export interface LoverAlbum {
     lover_events: LoverEvent[];
 }
 
+export interface LoverAlbumInput {
+    fall_in_love_time?: string;
+    love_value?: number;
+    lover_events?: LoverEventInput[];
+}
+
 export interface LoverEvent {
     events: Events;
     action: number;
+}
+
+export interface LoverEventInput {
+    events: EventsInput;
+    action?: number;
 }
 
 export interface MapInfo {
@@ -1799,9 +3036,19 @@ export interface MapInfo {
     value: Uint8Array;
 }
 
+export interface MapInfoInput {
+    key?: string;
+    value?: Uint8Array;
+}
+
 export interface MapUserAccount {
     uid: string;
     account: MapUserAccount.AccountInfo;
+}
+
+export interface MapUserAccountInput {
+    uid?: string;
+    account: MapUserAccount.AccountInfoInput;
 }
 
 export interface Margin {
@@ -1816,6 +3063,15 @@ export interface MarkdownElement {
     mdSummary: string;
     mdExtType: number;
     mdExtInfo?: MdExtInfo | null;
+}
+
+export interface MarkdownElementInput {
+    content?: string;
+    style?: StyleInput | null;
+    processMsg?: string;
+    mdSummary?: string;
+    mdExtType?: number;
+    mdExtInfo?: MdExtInfoInput | null;
 }
 
 export interface MarketFaceElement {
@@ -1848,11 +3104,48 @@ export interface MarketFaceElement {
     apngSupportSize?: SupportSize[] | null;
 }
 
+export interface MarketFaceElementInput {
+    itemType?: number;
+    faceInfo?: number;
+    emojiPackageId?: number;
+    subType?: number;
+    mediaType?: number;
+    imageWidth?: number;
+    imageHeight?: number;
+    faceName?: string | null;
+    emojiId?: string | null;
+    key?: string | null;
+    param?: Uint8Array | null;
+    mobileParam?: Uint8Array | null;
+    sourceType?: number | null;
+    startTime?: number | null;
+    endTime?: number | null;
+    emojiType?: number | null;
+    hasIpProduct?: number | null;
+    voiceItemHeightArr?: number[] | null;
+    sourceName?: string | null;
+    sourceJumpUrl?: string | null;
+    sourceTypeName?: string | null;
+    backColor?: string | null;
+    volumeColor?: string | null;
+    staticFacePath?: string | null;
+    dynamicFacePath?: string | null;
+    supportSize?: SupportSizeInput[] | null;
+    apngSupportSize?: SupportSizeInput[] | null;
+}
+
 export interface MatchKey {
     peerUid: string;
     chatType: ChatType;
     msgSeq: Int64String;
     guildId: string;
+}
+
+export interface MatchKeyInput {
+    peerUid?: string;
+    chatType?: ChatType;
+    msgSeq: Int64String;
+    guildId?: string;
 }
 
 export interface MdExtInfo {
@@ -1861,11 +3154,24 @@ export interface MdExtInfo {
     aiAssistantInfo?: AiAssistantInfo | null;
 }
 
+export interface MdExtInfoInput {
+    flashTransferInfo?: FlashTransferInfoInput | null;
+    guildAgentInfo?: GuildAgentInfoInput | null;
+    aiAssistantInfo?: AiAssistantInfoInput | null;
+}
+
 export interface Medal {
     icon_url: string;
     name: string;
     expire_time: Int64String;
     official_medalInfo_ext: IsOffical.OfficialMedalInfoExt;
+}
+
+export interface MedalInput {
+    icon_url?: string;
+    name?: string;
+    expire_time: Int64String;
+    official_medalInfo_ext: IsOffical.OfficialMedalInfoExtInput;
 }
 
 export interface Medias {
@@ -1891,6 +3197,29 @@ export interface Medias {
     file_size: Int64String;
 }
 
+export interface MediasInput {
+    type?: number;
+    image?: PicInfoInput | null;
+    video?: Medias.VideoInfoInput | null;
+    desc?: string;
+    lbs?: LbsInput | null;
+    uploader?: string;
+    batch_id: Int64String;
+    upload_time: Int64String;
+    upload_order?: number;
+    like?: LikeInput | null;
+    comment?: CommentInput | null;
+    upload_user?: BlackListInput | null;
+    ext?: BatchExtInput[];
+    shoot_time: Int64String;
+    link_id: Int64String;
+    op_mask?: number[];
+    lbs_source?: number;
+    is_live_photo?: boolean;
+    client_key?: string;
+    file_size: Int64String;
+}
+
 export interface MemberAdd {
     showType: number;
     otherAdd?: Inviter | null;
@@ -1902,9 +3231,25 @@ export interface MemberAdd {
     youInviteOther?: Inviter | null;
 }
 
+export interface MemberAddInput {
+    showType?: number;
+    otherAdd?: InviterInput | null;
+    otherAddByOtherQRCode?: OtherInviteOtherInput | null;
+    otherAddByYourQRCode?: InviterInput | null;
+    youAddByOtherQRCode?: InviterInput | null;
+    otherInviteOther?: OtherInviteOtherInput | null;
+    otherInviteYou?: InviterInput | null;
+    youInviteOther?: InviterInput | null;
+}
+
 export interface MemberInfo {
     uid: string;
     name: string;
+}
+
+export interface MemberInfoInput {
+    uid?: string;
+    name?: string;
 }
 
 export interface Memory {
@@ -1917,31 +3262,56 @@ export interface Memory {
     subTitle: string;
 }
 
+export interface MemoryInput {
+    templateId?: string;
+    videoId?: string;
+    coverUrl?: string;
+    viewed?: boolean;
+    jumpUrl?: string;
+    title?: string;
+    subTitle?: string;
+}
+
 export interface MemoryInfo {
     memoryList?: Memory[] | null;
     aggregationPageUrl: string;
+}
+
+export interface MemoryInfoInput {
+    memoryList?: MemoryInput[] | null;
+    aggregationPageUrl?: string;
 }
 
 export interface MemoryStateMsgInfo {
     memoryStateMsgType: number;
 }
 
+export interface MemoryStateMsgInfoInput {
+    memoryStateMsgType?: number;
+}
+
 export interface MobilePathConfig {
-    mobile_qq_pic_path: string;
-    mobile_qq_video_path: string;
-    mobile_qq_ptt_path: string;
-    mobile_qq_file_path: string;
-    mobile_qq_market_path: string;
-    mobile_qq_aplication_data_pic_path: string;
-    mobile_qq_aplication_data_video_path: string;
-    mobile_qq_aplication_data_ptt_path: string;
-    mobile_qq_aplication_data_file_path: string;
+    mobile_qq_pic_path?: string;
+    mobile_qq_video_path?: string;
+    mobile_qq_ptt_path?: string;
+    mobile_qq_file_path?: string;
+    mobile_qq_market_path?: string;
+    mobile_qq_aplication_data_pic_path?: string;
+    mobile_qq_aplication_data_video_path?: string;
+    mobile_qq_aplication_data_ptt_path?: string;
+    mobile_qq_aplication_data_file_path?: string;
 }
 
 export interface Modal {
     content: string;
     confirmText: string;
     cancelText: string;
+}
+
+export interface ModalInput {
+    content?: string;
+    confirmText?: string;
+    cancelText?: string;
 }
 
 export interface Model {
@@ -1965,6 +3335,15 @@ export interface MsfRspInfo {
     transInfoMap: Map<string, Uint8Array>;
 }
 
+export interface MsfRspInfoInput {
+    ssoRetCode?: number;
+    trpcRetCode?: number;
+    trpcFuncCode?: number;
+    errorMsg?: string;
+    pbBuffer?: Uint8Array;
+    transInfoMap: Map<string, Uint8Array>;
+}
+
 export interface MsgAbstract {
     peer: Contact;
     senderUid: string;
@@ -1974,6 +3353,18 @@ export interface MsgAbstract {
     elements: AbstractContent[];
     abstractTime: Int64String;
     msgType: number;
+    msgSeq: Int64String;
+}
+
+export interface MsgAbstractInput {
+    peer: ContactInput;
+    senderUid?: string;
+    sendMemberName?: string;
+    sendNickName?: string;
+    sendStatus?: SendStatus;
+    elements?: AbstractContentInput[];
+    abstractTime: Int64String;
+    msgType?: number;
     msgSeq: Int64String;
 }
 
@@ -2008,6 +3399,39 @@ export interface MsgAttributeInfo {
     isAiWelcomeMsg?: boolean | null;
     opaqueDataForAIAssistant?: OpaqueDataForAIAssistant | null;
     sendQueryBizInfoForAIAssistant?: SendQueryBizInfoForAIAssistant | null;
+}
+
+export interface MsgAttributeInfoInput {
+    attrType?: number;
+    attrId: Int64String;
+    vasMsgInfo?: MsgAttributeInfo.VasMsgInfoInput | null;
+    vasPersonalInfo?: VASAIOPersonalElementInput | null;
+    groupHonor?: GroupHonor | null;
+    kingHonor?: KingHonor | null;
+    publicAccountAttrs?: PublicAccountAttrs | null;
+    sharedMsgInfo?: SharedMsgInfoInput | null;
+    gameChatSession?: TmpChatInfoInput | null;
+    uinInfoAttr?: UinInfoAttr | null;
+    longMsgAttr?: LongMsgAttr | null;
+    robotExt?: RobotExtInput | null;
+    zPlanMsgInfo?: ZPlanMsgInfoInput | null;
+    qqConnectAttr?: QqConnectAttrInput | null;
+    extendBusiness?: Map<number, ExtendBusinessAttr> | null;
+    sendMsgRspTransSvrInfo?: SendMsgRspTransSvrInfoInput | null;
+    adelieMsgAttr?: AdelieMsgAttr | null;
+    feedBackStateInfo?: FeedBackStateInfoInput | null;
+    memoryStateMsgInfo?: MemoryStateMsgInfoInput | null;
+    attaReportData?: AttaReportDataInput | null;
+    liteAction?: LiteActionInput | null;
+    groupDragonLadder?: GroupDragonLadderInput | null;
+    botMetaData?: BotMetaData | null;
+    rptCustomFeatureId?: number[] | null;
+    aiShortCutData?: FeedbackInput | null;
+    aiAssistantExtInfo?: AiAssistantExtInfoInput | null;
+    aiAssistantCommonExtInfo?: AiAssistantCommonExtInfoInput | null;
+    isAiWelcomeMsg?: boolean | null;
+    opaqueDataForAIAssistant?: OpaqueDataForAIAssistantInput | null;
+    sendQueryBizInfoForAIAssistant?: SendQueryBizInfoForAIAssistantInput | null;
 }
 
 export interface MsgButton {
@@ -2055,9 +3479,54 @@ export interface MsgElement {
     aiChatPageCardsElement?: AiChatPageCardsElement | null;
 }
 
+export interface MsgElementInput {
+    elementType: ElemType;
+    elementId: Int64String;
+    elementGroupId?: number | null;
+    extBufForUI?: Uint8Array | null;
+    textElement?: TextElementInput | null;
+    faceElement?: FaceElementInput | null;
+    marketFaceElement?: MarketFaceElementInput | null;
+    replyElement?: ReplyElementInput | null;
+    picElement?: PicElementInput | null;
+    pttElement?: PttElementInput | null;
+    videoElement?: VideoElementInput | null;
+    grayTipElement?: GrayTipElementInput | null;
+    arkElement?: ArkElementInput | null;
+    fileElement?: FileElementInput | null;
+    liveGiftElement?: LiveGiftElementInput | null;
+    markdownElement?: MarkdownElementInput | null;
+    structLongMsgElement?: StructLongMsgElement | null;
+    multiForwardMsgElement?: MultiForwardMsgElement | null;
+    giphyElement?: GiphyElementInput | null;
+    walletElement?: WalletElementInput | null;
+    inlineKeyboardElement?: InlineKeyboardElementInput | null;
+    textGiftElement?: TextGiftElementInput | null;
+    calendarElement?: CalendarElementInput | null;
+    yoloGameResultElement?: YoloGameResultElementInput | null;
+    avRecordElement?: AvRecordElementInput | null;
+    structMsgElement?: StructMsgElement | null;
+    faceBubbleElement?: FaceBubbleElementInput | null;
+    shareLocationElement?: ShareLocationElement | null;
+    tofuRecordElement?: TofuRecordElementInput | null;
+    taskTopMsgElement?: TaskTopMsgElementInput | null;
+    recommendedMsgElement?: RecommendedMsgElementInput | null;
+    actionBarElement?: ActionBarElementInput | null;
+    prologueMsgElement?: PrologueMsgElementInput | null;
+    forwardMsgElement?: ForwardMsgElementInput | null;
+    filterMsgElement?: FilterMsgElementInput | null;
+    aiAssistantChatElement?: AiAssistantChatElementInput | null;
+    aiChatPageCardsElement?: AiChatPageCardsElementInput | null;
+}
+
 export interface MsgInfo {
     msg_info_body: MsgInfoBody[];
     ext_biz_info: ExtBizInfo;
+}
+
+export interface MsgInfoInput {
+    msg_info_body?: MsgInfoBodyInput[];
+    ext_biz_info: ExtBizInfoInput;
 }
 
 export interface MsgInfoBody {
@@ -2067,10 +3536,23 @@ export interface MsgInfoBody {
     hashSum: Uint8Array;
 }
 
+export interface MsgInfoBodyInput {
+    indexNode: IndexNodeInput;
+    pictureInfo: PictureInfoInput;
+    fileExist?: boolean;
+    hashSum?: Uint8Array;
+}
+
 export interface MsgInfos {
     msgSeq: Int64String;
     msgTime: Int64String;
     highlightDigest: string;
+}
+
+export interface MsgInfosInput {
+    msgSeq: Int64String;
+    msgTime: Int64String;
+    highlightDigest?: string;
 }
 
 export interface MsgNamePlateInfo {
@@ -2083,6 +3565,21 @@ export interface MsgNamePlateInfo {
     vipStarFlag?: number | null;
     namePlateId?: number | null;
     carouselNamePlateIds: number[];
+    extendNamePlateId?: number | null;
+    gameNamePlateId?: number | null;
+    aioBadgeShowSwitch?: number | null;
+}
+
+export interface MsgNamePlateInfoInput {
+    msgVipType?: number | null;
+    msgVipLevel?: number | null;
+    msgBigClubFlag?: number | null;
+    msgBigClubLevel?: number | null;
+    grayNamePlate?: number | null;
+    namePlateType?: number | null;
+    vipStarFlag?: number | null;
+    namePlateId?: number | null;
+    carouselNamePlateIds?: number[];
     extendNamePlateId?: number | null;
     gameNamePlateId?: number | null;
     aioBadgeShowSwitch?: number | null;
@@ -2157,13 +3654,82 @@ export interface MsgRecord {
     sendStatusExtInfo?: SendStatusExtInfo | null;
 }
 
+export interface MsgRecordInput {
+    msgId: Int64String;
+    msgRandom: Int64String;
+    msgSeq: Int64String;
+    cntSeq: Int64String;
+    chatType?: ChatType;
+    msgType?: number;
+    subMsgType?: number;
+    sendType?: number;
+    senderUid?: string;
+    peerUid?: string;
+    channelId?: string;
+    guildId?: string;
+    guildCode: Int64String;
+    fromUid: Int64String;
+    fromAppid: Int64String;
+    msgTime: Int64String;
+    msgMeta?: Uint8Array;
+    sendStatus?: SendStatus;
+    sendRemarkName?: string;
+    sendMemberName?: string;
+    sendNickName?: string;
+    guildName?: string;
+    channelName?: string;
+    elements?: MsgElementInput[];
+    auxiliaryElements?: MsgElementInput[];
+    records?: MsgRecordInput[];
+    emojiLikesList?: EmojiLikeInput[];
+    commentCnt: Int64String;
+    directMsgFlag?: number;
+    directMsgMembers?: DirectMsgMemberInput[];
+    peerName?: string;
+    freqLimitInfo?: FreqLimitInfoInput | null;
+    editable?: boolean;
+    avatarMeta?: string;
+    avatarPendant?: string;
+    feedId?: string;
+    roleId: Int64String;
+    timeStamp: Int64String;
+    clientIdentityInfo?: GProClientIdentityInput | null;
+    isImportMsg?: boolean;
+    atType?: number;
+    roleType?: number;
+    fromChannelRoleInfo: RoleGroupInput;
+    fromGuildRoleInfo: RoleGroupInput;
+    levelRoleInfo: RoleGroupInput;
+    recallTime: Int64String;
+    isOnlineMsg?: boolean;
+    generalFlags?: Uint8Array;
+    clientSeq: Int64String;
+    fileGroupSize?: number | null;
+    foldingInfo?: FoldingInfoInput | null;
+    multiTransInfo?: MultiTransInfoInput | null;
+    senderUin: Int64String;
+    peerUin: Int64String;
+    msgAttrs: Map<number, MsgAttributeInfoInput | null>;
+    anonymousExtInfo?: AnonymousExtInfoInput | null;
+    nameType?: number;
+    avatarFlag?: number;
+    extInfoForUI?: Uint8Array | null;
+    personalMedal?: PersonalMedalInput | null;
+    categoryManage?: number;
+    msgEventInfo?: Uint8Array | null;
+    sourceType?: number;
+    totalSeq: Int64String;
+    isSupportRoamMsg?: boolean;
+    sendStatusExtInfo?: SendStatusExtInfoInput | null;
+}
+
 export interface MsgStatus {
     msgPushStatus: Int64String;
 }
 
 export interface MsgTypeFilter {
-    type: number;
-    subType: number[];
+    type?: number;
+    subType?: number[];
 }
 
 export interface MsgUpdateInfoImportProgress {
@@ -2198,6 +3764,14 @@ export interface MultiTransInfo {
     fromFaceUrl: string;
 }
 
+export interface MultiTransInfoInput {
+    status?: number;
+    msgId?: number;
+    friendFlag?: number;
+    fromAnonId?: Uint8Array;
+    fromFaceUrl?: string;
+}
+
 export interface Mutual {
     markFlag: Int64String;
     type: Int64String;
@@ -2222,6 +3796,33 @@ export interface Mutual {
     orderNum: number;
     lastChangTime?: Int64String | null;
     hasRemindInContact: boolean;
+    remindAnimStartTime?: Int64String | null;
+}
+
+export interface MutualInput {
+    markFlag: Int64String;
+    type: Int64String;
+    level: Int64String;
+    count?: number;
+    continueDays: Int64String;
+    lastActionTime: Int64String;
+    iconStatus: Int64String;
+    subLevel: Int64String;
+    iconStatusEndTime?: Int64String | null;
+    closeFlag?: number | null;
+    strCluster?: string | null;
+    resourceInfo?: ResourceInfo | null;
+    gradeResourceInfo?: GradeResourceInfo | null;
+    minVersion?: string | null;
+    maxVersion?: string | null;
+    iconUrl?: string | null;
+    markVersion?: number | null;
+    lightUpTime: Int64String;
+    isWearing?: boolean;
+    iconFormat?: string | null;
+    orderNum?: number;
+    lastChangTime?: Int64String | null;
+    hasRemindInContact?: boolean;
     remindAnimStartTime?: Int64String | null;
 }
 
@@ -2253,8 +3854,20 @@ export interface OpInfo {
     albumSourceKey: string;
 }
 
+export interface OpInfoInput {
+    lastDeleteTime?: number;
+    lastDeleteCount?: number;
+    recentlyUpdated?: boolean;
+    prohibitModifyAlbumType?: boolean;
+    albumSourceKey?: string;
+}
+
 export interface OpaqueDataForAIAssistant {
     opaqueData: Uint8Array;
+}
+
+export interface OpaqueDataForAIAssistantInput {
+    opaqueData?: Uint8Array;
 }
 
 export interface OpenIcon {
@@ -2269,14 +3882,36 @@ export interface OpenIcon {
     flag: number;
 }
 
+export interface OpenIconInput {
+    jumpUrl?: string;
+    iconUrl?: string;
+    iconPath?: string;
+    deluxeIconUrl?: string;
+    deluxeIconPath?: string;
+    isBig?: number;
+    type?: number;
+    level?: number;
+    flag?: number;
+}
+
 export interface OpenId {
     openid: string;
     appid: number;
 }
 
+export interface OpenIdInput {
+    openid?: string;
+    appid?: number;
+}
+
 export interface OtherBusinessInfo {
     aiVoiceInfo?: AiVoiceInfo | null;
     aiVoiceType: number;
+}
+
+export interface OtherBusinessInfoInput {
+    aiVoiceInfo?: AiVoiceInfoInput | null;
+    aiVoiceType?: number;
 }
 
 export interface OtherFlag {
@@ -2295,9 +3930,30 @@ export interface OtherFlag {
     petInfo: string;
 }
 
+export interface OtherFlagInput {
+    onlyChat?: boolean;
+    qzoneNotWatch: boolean;
+    qzoneNotWatched: boolean;
+    isZPlanCoupleOpen: boolean;
+    zplanCoupleSceneId?: number;
+    teenagerFlag?: number;
+    studyFlag?: number;
+    isAioShortcutBarOpen?: boolean;
+    colorRindId?: number;
+    isSharingLocation?: boolean;
+    botCommonInfo?: BotCommonInfo | null;
+    identifierAccount?: IdentifierAccount | null;
+    petInfo?: string;
+}
+
 export interface OtherInviteOther {
     inviter: Inviter;
     invited: Inviter;
+}
+
+export interface OtherInviteOtherInput {
+    inviter: InviterInput;
+    invited: InviterInput;
 }
 
 export interface Permission {
@@ -2309,11 +3965,27 @@ export interface Permission {
     support_black_and_white_list: boolean;
 }
 
+export interface PermissionInput {
+    permission_type?: number;
+    question?: string;
+    answer?: string;
+    white_list?: BlackListInput[];
+    black_list?: BlackListInput[];
+    support_black_and_white_list?: boolean;
+}
+
 export interface PersonalMedal {
     startTime: Int64String;
     endTime: Int64String;
     url: string;
     desc: string;
+}
+
+export interface PersonalMedalInput {
+    startTime: Int64String;
+    endTime: Int64String;
+    url?: string;
+    desc?: string;
 }
 
 export interface PhotoIdFileName {
@@ -2325,14 +3997,34 @@ export interface PhotoIdFileName {
     modificationTime: Int64String;
 }
 
+export interface PhotoIdFileNameInput {
+    photoId?: string;
+    fileName?: string;
+    fileType?: number;
+    totalBytes: Int64String;
+    creationTime: Int64String;
+    modificationTime: Int64String;
+}
+
 export interface PhotoSimpleInfo {
     photoId: string;
+    creationTime: Int64String;
+}
+
+export interface PhotoSimpleInfoInput {
+    photoId?: string;
     creationTime: Int64String;
 }
 
 export interface PicElem {
     picWidth: number;
     picHeight: number;
+    picText?: string | null;
+}
+
+export interface PicElemInput {
+    picWidth?: number;
+    picHeight?: number;
     picText?: string | null;
 }
 
@@ -2373,6 +4065,43 @@ export interface PicElement {
     picElemExtraData?: Uint8Array | null;
 }
 
+export interface PicElementInput {
+    picSubType?: number;
+    picSubSubType?: number | null;
+    fileName?: string;
+    fileSize: Int64String;
+    picWidth?: number;
+    picHeight?: number;
+    original?: boolean;
+    md5HexStr?: string;
+    sourcePath?: string | null;
+    thumbPath?: Map<number, string> | null;
+    transferStatus?: number | null;
+    progress?: number | null;
+    picType?: number | null;
+    invalidState?: number | null;
+    fileUuid?: string;
+    fileSubId?: string;
+    thumbFileSize?: number;
+    fileBizId?: number | null;
+    downloadIndex?: string | null;
+    summary?: string | null;
+    emojiFrom?: number | null;
+    emojiWebUrl?: string | null;
+    emojiAd?: EmojiAdInput | null;
+    emojiMall?: EmojiMallInput | null;
+    emojiZplan?: EmojiZplanInput | null;
+    originImageMd5?: string;
+    originImageUrl?: string | null;
+    import_rich_media_context?: Uint8Array | null;
+    isFlashPic?: boolean | null;
+    storeID?: number;
+    templateID?: number;
+    isInApplicationDataPath?: boolean | null;
+    picElemExtraType?: number | null;
+    picElemExtraData?: Uint8Array | null;
+}
+
 export interface PicExtBizInfo {
     imageBizType: number;
     textSummary: string;
@@ -2382,6 +4111,17 @@ export interface PicExtBizInfo {
     fromScene: number;
     toScene: number;
     uint32OldFileId: number;
+}
+
+export interface PicExtBizInfoInput {
+    imageBizType?: number;
+    textSummary?: string;
+    bizType?: number;
+    bytesPbReserveC2c?: Uint8Array;
+    bytesPbReserveGroup?: Uint8Array;
+    fromScene?: number;
+    toScene?: number;
+    uint32OldFileId?: number;
 }
 
 export interface PicInfo {
@@ -2394,10 +4134,26 @@ export interface PicInfo {
     has_raw: boolean;
 }
 
+export interface PicInfoInput {
+    name?: string;
+    sloc?: string;
+    lloc?: string;
+    photo_url?: UrlInput[];
+    default_url?: ImageInput | null;
+    is_gif?: boolean;
+    has_raw?: boolean;
+}
+
 export interface PictureInfo {
     urlPath: string;
     extInfo: ExtInfo;
     domain: string;
+}
+
+export interface PictureInfoInput {
+    urlPath?: string;
+    extInfo: ExtInfoInput;
+    domain?: string;
 }
 
 export interface PostTeamUpRsp {
@@ -2421,12 +4177,26 @@ export interface PrivilegeIcon {
     closeIconList: OpenIcon[];
 }
 
+export interface PrivilegeIconInput {
+    jumpUrl?: string;
+    openIconList?: OpenIconInput[];
+    closeIconList?: OpenIconInput[];
+}
+
 export interface ProclamationElement {
     isSetProclamation: number;
 }
 
+export interface ProclamationElementInput {
+    isSetProclamation?: number;
+}
+
 export interface PrologueMsgElement {
     text: string;
+}
+
+export interface PrologueMsgElementInput {
+    text?: string;
 }
 
 export interface PttElement {
@@ -2457,6 +4227,34 @@ export interface PttElement {
     isInApplicationDataPath?: boolean | null;
 }
 
+export interface PttElementInput {
+    fileName?: string;
+    filePath?: string;
+    md5HexStr?: string;
+    fileSize: Int64String;
+    duration?: number;
+    formatType?: number;
+    voiceType?: number;
+    autoConvertText?: number;
+    voiceChangeType?: number;
+    canConvert2Text?: boolean;
+    fileId?: number | null;
+    fileUuid?: string | null;
+    text?: string | null;
+    translateStatus?: number | null;
+    transferStatus?: number | null;
+    progress?: number | null;
+    playState?: number | null;
+    waveAmplitudes?: number[];
+    invalidState?: number | null;
+    fileSubId?: string;
+    fileBizId?: number | null;
+    import_rich_media_context?: Uint8Array | null;
+    storeID?: number;
+    otherBusinessInfo?: OtherBusinessInfoInput | null;
+    isInApplicationDataPath?: boolean | null;
+}
+
 export interface PublicAccountAttrs {
     pubMsgId?: Int64String | null;
     uniqueId?: Int64String | null;
@@ -2471,24 +4269,29 @@ export interface PublicAccountAttrs {
 }
 
 export interface PushsvcReq {
-    c2cUnread: number;
-    grpUnread: number;
-    verifyUnread: number;
-    contactUnread: number;
+    c2cUnread?: number;
+    grpUnread?: number;
+    verifyUnread?: number;
+    contactUnread?: number;
     guildUnread: GuildUnread;
-    binduinUnreadStatus: number;
-    bindUins: BindUin[];
-    customUnread: CustomUnread[];
-    folderUnread: FolderUnread[];
-    grpList: Grp[];
-    specialUnread: SpecialUnread[];
-    backgroundAgain: number;
-    clientTotalUnread: number;
+    binduinUnreadStatus?: number;
+    bindUins?: BindUin[];
+    customUnread?: CustomUnread[];
+    folderUnread?: FolderUnread[];
+    grpList?: Grp[];
+    specialUnread?: SpecialUnread[];
+    backgroundAgain?: number;
+    clientTotalUnread?: number;
 }
 
 export interface QqConnectAttr {
     appID: Int64String;
     appType: number;
+}
+
+export interface QqConnectAttrInput {
+    appID: Int64String;
+    appType?: number;
 }
 
 export interface Query {
@@ -2497,19 +4300,19 @@ export interface Query {
 }
 
 export interface RdeliveryConfig {
-    appKey: string;
-    systemId: number;
-    appId: string;
-    logicEnvironment: string;
-    platform: number;
-    language: string;
-    sdkVersion: string;
-    userId: string;
-    appVersion: string;
-    osVersion: string;
-    bundleId: string;
-    serverUrl: string;
-    fixedAfterHitKeys: string[];
+    appKey?: string;
+    systemId?: number;
+    appId?: string;
+    logicEnvironment?: string;
+    platform?: number;
+    language?: string;
+    sdkVersion?: string;
+    userId?: string;
+    appVersion?: string;
+    osVersion?: string;
+    bundleId?: string;
+    serverUrl?: string;
+    fixedAfterHitKeys?: string[];
 }
 
 export interface RealtimeSpeechCfg {
@@ -2610,6 +4413,14 @@ export interface RecommendedMsgElement {
     commonReportData: Uint8Array;
 }
 
+export interface RecommendedMsgElementInput {
+    rows?: RowInput[];
+    botAppid: Int64String;
+    keyboardStyle: KeyboardStyleInput;
+    relatedQuestionsTitle?: string;
+    commonReportData?: Uint8Array;
+}
+
 export interface RelationFlag {
     topTime: Int64String;
     isBlock: boolean;
@@ -2635,10 +4446,41 @@ export interface RelationFlag {
     aiAuthQZoneBlacklistTimeS: number;
 }
 
+export interface RelationFlagInput {
+    topTime: Int64String;
+    isBlock?: boolean;
+    isMsgDisturb?: boolean;
+    openQqShow?: boolean;
+    buddyOpenQqShow?: boolean;
+    isSpecialCareOpen?: boolean;
+    isSpecialCareZone?: boolean;
+    ringId?: string;
+    isBlocked?: boolean;
+    recommendImgFlag?: number;
+    disableEmojiShortCuts?: number;
+    qidianMasterFlag?: number;
+    qidianCrewFlag?: number;
+    qidianCrewFlag2?: number;
+    isHideQQLevel?: number;
+    isHidePrivilegeIcon?: number;
+    isHideSession?: boolean;
+    c2cRingId?: string;
+    notifyFlag?: Uint8Array;
+    wxMsgNotifyClosed?: boolean;
+    aiAuthMsgBlacklistTimeS?: number;
+    aiAuthQZoneBlacklistTimeS?: number;
+}
+
 export interface RemarkHit {
     start: number;
     end: number;
     hitText: string;
+}
+
+export interface RemarkHitInput {
+    start?: number;
+    end?: number;
+    hitText?: string;
 }
 
 export interface ReplyElement {
@@ -2657,6 +4499,26 @@ export interface ReplyElement {
     replyMsgRevokeType: number;
     sourceMsgIsIncPic: boolean;
     sourceMsgExpired: boolean;
+    anonymousNickName?: string | null;
+    originalMsgState?: number | null;
+}
+
+export interface ReplyElementInput {
+    replayMsgId: Int64String;
+    replayMsgSeq?: Int64String | null;
+    replayMsgRootSeq?: Int64String | null;
+    replayMsgRootMsgId?: Int64String | null;
+    replayMsgRootCommentCnt?: Int64String | null;
+    sourceMsgIdInRecords?: Int64String | null;
+    sourceMsgText?: string | null;
+    sourceMsgTextElems?: SourceMsgTextElemInput[];
+    senderUid?: Int64String | null;
+    senderUidStr?: string | null;
+    replyMsgClientSeq?: Int64String | null;
+    replyMsgTime?: Int64String | null;
+    replyMsgRevokeType?: number;
+    sourceMsgIsIncPic?: boolean;
+    sourceMsgExpired?: boolean;
     anonymousNickName?: string | null;
     originalMsgState?: number | null;
 }
@@ -2702,6 +4564,21 @@ export interface RevokeElement {
     wording: string;
 }
 
+export interface RevokeElementInput {
+    operatorTinyId: Int64String;
+    operatorRole: Int64String;
+    operatorUid?: string;
+    operatorNick?: string | null;
+    operatorRemark?: string | null;
+    operatorMemRemark?: string | null;
+    origMsgSenderUid?: string;
+    origMsgSenderNick?: string | null;
+    origMsgSenderRemark?: string | null;
+    origMsgSenderMemRemark?: string | null;
+    isSelfOperate?: boolean;
+    wording?: string;
+}
+
 export interface RichMediaSummary {
     title: string;
     subTitle: string;
@@ -2711,6 +4588,17 @@ export interface RichMediaSummary {
     originalUri: string;
     publisher: string;
     richMediaVersion: number;
+}
+
+export interface RichMediaSummaryInput {
+    title?: string;
+    subTitle?: string;
+    brief?: string;
+    picList?: CollectionPicInfoInput[];
+    contentType?: number;
+    originalUri?: string;
+    publisher?: string;
+    richMediaVersion?: number;
 }
 
 export interface RichText {
@@ -2764,10 +4652,20 @@ export interface RobotExt {
     robotMsgFlag: boolean;
 }
 
+export interface RobotExtInput {
+    robotMsgFlag?: boolean;
+}
+
 export interface RoleGroup {
     roleId: Int64String;
     name: string;
     color: number;
+}
+
+export interface RoleGroupInput {
+    roleId: Int64String;
+    name?: string;
+    color?: number;
 }
 
 export interface RomTag {
@@ -2778,6 +4676,10 @@ export interface RomTag {
 
 export interface Row {
     buttons: Row.Button[];
+}
+
+export interface RowInput {
+    buttons?: Row.ButtonInput[];
 }
 
 export interface RspInfos {
@@ -2848,29 +4750,35 @@ export interface SearchHitInfo {
     hitText: string;
 }
 
+export interface SearchHitInfoInput {
+    start?: number;
+    end?: number;
+    hitText?: string;
+}
+
 export interface SelfUinSelfUid {
     selfUin: Int64String;
-    selfUid: string;
-    sysPath: string;
-    userPath: string;
+    selfUid?: string;
+    sysPath?: string;
+    userPath?: string;
     gproDBName?: string | null;
-    clientVer: string;
-    a2: string;
-    d2: string;
-    d2Key: string;
-    machineId: string;
-    platform: number;
-    deviceType: number;
-    platVer: string;
+    clientVer?: string;
+    a2?: string;
+    d2?: string;
+    d2Key?: string;
+    machineId?: string;
+    platform?: number;
+    deviceType?: number;
+    platVer?: string;
     rdeliveryConfig: RdeliveryConfig;
-    defaultFileDownloadPath: string;
+    defaultFileDownloadPath?: string;
     extDataPath?: string | null;
     desktopPathConfig?: DesktopPathConfig | null;
     mobilePathConfig?: MobilePathConfig | null;
     appid?: string | null;
-    deviceInfo?: SelfUinSelfUid.DeviceInfo | null;
+    deviceInfo?: SelfUinSelfUid.DeviceInfoInput | null;
     deviceConfig?: string | null;
-    useNewVerBuddyData: boolean;
+    useNewVerBuddyData?: boolean;
 }
 
 export interface SendMsgRspTransSvrInfo {
@@ -2879,14 +4787,30 @@ export interface SendMsgRspTransSvrInfo {
     trans_svr_info?: TransSvrInfo | null;
 }
 
+export interface SendMsgRspTransSvrInfoInput {
+    rsp_code?: number;
+    rsp_err_type?: number;
+    trans_svr_info?: TransSvrInfoInput | null;
+}
+
 export interface SendQueryBizInfoForAIAssistant {
     bizData: Uint8Array;
+}
+
+export interface SendQueryBizInfoForAIAssistantInput {
+    bizData?: Uint8Array;
 }
 
 export interface SendStatusExtInfo {
     resultCode: number;
     rspCode: number;
     rspMsg: string;
+}
+
+export interface SendStatusExtInfoInput {
+    resultCode?: number;
+    rspCode?: number;
+    rspMsg?: string;
 }
 
 export interface Sender {
@@ -2913,8 +4837,36 @@ export interface Sender {
     pbReserve: Uint8Array;
 }
 
+export interface SenderInput {
+    background?: number;
+    icon?: number;
+    title?: string;
+    subTitle?: string;
+    content?: string;
+    linkUrl?: string;
+    blackStripe?: string;
+    notice?: string;
+    titleColor?: number;
+    subtitleColor?: number;
+    actionsPriority?: string;
+    jumpUrl?: string;
+    nativeIOS?: string;
+    nativeAndroid?: string;
+    iconUrl?: string;
+    contentColor?: number;
+    contentBgcolor?: number;
+    aioImageLeft?: string;
+    aioImageRight?: string;
+    cftImage?: string;
+    pbReserve?: Uint8Array;
+}
+
 export interface SenderInfo {
     certificationInfo?: CertificationInfo | null;
+}
+
+export interface SenderInfoInput {
+    certificationInfo?: CertificationInfoInput | null;
 }
 
 export interface SenderMemberInfo {
@@ -2925,10 +4877,24 @@ export interface SenderMemberInfo {
     roleColor: number;
 }
 
+export interface SenderMemberInfoInput {
+    tinyId?: string;
+    nickName?: string;
+    roleId: Int64String;
+    roleName?: string;
+    roleColor?: number;
+}
+
 export interface ServiceAssistantSession {
     appType: number;
     appId: Int64String;
     appTypeName: string;
+}
+
+export interface ServiceAssistantSessionInput {
+    appType?: number;
+    appId: Int64String;
+    appTypeName?: string;
 }
 
 export interface ShareAlbum {
@@ -2936,6 +4902,13 @@ export interface ShareAlbum {
     shareattrs: Sharer[];
     shareNums: number;
     autoJoin: boolean;
+}
+
+export interface ShareAlbumInput {
+    owner?: BlackListInput | null;
+    shareattrs?: SharerInput[];
+    shareNums?: number;
+    autoJoin?: boolean;
 }
 
 export interface ShareErr {
@@ -2951,6 +4924,15 @@ export interface ShareInfo {
     busiData: Uint8Array;
     plat: number;
     target: number;
+}
+
+export interface ShareInfoInput {
+    busiId?: string;
+    resourceId?: string;
+    stringTemplate?: string;
+    busiData?: Uint8Array;
+    plat?: number;
+    target?: number;
 }
 
 export interface ShareLocationElement {
@@ -2969,9 +4951,18 @@ export interface SharedMsgInfo {
     isSharedMsg: boolean;
 }
 
+export interface SharedMsgInfoInput {
+    isSharedMsg?: boolean;
+}
+
 export interface Sharer {
     user?: BlackList | null;
     attr: Attr;
+}
+
+export interface SharerInput {
+    user?: BlackListInput | null;
+    attr: AttrInput;
 }
 
 export interface ShutUp {
@@ -2981,6 +4972,13 @@ export interface ShutUp {
     member: ShutUp.MemberInfo;
 }
 
+export interface ShutUpInput {
+    curTime: Int64String;
+    duration: Int64String;
+    admin: ShutUp.MemberInfoInput;
+    member: ShutUp.MemberInfoInput;
+}
+
 export interface SourceMsgTextElem {
     replyAbsElemType: number;
     textElemContent?: string | null;
@@ -2988,9 +4986,16 @@ export interface SourceMsgTextElem {
     picElem?: PicElem | null;
 }
 
+export interface SourceMsgTextElemInput {
+    replyAbsElemType?: number;
+    textElemContent?: string | null;
+    faceElem?: FaceElemInput | null;
+    picElem?: PicElemInput | null;
+}
+
 export interface SpecialUnread {
-    msgType: number;
-    msgUnread: number;
+    msgType?: number;
+    msgUnread?: number;
 }
 
 export interface SpecificEventTypeInfoInMsgBox {
@@ -2998,9 +5003,19 @@ export interface SpecificEventTypeInfoInMsgBox {
     msgInfos: MsgInfos[];
 }
 
+export interface SpecificEventTypeInfoInMsgBoxInput {
+    eventTypeInMsgBox?: number;
+    msgInfos?: MsgInfosInput[];
+}
+
 export interface SpendCoin {
     coinType: number;
     amt: number;
+}
+
+export interface SpendCoinInput {
+    coinType?: number;
+    amt?: number;
 }
 
 export interface StComment {
@@ -3015,11 +5030,30 @@ export interface StComment {
     like?: StLike | null;
 }
 
+export interface StCommentInput {
+    id?: string;
+    user?: BlackListInput | null;
+    content?: ContentInput[];
+    time: Int64String;
+    replys?: StReplyInput[];
+    reply_num: Int64String;
+    client_key?: string;
+    media_items?: MediasInput[];
+    like?: StLikeInput | null;
+}
+
 export interface StCommonExt {
     map_info: BatchExt[];
     attach_info: string;
     map_bytes_info: MapInfo[];
     map_user_account: MapUserAccount[];
+}
+
+export interface StCommonExtInput {
+    map_info?: BatchExtInput[];
+    attach_info?: string;
+    map_bytes_info?: MapInfoInput[];
+    map_user_account?: MapUserAccountInput[];
 }
 
 export interface StFeed {
@@ -3037,6 +5071,21 @@ export interface StFeed {
     cell_qun_info?: CellQunInfo | null;
 }
 
+export interface StFeedInput {
+    cell_common?: CellCommonInput | null;
+    cell_user_info?: StLikeManInput | null;
+    cell_title?: CellTitleInput | null;
+    cell_summary?: CellSummaryInput | null;
+    cell_media?: CellMediaInput | null;
+    cell_lbs?: CellLbsInput | null;
+    cell_comment?: CellCommentInput | null;
+    cell_like?: CellLikeInput | null;
+    cell_bottom_recomm?: CellBottomRecommInput | null;
+    cell_space_info?: CellSpaceInfoInput | null;
+    cell_visitor?: CellVisitorInput | null;
+    cell_qun_info?: CellQunInfoInput | null;
+}
+
 export interface StLike {
     id: string;
     count: number;
@@ -3045,8 +5094,20 @@ export interface StLike {
     owner_status: number;
 }
 
+export interface StLikeInput {
+    id?: string;
+    count?: number;
+    status?: number;
+    post_user?: BlackListInput | null;
+    owner_status?: number;
+}
+
 export interface StLikeMan {
     user?: BlackList | null;
+}
+
+export interface StLikeManInput {
+    user?: BlackListInput | null;
 }
 
 export interface StReply {
@@ -3059,11 +5120,28 @@ export interface StReply {
     like?: StLike | null;
 }
 
+export interface StReplyInput {
+    id?: string;
+    user?: BlackListInput | null;
+    content?: ContentInput[];
+    time: Int64String;
+    client_key?: string;
+    target_user?: BlackListInput | null;
+    like?: StLikeInput | null;
+}
+
 export interface StarInfo {
     star_status: number;
     star_level: number;
     is_annual_vip: boolean;
     is_high_star_vip: boolean;
+}
+
+export interface StarInfoInput {
+    star_status?: number;
+    star_level?: number;
+    is_annual_vip?: boolean;
+    is_high_star_vip?: boolean;
 }
 
 export interface State {
@@ -3074,6 +5152,10 @@ export interface State {
 
 export interface StatusExtBuffer {
     buf: Uint8Array;
+}
+
+export interface StatusExtBufferInput {
+    buf?: Uint8Array;
 }
 
 export interface StatusInfo {
@@ -3101,8 +5183,37 @@ export interface StatusInfo {
     activeStateChangeTime: Int64String;
 }
 
+export interface StatusInfoInput {
+    uid?: string;
+    uin: Int64String;
+    status?: number;
+    extStatus?: number;
+    batteryStatus?: number;
+    termType?: number;
+    netType?: number;
+    iconType?: number;
+    customStatus?: CustomStatusInput | null;
+    setTime: Int64String;
+    specialFlag?: number;
+    abiFlag?: number;
+    eNetworkType?: number;
+    showName?: string;
+    termDesc?: string;
+    musicInfo: StatusMusicInfoInput;
+    extOnlineBusinessInfo?: ExtOnlineBusinessInfoInput | null;
+    extBuffer: StatusExtBufferInput;
+    customStatusDescInfo?: CustomStatusDescInfoInput | null;
+    offlineType?: number;
+    activeState?: number;
+    activeStateChangeTime: Int64String;
+}
+
 export interface StatusMusicInfo {
     buf: Uint8Array;
+}
+
+export interface StatusMusicInfoInput {
+    buf?: Uint8Array;
 }
 
 export interface StructLongMsgElement {
@@ -3120,9 +5231,21 @@ export interface Style {
     bubbleType: number;
 }
 
+export interface StyleInput {
+    mainFontSize?: string;
+    layOut?: string;
+    bubbleType?: number;
+}
+
 export interface SubscriptionCardData {
     title: string;
     desc: string;
+    msgTime: Int64String;
+}
+
+export interface SubscriptionCardDataInput {
+    title?: string;
+    desc?: string;
     msgTime: Int64String;
 }
 
@@ -3137,9 +5260,25 @@ export interface Summary {
     richMediaSummary?: RichMediaSummary | null;
 }
 
+export interface SummaryInput {
+    textSummary?: TextSummaryInput | null;
+    linkSummary?: LinkSummaryInput | null;
+    gallerySummary?: GallerySummaryInput | null;
+    audioSummary?: AudioSummaryInput | null;
+    videoSummary?: VideoSummaryInput | null;
+    fileSummary?: FileSummaryInput | null;
+    locationSummary?: LocationSummaryInput | null;
+    richMediaSummary?: RichMediaSummaryInput | null;
+}
+
 export interface SupportSize {
     width: number;
     height: number;
+}
+
+export interface SupportSizeInput {
+    width?: number;
+    height?: number;
 }
 
 export interface SwitchToReq {
@@ -3148,6 +5287,11 @@ export interface SwitchToReq {
 
 export interface Tab {
     tabName: string;
+    tabMask: Int64String;
+}
+
+export interface TabInput {
+    tabName?: string;
     tabMask: Int64String;
 }
 
@@ -3160,14 +5304,27 @@ export interface Tag {
     clickable: boolean;
 }
 
+export interface TagInput {
+    tagType?: number;
+    iconUrl?: string;
+    displayText?: string;
+    textColor?: number;
+    backgroundColor?: number;
+    clickable?: boolean;
+}
+
 export interface Tags {
     elements: RomTag[];
+}
+
+export interface TagsInput {
+    elements?: RomTag[];
 }
 
 export interface TargetFileInfo {
     targetMsgId: Int64String;
     targetElemId: Int64String;
-    commonFileInfo?: CommonFileInfo | null;
+    commonFileInfo?: CommonFileInfoInput | null;
 }
 
 export interface TaskInfo {
@@ -3198,6 +5355,34 @@ export interface TaskInfo {
     isThrottlingEnabled: boolean;
 }
 
+export interface TaskInfoInput {
+    timeInfo: TimeInfo;
+    taskId?: string;
+    seq: Int64String;
+    isReadyUpload?: boolean;
+    sessionId?: string;
+    status?: number;
+    isCompleted?: boolean;
+    bizTransInfo?: Uint8Array;
+    isUploadByBdh?: boolean;
+    errorInfo: ErrorInfoInput;
+    businessType?: number;
+    fileInfo: IndexNode.FileInfoInput;
+    extBizInfo: ExtBizInfoInput;
+    storageExtType?: number;
+    storageExtInfo?: Uint8Array;
+    rspExtType?: number;
+    rspExtInfo?: Uint8Array;
+    ukey?: string;
+    ukeyTtlSec: Int64String;
+    ipv4?: Ipv4Input[];
+    ipv6?: Ipv6Input[];
+    msgInfo: MsgInfoInput;
+    domain?: string;
+    dbKey?: string;
+    isThrottlingEnabled?: boolean;
+}
+
 export interface TaskToSessionInfo {
     timeInfo: TimeInfo;
     sessionId: string;
@@ -3209,6 +5394,17 @@ export interface TaskToSessionInfo {
     enableCache: boolean;
 }
 
+export interface TaskToSessionInfoInput {
+    timeInfo: TimeInfo;
+    sessionId?: string;
+    tasks?: TaskInfoInput[];
+    status?: number;
+    successCount?: number;
+    failedCount?: number;
+    bizInfo?: Uint8Array;
+    enableCache?: boolean;
+}
+
 export interface TaskTopMsgElement {
     msgTitle: string;
     msgSummary: string;
@@ -3216,9 +5412,21 @@ export interface TaskTopMsgElement {
     topMsgType: number;
 }
 
+export interface TaskTopMsgElementInput {
+    msgTitle?: string;
+    msgSummary?: string;
+    iconUrl?: string;
+    topMsgType?: number;
+}
+
 export interface TemplateId {
     templateId: number;
     customTemplateId: string;
+}
+
+export interface TemplateIdInput {
+    templateId?: number;
+    customTemplateId?: string;
 }
 
 export interface TextColor {
@@ -3231,6 +5439,10 @@ export interface TextContent {
     text: string;
 }
 
+export interface TextContentInput {
+    text?: string;
+}
+
 export interface TextElement {
     content: string;
     atType: number;
@@ -3240,6 +5452,21 @@ export interface TextElement {
     subElementType?: number | null;
     atChannelId?: Int64String | null;
     linkInfo?: LinkInfo | null;
+    atRoleId?: Int64String | null;
+    atRoleColor?: number | null;
+    atRoleName?: string | null;
+    needNotify?: number | null;
+}
+
+export interface TextElementInput {
+    content?: string;
+    atType?: number;
+    atUid: Int64String;
+    atTinyId: Int64String;
+    atNtUid?: string | null;
+    subElementType?: number | null;
+    atChannelId?: Int64String | null;
+    linkInfo?: LinkInfoInput | null;
     atRoleId?: Int64String | null;
     atRoleColor?: number | null;
     atRoleName?: string | null;
@@ -3265,9 +5492,33 @@ export interface TextGiftElement {
     charmValue: number;
 }
 
+export interface TextGiftElementInput {
+    giftId: Int64String;
+    giftName?: string;
+    receiverUin: Int64String;
+    senderUin: Int64String;
+    receiverNick?: string;
+    senderNick?: string;
+    price: Int64String;
+    orderId?: string;
+    bgImageUrl?: string;
+    tianquanId: Int64String;
+    level?: number;
+    paddingTop?: string;
+    spendCoins?: SpendCoinInput[];
+    needPlayAnimation?: boolean;
+    sendType?: number;
+    charmValue?: number;
+}
+
 export interface TextSummary {
     brief: string;
     hasEmoji: boolean;
+}
+
+export interface TextSummaryInput {
+    brief?: string;
+    hasEmoji?: boolean;
 }
 
 export interface ThumbConfigInfo {
@@ -3317,10 +5568,33 @@ export interface TmpChatInfo {
     source?: number | null;
 }
 
+export interface TmpChatInfoInput {
+    gameAppId: Int64String;
+    nickname?: string;
+    selfTinyId: Int64String;
+    selfRoleId?: string;
+    selfOpenId?: string;
+    peerTinyId: Int64String;
+    peerRoleId?: string;
+    peerOpenId?: string;
+    pushWindowFlag?: number | null;
+    sayHiType?: number | null;
+    redPointSwitch?: number | null;
+    seekingPartner?: number | null;
+    relationType?: number | null;
+    source?: number | null;
+}
+
 export interface Todo {
     title: string;
     remindAt: Int64String;
     status: number;
+}
+
+export interface TodoInput {
+    title?: string;
+    remindAt: Int64String;
+    status?: number;
 }
 
 export interface TodoCardData {
@@ -3328,15 +5602,31 @@ export interface TodoCardData {
     todoStat: TodoStat;
 }
 
+export interface TodoCardDataInput {
+    todoList?: TodoInput[];
+    todoStat: TodoStatInput;
+}
+
 export interface TodoStat {
     waitingRemindCount: number;
     alreadyRemindCount: number;
+}
+
+export interface TodoStatInput {
+    waitingRemindCount?: number;
+    alreadyRemindCount?: number;
 }
 
 export interface TofuActionButton {
     emojiType: number;
     emojiId: number;
     text: string;
+}
+
+export interface TofuActionButtonInput {
+    emojiType?: number;
+    emojiId?: number;
+    text?: string;
 }
 
 export interface TofuRecordElement {
@@ -3352,14 +5642,39 @@ export interface TofuRecordElement {
     actionButtons: TofuActionButton[];
 }
 
+export interface TofuRecordElementInput {
+    busiid: Int64String;
+    busiuuid?: string;
+    beancurstyle?: number;
+    descriptionContent?: ContentList | null;
+    contentlist?: ContentList[] | null;
+    background?: string | null;
+    icon?: string | null;
+    uinlist?: Int64String[];
+    busiExtra?: string | null;
+    actionButtons?: TofuActionButtonInput[];
+}
+
 export interface TopLeft {
     x: number;
     y: number;
 }
 
+export interface TopLeftInput {
+    x?: number;
+    y?: number;
+}
+
 export interface TransSvrInfo {
     sub_type: number;
     ret_code: number;
+    err_msg?: string | null;
+    trans_info?: Uint8Array | null;
+}
+
+export interface TransSvrInfoInput {
+    sub_type?: number;
+    ret_code?: number;
     err_msg?: string | null;
     trans_info?: Uint8Array | null;
 }
@@ -3401,13 +5716,32 @@ export interface UnreadCntInfo {
     header_url: Uint8Array;
 }
 
+export interface UnreadCntInfoInput {
+    show_unread_cnt: ExtContactNodeInfo.UnreadCntInfoInput;
+    all_unread_cnt: ExtContactNodeInfo.UnreadCntInfoInput;
+    atme_unread_cnt: ExtContactNodeInfo.UnreadCntInfoInput;
+    atall_unread_cnt: ExtContactNodeInfo.UnreadCntInfoInput;
+    peer: ContactInput;
+    related_to_me_string?: string;
+    related_to_me_cnt?: number;
+    last_related_to_me_type?: number;
+    related_to_me_string_time: Int64String;
+    last_related_to_feed_type?: number;
+    header_url?: Uint8Array;
+}
+
 export interface UnregisterInfo {
-    deviceInfo: SelfUinSelfUid.DeviceInfo;
+    deviceInfo: SelfUinSelfUid.DeviceInfoInput;
 }
 
 export interface Url {
     spec: number;
     url: string;
+}
+
+export interface UrlInput {
+    spec?: number;
+    url?: string;
 }
 
 export interface UrlDisplayText {
@@ -3420,11 +5754,22 @@ export interface UserIdentity {
     tags: Tag[];
 }
 
+export interface UserIdentityInput {
+    tags?: TagInput[];
+}
+
 export interface UserInfo {
     uid: string;
     result: number;
     rank: number;
     bizId: string;
+}
+
+export interface UserInfoInput {
+    uid?: string;
+    result?: number;
+    rank?: number;
+    bizId?: string;
 }
 
 export interface UserSimpleInfo {
@@ -3439,11 +5784,31 @@ export interface UserSimpleInfo {
     intimate?: Intimate | null;
 }
 
+export interface UserSimpleInfoInput {
+    uid?: string;
+    uin: Int64String;
+    coreInfo?: CoreInfoInput | null;
+    baseInfo?: BaseInfoInput | null;
+    status?: StatusInfoInput | null;
+    vasInfo?: VasInfoInput | null;
+    relationFlags?: RelationFlagInput | null;
+    otherFlags?: OtherFlagInput | null;
+    intimate?: IntimateInput | null;
+}
+
 export interface VASAIOPersonalElement {
     troopNameColorId?: Int64String | null;
     vipNumbers: VipNumber[];
     vaDataChangeRand?: number | null;
     vasPersonalNamePlate?: VasPersonalNamePlate | null;
+    extInfo?: Map<string, string> | null;
+}
+
+export interface VASAIOPersonalElementInput {
+    troopNameColorId?: Int64String | null;
+    vipNumbers?: VipNumber[];
+    vaDataChangeRand?: number | null;
+    vasPersonalNamePlate?: VasPersonalNamePlateInput | null;
     extInfo?: Map<string, string> | null;
 }
 
@@ -3487,12 +5852,54 @@ export interface VasInfo {
     privilegeIcon?: PrivilegeIcon | null;
 }
 
+export interface VasInfoInput {
+    vipFlag?: boolean;
+    yearVipFlag?: boolean;
+    svipFlag?: boolean;
+    vipLevel?: number;
+    bigClub?: boolean;
+    bigClubLevel?: number;
+    nameplateVipType?: number;
+    grayNameplateFlag?: number;
+    superVipTemplateId?: number;
+    diyFontId?: number;
+    pendantId?: number;
+    pendantDiyId?: number;
+    faceId?: number;
+    vipFont?: number;
+    vipFontType?: number;
+    magicFont?: number;
+    fontEffect?: number;
+    newLoverDiamondFlag?: number;
+    extendNameplateId?: number;
+    diyNameplateIDs?: number[];
+    vipStartFlag?: number;
+    vipDataFlag?: number;
+    gameNameplateId: Int64String;
+    gameLastLoginTime: Int64String;
+    gameRank?: number;
+    gameIconShowFlag?: boolean;
+    gameCardId: Int64String;
+    vipNameColorId: Int64String;
+    privilegeIcon?: PrivilegeIconInput | null;
+}
+
 export interface VasMsgInfo {
     bubbleId?: number | null;
 }
 
 export interface VasPersonalInfo {
     personalNamePlateInfo?: VasPersonalNamePlate | null;
+    colorNickId?: number | null;
+    loveChatId?: number | null;
+    loverUin?: Int64String | null;
+    vipPendantId?: number | null;
+    fontId?: number | null;
+    vaDataChangeRand?: number | null;
+}
+
+export interface VasPersonalInfoInput {
+    personalNamePlateInfo?: VasPersonalNamePlateInput | null;
     colorNickId?: number | null;
     loveChatId?: number | null;
     loverUin?: Int64String | null;
@@ -3515,10 +5922,30 @@ export interface VasPersonalNamePlate {
     aioBadgeShowSwitch?: number | null;
 }
 
+export interface VasPersonalNamePlateInput {
+    isGray?: number | null;
+    vipType?: number | null;
+    vipLevel?: number | null;
+    namePlateId?: number | null;
+    carouselNamePlateIds?: number[];
+    diyNamePlateItemId?: number | null;
+    diyNamePlateContentIds?: number[];
+    extendNamePlateId?: number | null;
+    gameNamePlateId?: number | null;
+    vipStarFlag?: number | null;
+    aioBadgeShowSwitch?: number | null;
+}
+
 export interface VideoBizInfo {
     cid: string;
     tvUrl: string;
     synchType: string;
+}
+
+export interface VideoBizInfoInput {
+    cid?: string;
+    tvUrl?: string;
+    synchType?: string;
 }
 
 export interface VideoElement {
@@ -3550,14 +5977,53 @@ export interface VideoElement {
     isInApplicationDataPath?: boolean | null;
 }
 
+export interface VideoElementInput {
+    filePath?: string;
+    fileName?: string;
+    videoMd5?: string;
+    thumbMd5?: string;
+    fileTime?: number;
+    thumbSize?: number;
+    fileFormat?: number;
+    fileSize: Int64String;
+    thumbWidth?: number;
+    thumbHeight?: number;
+    busiType?: number;
+    subBusiType?: number;
+    thumbPath?: Map<number, string> | null;
+    transferStatus?: number | null;
+    progress?: number | null;
+    invalidState?: number | null;
+    fileUuid?: string;
+    fileSubId?: string;
+    fileBizId?: number | null;
+    originVideoMd5?: string;
+    import_rich_media_context?: Uint8Array | null;
+    sourceVideoCodecFormat?: number;
+    storeID?: number;
+    original?: boolean;
+    videoFrom?: number;
+    isInApplicationDataPath?: boolean | null;
+}
+
 export interface VideoExtBizInfo {
     fromScene: number;
     toScene: number;
     bytesPbReserve: Uint8Array;
 }
 
+export interface VideoExtBizInfoInput {
+    fromScene?: number;
+    toScene?: number;
+    bytesPbReserve?: Uint8Array;
+}
+
 export interface VideoInfo {
     name: string;
+}
+
+export interface VideoInfoInput {
+    name?: string;
 }
 
 export interface VideoSummary {
@@ -3569,6 +6035,17 @@ export interface VideoSummary {
     previewPicInfo: CollectionPicInfo;
     storeType: number;
     storeFileInfo: CollectionFileInfo;
+}
+
+export interface VideoSummaryInput {
+    title?: string;
+    duration?: number;
+    format?: number;
+    category?: number;
+    previewType?: number;
+    previewPicInfo: CollectionPicInfoInput;
+    storeType?: number;
+    storeFileInfo: CollectionFileInfoInput;
 }
 
 export interface VipNumber {
@@ -3604,6 +6081,32 @@ export interface WalletElement {
     grabbedAmount: Int64String;
 }
 
+export interface WalletElementInput {
+    sendUin: Int64String;
+    sender: SenderInput;
+    receiver: SenderInput;
+    channelId?: number;
+    templateId?: number;
+    resend?: number;
+    msgPriority?: number;
+    redType?: number;
+    billNo?: string;
+    authkey?: string;
+    sessiontype?: number;
+    msgType?: number;
+    envelopeId?: number;
+    name?: string;
+    confType?: number;
+    msgFrom?: number;
+    pcBody?: Uint8Array;
+    stringIndex?: Uint8Array;
+    redChannel?: number;
+    grapUin?: Int64String[];
+    pbReserve?: Uint8Array;
+    grabState?: number;
+    grabbedAmount: Int64String;
+}
+
 export interface WalletGrayTipElement {
     showLastest: number;
     senderUin: Int64String;
@@ -3628,10 +6131,40 @@ export interface WalletGrayTipElement {
     poemRule: Uint8Array;
 }
 
+export interface WalletGrayTipElementInput {
+    showLastest?: number;
+    senderUin: Int64String;
+    receiverUin: Int64String;
+    senderRichContent?: Uint8Array;
+    receiverRichContent?: Uint8Array;
+    authkey?: Uint8Array;
+    msgType?: number;
+    luckyFlag?: number;
+    hideFlag?: number;
+    pcBody?: Uint8Array;
+    icon?: number;
+    luckyUin: Int64String;
+    time?: number;
+    random?: number;
+    broadcastRichContent?: Uint8Array;
+    idiom?: Uint8Array;
+    idiomSeq?: number;
+    idiomAlpha?: Uint8Array;
+    jumpUrl?: string;
+    subchannel?: number;
+    poemRule?: Uint8Array;
+}
+
 export interface WelcomeData {
     iconUrl: string;
     title: string;
     subTitle: string;
+}
+
+export interface WelcomeDataInput {
+    iconUrl?: string;
+    title?: string;
+    subTitle?: string;
 }
 
 export interface XmlElement {
@@ -3641,6 +6174,20 @@ export interface XmlElement {
     serviceType: number;
     ctrlFlag: number;
     content: string;
+    templId?: Int64String | null;
+    seqId?: Int64String | null;
+    templParam?: Map<string, string> | null;
+    pbReserv?: Uint8Array | null;
+    members?: Map<string, string> | null;
+}
+
+export interface XmlElementInput {
+    busiType: Int64String;
+    busiId: Int64String;
+    c2cType?: number;
+    serviceType?: number;
+    ctrlFlag?: number;
+    content?: string;
     templId?: Int64String | null;
     seqId?: Int64String | null;
     templParam?: Map<string, string> | null;
@@ -3662,8 +6209,29 @@ export interface XmlToJsonParam {
     members?: Map<string, string> | null;
 }
 
+export interface XmlToJsonParamInput {
+    busiType: Int64String;
+    busiId: Int64String;
+    c2cType?: number;
+    serviceType?: number;
+    ctrlFlag?: number;
+    content?: string;
+    templId?: Int64String | null;
+    seqId?: Int64String | null;
+    templParam?: Map<string, string> | null;
+    pbReserv?: Uint8Array | null;
+    members?: Map<string, string> | null;
+}
+
 export interface YellowFaceInfo {
     index: number;
+    text?: string | null;
+    compatibleText?: string | null;
+    buf?: string | null;
+}
+
+export interface YellowFaceInfoInput {
+    index?: number;
     text?: string | null;
     compatibleText?: string | null;
     buf?: string | null;
@@ -3675,8 +6243,18 @@ export interface YellowInfo {
     is_annual_vip: boolean;
 }
 
+export interface YellowInfoInput {
+    yellow_type?: number;
+    yellow_level?: number;
+    is_annual_vip?: boolean;
+}
+
 export interface YoloGameResultElement {
     userInfo: UserInfo[];
+}
+
+export interface YoloGameResultElementInput {
+    userInfo?: UserInfoInput[];
 }
 
 export interface ZPlanMsgInfo {
@@ -3684,6 +6262,13 @@ export interface ZPlanMsgInfo {
     guestActionID: number;
     actionFlag: number;
     extInfo: Uint8Array;
+}
+
+export interface ZPlanMsgInfoInput {
+    masterActionID?: number;
+    guestActionID?: number;
+    actionFlag?: number;
+    extInfo?: Uint8Array;
 }
 
 export namespace Batch {
@@ -3701,6 +6286,12 @@ export namespace Button {
         itemReportData: Uint8Array;
     }
 
+    export interface ReportInfoInput {
+        hintSource?: number;
+        promptVer?: string;
+        itemReportData?: Uint8Array;
+    }
+
 }
 
 export namespace Content {
@@ -3716,6 +6307,11 @@ export namespace ExtContactNodeInfo {
     export interface UnreadCntInfo {
         type: number;
         cnt: number;
+    }
+
+    export interface UnreadCntInfoInput {
+        type?: number;
+        cnt?: number;
     }
 
 }
@@ -3747,6 +6343,14 @@ export namespace FeedData {
         posterNick: string;
     }
 
+    export interface FeedInput {
+        index: Int64String;
+        title?: string;
+        url?: string;
+        feedId?: string;
+        posterNick?: string;
+    }
+
 }
 
 export namespace FirstScreenData {
@@ -3759,10 +6363,10 @@ export namespace FirstScreenData {
 
 export namespace GProGuildSearchSearchReq {
     export interface DeviceInfo {
-        guid: string;
-        platform: number;
-        studyModeStatus: boolean;
-        nightModeStatus: boolean;
+        guid?: string;
+        platform?: number;
+        studyModeStatus?: boolean;
+        nightModeStatus?: boolean;
     }
 
 }
@@ -3818,12 +6422,31 @@ export namespace IndexNode {
         isOriginal: boolean;
     }
 
+    export interface FileInfoInput {
+        size: Int64String;
+        md5?: string;
+        sha1?: string;
+        cumulateSha1s?: string[];
+        fileName?: string;
+        fileType: FileTypeInput;
+        filePath?: string;
+        width?: number;
+        height?: number;
+        time?: number;
+        isOriginal?: boolean;
+    }
+
 }
 
 export namespace IsOffical {
     export interface OfficialMedalInfoExt {
         is_offical: boolean;
         icon_url: string;
+    }
+
+    export interface OfficialMedalInfoExtInput {
+        is_offical?: boolean;
+        icon_url?: string;
     }
 
 }
@@ -3842,6 +6465,11 @@ export namespace JumpButton {
         color: number;
     }
 
+    export interface TitleInput {
+        text?: string;
+        color?: number;
+    }
+
 }
 
 export namespace LabelInfo {
@@ -3858,11 +6486,21 @@ export namespace LocalGrayTipElement {
         isBlackRobot: boolean;
     }
 
+    export interface RobotInput {
+        robotTid: Int64String;
+        isBlackRobot?: boolean;
+    }
+
 }
 
 export namespace MapUserAccount {
     export interface AccountInfo {
         uid: string;
+        uin: Int64String;
+    }
+
+    export interface AccountInfoInput {
+        uid?: string;
         uin: Int64String;
     }
 
@@ -3879,11 +6517,29 @@ export namespace Medias {
         video_url: Url[];
     }
 
+    export interface VideoInfoInput {
+        id?: string;
+        url?: string;
+        cover?: PicInfoInput | null;
+        width?: number;
+        height?: number;
+        video_time: Int64String;
+        video_url?: UrlInput[];
+    }
+
 }
 
 export namespace MsgAttributeInfo {
     export interface VasMsgInfo {
         msgNamePlateInfo?: MsgNamePlateInfo | null;
+        bubbleInfo?: BubbleInfo | null;
+        avatarPendantInfo?: AvatarPendantInfo | null;
+        vasFont?: VasFont | null;
+        iceBreakInfo?: IceBreakInfo | null;
+    }
+
+    export interface VasMsgInfoInput {
+        msgNamePlateInfo?: MsgNamePlateInfoInput | null;
         bubbleInfo?: BubbleInfo | null;
         avatarPendantInfo?: AvatarPendantInfo | null;
         vasFont?: VasFont | null;
@@ -3926,6 +6582,10 @@ export namespace RecentContactInfo {
         certificationInfo?: CertificationInfo | null;
     }
 
+    export interface ChatInfoInput {
+        certificationInfo?: CertificationInfoInput | null;
+    }
+
 }
 
 export namespace Recommend {
@@ -3957,7 +6617,7 @@ export namespace RecommendGroup {
 
 export namespace RobotAddFriendRequest {
     export interface AuthInfo {
-        id: string;
+        id?: string;
     }
 
 }
@@ -3988,6 +6648,31 @@ export namespace Row {
         opaqueDataForAIAssistant?: OpaqueDataForAIAssistant | null;
     }
 
+    export interface ButtonInput {
+        id?: string;
+        label?: string;
+        visitedLabel?: string;
+        style?: number;
+        type?: number;
+        clickLimit?: number;
+        unsupportTips?: string;
+        data?: string;
+        atBotShowChannelList?: boolean;
+        permissionType?: number;
+        specifyRoleIds?: string[];
+        specifyTinyids?: string[];
+        isReply?: boolean;
+        anchor?: number;
+        enter?: boolean;
+        groupId?: string;
+        subscribeDataTemplateIds?: TemplateIdInput[];
+        feedBackData: FeedBackDataInput;
+        modal: ModalInput;
+        hideSeconds: Int64String;
+        reportInfo?: Button.ReportInfoInput | null;
+        opaqueDataForAIAssistant?: OpaqueDataForAIAssistantInput | null;
+    }
+
 }
 
 export namespace ScreenOcrInfo {
@@ -4012,6 +6697,19 @@ export namespace SelfUinSelfUid {
         vendorType: number;
     }
 
+    export interface DeviceInfoInput {
+        guid?: string;
+        buildVer?: string;
+        localId?: number;
+        devName?: string;
+        devType?: string;
+        vendorName?: string;
+        osVer?: string;
+        vendorOsName?: string;
+        setMute?: boolean;
+        vendorType?: number;
+    }
+
 }
 
 export namespace ShutUp {
@@ -4020,6 +6718,13 @@ export namespace ShutUp {
         card: string;
         name: string;
         role: number;
+    }
+
+    export interface MemberInfoInput {
+        uid?: string;
+        card?: string;
+        name?: string;
+        role?: number;
     }
 
 }
@@ -4037,16 +6742,16 @@ export namespace TemplateItem {
 export namespace UploadTaskInfo {
     export interface FileInfo {
         size: Int64String;
-        md5: string;
-        sha1: string;
-        cumulate_sha1s: string[];
-        file_name: string;
-        file_type: FileType;
-        file_path: string;
-        width: number;
-        height: number;
-        time: number;
-        is_original: boolean;
+        md5?: string;
+        sha1?: string;
+        cumulate_sha1s?: string[];
+        file_name?: string;
+        file_type: FileTypeInput;
+        file_path?: string;
+        width?: number;
+        height?: number;
+        time?: number;
+        is_original?: boolean;
     }
 
 }
@@ -4055,6 +6760,12 @@ export namespace UserInfo {
     export interface Medal {
         tagID: string;
         tagName: string;
+        rank: Int64String;
+    }
+
+    export interface MedalInput {
+        tagID?: string;
+        tagName?: string;
         rank: Int64String;
     }
 

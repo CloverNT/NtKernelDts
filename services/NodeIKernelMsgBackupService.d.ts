@@ -5,9 +5,9 @@ import type { Int64String } from "../common/primitives";
 import type { ChatInfo, MsgUpdateInfoImportProgress } from "../common/shared-models";
 
 export interface BackupMsgToBakParam {
-    outputDirectory: string;
-    chatList: ChatInfo[];
-    onlyText: boolean;
+    outputDirectory?: string;
+    chatList?: ChatInfo[];
+    onlyText?: boolean;
     startTime?: Int64String | null;
     endTime?: Int64String | null;
 }
@@ -21,9 +21,18 @@ export interface MsgBackupChatInfo {
     chatType: ChatType;
 }
 
+export interface MsgBackupChatInfoInput {
+    peerUin: Int64String;
+    peerUid?: string;
+    nickName?: string;
+    remarkName?: string | null;
+    avatarPath?: string;
+    chatType?: ChatType;
+}
+
 export interface RequestMsgBackupParam {
-    chatList: MsgBackupChatInfo[];
-    onlyText: boolean;
+    chatList?: MsgBackupChatInfoInput[];
+    onlyText?: boolean;
     startTime?: Int64String | null;
     endTime?: Int64String | null;
 }
@@ -59,7 +68,7 @@ export declare class NodeIKernelMsgBackupService {
     queryLocalStorageBackupDiskUsage(): Promise<{ result: number; errMsg: string; size: Int64String }>;
     queryLocalStorageBackupLastModifyTime(): Promise<{ result: number; errMsg: string; lastModifyTime: Int64String }>;
     getLocalStorageBackup(): Promise<{ chatList: MsgBackupChatInfo[] }>;
-    deleteLocalBackup(msgBackupChatInfoList: MsgBackupChatInfo[]): Promise<{ result: number; errMsg: string }>;
+    deleteLocalBackup(msgBackupChatInfoList: MsgBackupChatInfoInput[]): Promise<{ result: number; errMsg: string }>;
     deleteAllLocalBackup(): Promise<{ result: number; errMsg: string }>;
     clearCache(): void;
     start(endTime: Int64String): void;

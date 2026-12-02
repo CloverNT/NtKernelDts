@@ -4,7 +4,7 @@ import type { Int64String } from "../common/primitives";
 
 export interface MarkdownPlainTextResult {
     msgId: Int64String;
-    content: string;
+    content?: string;
 }
 
 export declare class NodeIGetMarkdownPlainTextCallback {

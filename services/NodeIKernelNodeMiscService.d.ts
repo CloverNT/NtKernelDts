@@ -2,7 +2,7 @@
 
 import type { UrlFileDownloadType, WeatherReqType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { Contact, MapInfo, MsgElement, MultiMsgInfo, PictureInfo, ScreenOcrInfo, SelfUinSelfUid, TopLeft } from "../common/shared-models";
+import type { Contact, ContactInput, MapInfo, MapInfoInput, MsgElement, MsgElementInput, MultiMsgInfo, PictureInfoInput, ScreenOcrInfo, SelfUinSelfUid, TopLeft, TopLeftInput } from "../common/shared-models";
 import type { NodeIDependsAdapter, NodeIDispatcherAdapter, NodeIKernelSessionListener } from "../listeners/shared-listeners";
 
 export interface ActiveCount {
@@ -68,12 +68,12 @@ export interface AppInfoBy {
 }
 
 export interface AppParam {
-    regeditPath: string;
-    regeditKey: string;
-    appNameOnWindows: string;
-    startParam: string;
-    appNameOnMac: string;
-    openUrl: string;
+    regeditPath?: string;
+    regeditKey?: string;
+    appNameOnWindows?: string;
+    startParam?: string;
+    appNameOnMac?: string;
+    openUrl?: string;
 }
 
 export interface Area {
@@ -130,8 +130,8 @@ export interface CheckUrlSigRsp {
 }
 
 export interface CheckUserAuthReq {
-    openids: string[];
-    authGroups: AuthGroup[];
+    openids?: string[];
+    authGroups?: AuthGroup[];
 }
 
 export interface CheckUserAuthRsp {
@@ -148,12 +148,12 @@ export interface CheckUserRsp {
 }
 
 export interface ClearQzoneUnreadCountReq {
-    clearType: number;
+    clearType?: number;
     lastFetchTime: Int64String;
 }
 
 export interface ClearQzoneUnreadCountWithRedDotReq {
-    redDotId: number[];
+    redDotId?: number[];
 }
 
 export interface ClientInfo {
@@ -181,6 +181,11 @@ export interface CommObj {
 
 export interface CommonExt {
     mapInfo: MapInfo[];
+    attachInfo?: string | null;
+}
+
+export interface CommonExtInput {
+    mapInfo?: MapInfoInput[];
     attachInfo?: string | null;
 }
 
@@ -226,7 +231,7 @@ export interface DisplayInfo {
 }
 
 export interface EncryptReq {
-    plainTexts: string[];
+    plainTexts?: string[];
 }
 
 export interface EncryptRsp {
@@ -234,15 +239,15 @@ export interface EncryptRsp {
 }
 
 export interface ExecuteRequestParam {
-    appId: string;
-    instrTraceId: string;
+    appId?: string;
+    instrTraceId?: string;
     execTime: Int64String;
-    ruleName: string;
+    ruleName?: string;
 }
 
 export interface Filter {
-    name: string;
-    extensions: string[];
+    name?: string;
+    extensions?: string[];
 }
 
 export interface Forcast {
@@ -252,11 +257,11 @@ export interface Forcast {
 }
 
 export interface ForwardReq {
-    service: string;
-    method: string;
-    body: Uint8Array;
-    serializationType: number;
-    refer: string;
+    service?: string;
+    method?: string;
+    body?: Uint8Array;
+    serializationType?: number;
+    refer?: string;
     exts: Map<string, string>;
 }
 
@@ -275,12 +280,12 @@ export interface GPUInfo {
 
 export interface GetAppLaunchInfoReq {
     hostScene: Int64String;
-    launchType: number;
-    launchData: string;
-    wxAuthStatus: number;
-    amsDeviceInfo: string;
+    launchType?: number;
+    launchData?: string;
+    wxAuthStatus?: number;
+    amsDeviceInfo?: string;
     path?: string | null;
-    sceneNote: string;
+    sceneNote?: string;
 }
 
 export interface GetAppLaunchInfoRsp {
@@ -294,7 +299,7 @@ export interface GetFullScreenInfo {
 }
 
 export interface GetQQAppMigrationInfoReq {
-    qqAppId: string;
+    qqAppId?: string;
 }
 
 export interface GetQQAppMigrationInfoRsp {
@@ -355,11 +360,11 @@ export interface IosAppInfo {
 }
 
 export interface JudgeTimingReq {
-    commonExt?: CommonExt | null;
-    appId: string;
-    factType: number;
-    duration: number;
-    totalTime: number;
+    commonExt?: CommonExtInput | null;
+    appId?: string;
+    factType?: number;
+    duration?: number;
+    totalTime?: number;
 }
 
 export interface JudgeTimingRsp {
@@ -396,16 +401,21 @@ export interface MemberInfoList {
 }
 
 export interface MenuItem {
-    wordList: string[];
-    position: number;
-    type: number;
-    iconUrl: string;
+    wordList?: string[];
+    position?: number;
+    type?: number;
+    iconUrl?: string;
     menuId: Int64String;
 }
 
 export interface MiniAppAuthItem {
     id: string;
     level: number;
+}
+
+export interface MiniAppAuthItemInput {
+    id?: string;
+    level?: number;
 }
 
 export interface MiniAppInfo {
@@ -419,12 +429,12 @@ export interface MiniAppInfo {
 
 export interface MiniAppInfoExtraParam {
     path?: string | null;
-    extInfo?: CommonExt | null;
+    extInfo?: CommonExtInput | null;
 }
 
 export interface MiniAppShareInfo {
-    appId: string;
-    isWXMiniApp: boolean;
+    appId?: string;
+    isWXMiniApp?: boolean;
     templateInfo?: TemplateInfo | null;
     title?: string | null;
     icon?: string | null;
@@ -457,14 +467,14 @@ export interface NodeAndQqipcVersionsInfo {
 }
 
 export interface NtDlgOptions {
-    dlgMode: number;
+    dlgMode?: number;
     parentHwnd: Int64String;
-    title: string;
-    btnLabel: string;
-    defaultPath: string;
-    centerType: number;
-    isMult: boolean;
-    filters: Filter[];
+    title?: string;
+    btnLabel?: string;
+    defaultPath?: string;
+    centerType?: number;
+    isMult?: boolean;
+    filters?: Filter[];
 }
 
 export interface OpenId {
@@ -503,9 +513,9 @@ export interface QQConnectBatchShareRsp {
 
 export interface QQConnectShareCheckReq {
     appid: Int64String;
-    appType: number;
-    srcId: number;
-    from: number;
+    appType?: number;
+    srcId?: number;
+    from?: number;
     rawUrl?: string | null;
     isNeedAppinfo?: number | null;
     checkAppSignReq?: CheckAppSignReq | null;
@@ -530,7 +540,7 @@ export interface QQConnectShareCheckRsp {
 
 export interface QQConnectShareReq {
     appid: Int64String;
-    appType: number;
+    appType?: number;
     clientInfo?: ClientInfo | null;
     sendType?: number | null;
     recvUin?: Int64String | null;
@@ -598,6 +608,13 @@ export interface QqInfoForWx {
     expiresIn: number;
 }
 
+export interface QqInfoForWxInput {
+    appId?: string;
+    openId?: string;
+    accessToken?: string;
+    expiresIn?: number;
+}
+
 export interface QunProRobotAppInfo {
     token: string | null;
     callbackUrl: string | null;
@@ -608,26 +625,26 @@ export interface QzoneUnreadCountReq {
 }
 
 export interface ReportAdItem {
-    reportTs: string;
-    originalExposureUrl: string;
-    viewPercent: string;
-    viewTime: string;
-    actionType: string;
-    posId: string;
-    aid: string;
-    traceid: string;
-    appid: string;
-    reportType: string;
-    effectUrl: string;
-    viewId: string;
-    exposureUrl: string;
-    appletClickPosition: string;
-    source: string;
-    slot: string;
-    hostScene: string;
-    sceneNote: string;
-    isAdMarked: string;
-    playablePageId: string;
+    reportTs?: string;
+    originalExposureUrl?: string;
+    viewPercent?: string;
+    viewTime?: string;
+    actionType?: string;
+    posId?: string;
+    aid?: string;
+    traceid?: string;
+    appid?: string;
+    reportType?: string;
+    effectUrl?: string;
+    viewId?: string;
+    exposureUrl?: string;
+    appletClickPosition?: string;
+    source?: string;
+    slot?: string;
+    hostScene?: string;
+    sceneNote?: string;
+    isAdMarked?: string;
+    playablePageId?: string;
 }
 
 export interface ReportInfo {
@@ -643,7 +660,7 @@ export interface ReportInfo {
 }
 
 export interface ReportWxAppMigrationReq {
-    wxAppId: string;
+    wxAppId?: string;
 }
 
 export interface RobotAppInfo {
@@ -660,8 +677,8 @@ export interface SingleMiniAppAuthResult {
 }
 
 export interface TemplateInfo {
-    templateId: string;
-    templateData: string;
+    templateId?: string;
+    templateData?: string;
 }
 
 export interface TemplateMsgConfig {
@@ -702,6 +719,14 @@ export interface TranslateLink {
     authtag: string;
 }
 
+export interface TranslateLinkInput {
+    appid?: string;
+    iv?: string;
+    data?: string;
+    timestamp?: string;
+    authtag?: string;
+}
+
 export interface UinQueryThirdPartBindRsp {
     bindState: number;
     wxAuthInfo: WXAuthInfo[];
@@ -730,9 +755,22 @@ export interface WXAuthInfo {
     qqInfoForWX?: QqInfoForWx | null;
 }
 
+export interface WXAuthInfoInput {
+    unionId?: string | null;
+    openid?: string | null;
+    nickName?: string | null;
+    headImgUrl?: string | null;
+    accsessToken?: string | null;
+    appid?: string | null;
+    wxFuncToken?: string | null;
+    ilinkBuffer?: string | null;
+    code?: string | null;
+    qqInfoForWX?: QqInfoForWxInput | null;
+}
+
 export interface WXLaunchConfig {
     verType?: number | null;
-    translateLink: TranslateLink;
+    translateLink: TranslateLinkInput;
     hostExtra?: Map<string, string> | null;
 }
 
@@ -785,7 +823,7 @@ export interface WindowsSysInfo {
 }
 
 export interface WxCustomMenuConfigParam {
-    menuItems: MenuItem[];
+    menuItems?: MenuItem[];
 }
 
 export interface WxgamePlayableInfo {
@@ -838,7 +876,7 @@ export interface NodeIKernelNodeMiscListener {
     onQQCloseThenHideUi(): void;
     onQQCloseThenCloseUi(): void;
     onQQCloseThenExit(): void;
-    onQQChangeSendKeyButton(type: number): void;
+    onQQChangeSendKeyButton(appType: number): void;
     onQQScreenShotComplete(): void;
     onQQScreenRecordingComplete(text: string): void;
     onQQScreenShotCompleteNT(appType: number): void;
@@ -847,8 +885,8 @@ export interface NodeIKernelNodeMiscListener {
     onQQScreenRecordSendToMobile(text: string): void;
     onQQScreenRecordCollect(text: string): void;
     onQQScreenRecordSaveToEmoji(text: string): void;
-    onQQScreenRecordReport(type: number): void;
-    onQQScreenRecordFinish(flag: boolean, text: string, score: string, time: Int64String): void;
+    onQQScreenRecordReport(appType: number): void;
+    onQQScreenRecordFinish(flag: boolean, text: string, score: string, appId: Int64String): void;
     onQQScreenOCRBegin(text: string): void;
     onQQScreenOCRComplete(qqScreenOcrCompleteInfoList: QQScreenOcrCompleteInfo[]): void;
     onQQScreenOCRPublicComplete(qqScreenOcrCompleteSubList: QQScreenOcrCompleteSub[]): void;
@@ -907,7 +945,7 @@ export declare class NodeIKernelNodeMiscService {
     getUserDataDir(): string;
     sendLog(appType: number, appId: string, text: string): void;
     addLogUploadConfig(appId: string, text: string, name: string, flag: boolean): void;
-    openPictureUsingQQ(pictureInfo: PictureInfo): void;
+    openPictureUsingQQ(pictureInfo: PictureInfoInput): void;
     initScreenShotPlugin(): void;
     setScreenShotSetting(): void;
     wantScreenShot(): void;
@@ -946,7 +984,7 @@ export declare class NodeIKernelNodeMiscService {
     callLongCaptureExit(): void;
     listenWindowEvents(name: string): void;
     unlistenWindowEvents(name: string): void;
-    listenWindowMouseEnterLeaveEvents(name: string, type: number): void;
+    listenWindowMouseEnterLeaveEvents(name: string, appType: number): void;
     unlistenWindowMouseEnterLeaveEvents(name: string): void;
     setBackgroudWindowLevel(string: string, int: number): void;
     listenMouseMoveOnDisplays(): void;
@@ -973,10 +1011,10 @@ export declare class NodeIKernelNodeMiscService {
     getSendKey(): Promise<{ sendKey: number }>;
     getNodeAndQQIPCVersions(): NodeAndQqipcVersionsInfo;
     getRelaunchParams(): Promise<{ params: string }>;
-    writeClipboard(clipboard: string, msgElementList: MsgElement[]): Promise<{ callId: string; result: number; errMsg: string }>;
-    writeMultiClipboard(appId: string, multiMsgInfoList: MultiMsgInfo[], contact: Contact, text: string, name: string): Promise<{ callId: string; result: number; errMsg: string }>;
-    checkIfHaveAvailableSidecarDevice(platform: number): void;
-    openSidecarMenu(type: number, topLeft: TopLeft, appId: string, appType: number): void;
+    writeClipboard(clipboard: string, msgElementList: MsgElementInput[]): Promise<{ callId: string; result: number; errMsg: string }>;
+    writeMultiClipboard(appId: string, multiMsgInfoList: MultiMsgInfo[], contact: ContactInput, text: string, name: string): Promise<{ callId: string; result: number; errMsg: string }>;
+    checkIfHaveAvailableSidecarDevice(appType: number): void;
+    openSidecarMenu(type: number, topLeft: TopLeftInput, appId: string, appType: number): void;
     startNewAppInstance(): void;
     startNewMiniApp(appId: string, title: string, newMiniAppList: string[]): Promise<{ pid: Int64String }>;
     sendMiniAppMsg(miniAppMsg: Int64String, appId: string, title: string): void;
@@ -998,8 +1036,8 @@ export declare class NodeIKernelNodeMiscService {
     cancelDownloadMiniGame(): Promise<{ code: number }>;
     getMiniGameV2EngineConfig(customConfig: string): Promise<{ code: number; errMsg: string; result: MiniGameV2EngineConfigInfo }>;
     uinQueryThirdPartBind(): Promise<{ errCode: number; errMsg: string; result: UinQueryThirdPartBindRsp }>;
-    addBind(bind: string, wxAuthInfo: WXAuthInfo | null): Promise<{ errCode: number; errMsg: string; result: AddBindRsp }>;
-    delBind(wxAuthInfo: WXAuthInfo | null): Promise<{ errCode: number; errMsg: string; unbindResult: number }>;
+    addBind(bind: string, wxAuthInfo: WXAuthInfoInput | null): Promise<{ errCode: number; errMsg: string; result: AddBindRsp }>;
+    delBind(wxAuthInfo: WXAuthInfoInput | null): Promise<{ errCode: number; errMsg: string; unbindResult: number }>;
     reportWxAppMigration(reportWxAppMigrationReq: ReportWxAppMigrationReq): Promise<{ errCode: number; errMsg: string }>;
     getQQAppMigrationInfo(getQQAppMigrationInfoReq: GetQQAppMigrationInfoReq): Promise<{ errCode: number; errMsg: string; result: GetQQAppMigrationInfoRsp }>;
     initWXMiniAppSDK(appId: string): boolean;
@@ -1027,7 +1065,7 @@ export declare class NodeIKernelNodeMiscService {
     callWXAppletCommand(name: string, id: number, desc: string, appId: string): void;
     getMyAppList(appIdList: string[]): Promise<{ errCode: number; errMsg: string; result: AppInfo[] }>;
     applyAddToMyApps(appId: string, flag: boolean): Promise<{ errCode: number; errMsg: string }>;
-    setMiniAppAuthReq(id: string, miniAppAuthItemList: MiniAppAuthItem[]): Promise<{ errCode: number; errMsg: string }>;
+    setMiniAppAuthReq(id: string, miniAppAuthItemList: MiniAppAuthItemInput[]): Promise<{ errCode: number; errMsg: string }>;
     getMiniAppAuthList(): Promise<{ errCode: number; errMsg: string; result: AppInfo[] }>;
     getSingleMiniAppAuthResult(wxAppId: string): Promise<{ errCode: number; errMsg: string; result: SingleMiniAppAuthResult }>;
     clearAuthWithAppIdList(authList: string[]): Promise<{ errCode: number; errMsg: string }>;
@@ -1052,7 +1090,7 @@ export declare class NodeIKernelNodeMiscService {
     getConcernWeather(appType: number): Promise<{ errorCode: number; info: WeatherInfo }>;
     getCommonlyUsedCitiesWeather(weatherReqTypeList: WeatherReqType[]): Promise<{ errorCode: number; infos: WeatherInfo[] }>;
     getQQlevelInfo(appId: Int64String): Promise<{ errorCode: number; info: LevelInfo }>;
-    verifyCaptchaTicket(expireTime: Int64String, appId: string, text: string): Promise<{ errorCode: number; code: Int64String; msg: string }>;
+    verifyCaptchaTicket(appId: Int64String, text: string, name: string): Promise<{ errorCode: number; code: Int64String; msg: string }>;
     qqConnectShareCheck(qqConnectShareCheckReq: QQConnectShareCheckReq | null): Promise<{ result: number; errMsg: string; qqConnectShareCheckRsp: QQConnectShareCheckRsp | null }>;
     qqConnectShare(qqConnectShareReq: QQConnectShareReq | null): Promise<{ result: number; errMsg: string; qqConnectShareRsp: QQConnectShareRsp | null }>;
     qqConnectBatchShare(qqConnectShareReq: QQConnectShareReq | null, qqConnectBatchShareInfoList: QQConnectBatchShareInfo[]): Promise<{ result: number; errMsg: string; qqConnectBatchShareRsp: QQConnectBatchShareRsp[] }>;

@@ -3,7 +3,7 @@
 import type { Int64String } from "../common/primitives";
 
 export interface NodeIKernelFileRelayClientListener {
-    onFileDownloadProgress(srvFileId: string, srvLastModifyTimestamp: Int64String, id: Int64String): void;
+    onFileDownloadProgress(uid: string, srvLastModifyTimestamp: Int64String, id: Int64String): void;
     onFileDownloadComplete(tags: string, id: number, filePath: string, uid: string): void;
 }
 

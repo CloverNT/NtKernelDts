@@ -29,7 +29,7 @@ export interface Channel {
 export interface ChatCacheDeleteInfo {
     chatType: ChatType;
     chatSize: Int64String;
-    uid: string;
+    uid?: string;
 }
 
 export interface ChatCacheInfo {
@@ -41,13 +41,13 @@ export interface ChatCacheInfo {
 export interface CleanFileDetail {
     msgId: Int64String;
     forwardSubMsgId: Int64String;
-    peerUid: string;
-    chatType: ChatType;
+    peerUid?: string;
+    chatType?: ChatType;
     fileTime: Int64String;
-    fileName: string;
+    fileName?: string;
     fileSize: Int64String;
-    filePath: string;
-    wildFile: boolean;
+    filePath?: string;
+    wildFile?: boolean;
 }
 
 export interface FileCacheInfo {
@@ -62,6 +62,20 @@ export interface FileCacheInfo {
     senderId: string;
     previewPath: string;
     senderName: string;
+}
+
+export interface FileCacheInfoInput {
+    fileSize: Int64String;
+    fileTime: Int64String;
+    fileKey: Int64String;
+    elementId: Int64String;
+    elementIdStr?: string;
+    fileType?: number;
+    path?: string;
+    fileName?: string;
+    senderId?: string;
+    previewPath?: string;
+    senderName?: string;
 }
 
 export interface GuildChatCacheInfo {
@@ -93,7 +107,7 @@ export declare class NodeIKernelStorageCleanService {
     addReportData(dataMap: Map<string, Int64String>): void;
     reportData(): void;
     getChatCacheInfo(id: number, type: number, cacheOrderType: CacheOrderType, status: number): Promise<{ pageCount: number; infos: ChatCacheInfo[] }>;
-    getFileCacheInfo(cacheFileType: CacheFileType, flag: boolean, fileType: number, cacheOrderType: CacheOrderType, fileCacheInfo: FileCacheInfo): Promise<{ infos: FileCacheInfo[] }>;
+    getFileCacheInfo(cacheFileType: CacheFileType, flag: boolean, fileType: number, cacheOrderType: CacheOrderType, fileCacheInfo: FileCacheInfoInput): Promise<{ infos: FileCacheInfo[] }>;
     clearChatCacheInfo(chatCacheDeleteInfoList: ChatCacheDeleteInfo[], chatCacheInfoList: Int64String[]): Promise<{ result: number; errMsg: string }>;
     clearCacheDataByKeys(keys: string[]): Promise<{ result: number; errMsg: string }>;
     clearAllFiles(allFiles: Int64String[]): Promise<{ result: number; errMsg: string }>;

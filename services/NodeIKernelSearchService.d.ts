@@ -3,7 +3,7 @@
 import type * as SharedModels from "../common/shared-models";
 import type { ChatType, ElemType, GroupStatus, MemberRole, SearchHistoryType, SearchLocalBusinessType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { CoreInfo, FileAssistantModel, FileAssistantSession, FunctionItem, GroupInfoAllChange, GroupSpecialFocusMember, MsgAbstract, MsgRecord, MsgTypeFilter, RemarkHit, Robot, SearchHitInfo, TmpChatInfo } from "../common/shared-models";
+import type { CoreInfo, FileAssistantModel, FileAssistantModelInput, FileAssistantSession, FunctionItem, GroupInfoAllChange, GroupSpecialFocusMember, MsgAbstract, MsgAbstractInput, MsgRecord, MsgRecordInput, MsgTypeFilter, RemarkHit, RemarkHitInput, Robot, SearchHitInfo, SearchHitInfoInput, TmpChatInfo, TmpChatInfoInput } from "../common/shared-models";
 
 export interface AggregatedFile {
     fileList: File[];
@@ -80,8 +80,8 @@ export interface CollectionItem {
 
 export interface Contact {
     type: number;
-    buddyItem?: Buddy | null;
-    groupMemberItem?: SearchGroupMemberItem | null;
+    buddyItem: Buddy | null;
+    groupMemberItem: SearchGroupMemberItem | null;
     rankInfo: string;
     recallReason: string;
     negFeedbackFlag: boolean;
@@ -102,26 +102,32 @@ export interface DiscussInfo {
     discussNameHits: RemarkHit[];
 }
 
+export interface DiscussInfoInput {
+    discussCode: Int64String;
+    discussName?: string;
+    discussNameHits?: RemarkHitInput[];
+}
+
 export interface File {
-    fileModel?: FileAssistantModel | null;
+    fileModel: FileAssistantModel | null;
     fromSource: number;
     recallReason: number;
 }
 
 export interface FileCenterSearchParams {
     keyword?: string | null;
-    searchSource: number[];
-    pageLimit: number;
+    searchSource?: number[];
+    pageLimit?: number;
     senderFilter?: GroupSpecialFocusMember | null;
     chatFilter?: ChatFilter | null;
     fileNameFilters?: string[] | null;
-    fileTypeFilter: number;
+    fileTypeFilter?: number;
     fileTypeFilters?: number[] | null;
-    fileTypeFilterInvert: boolean;
+    fileTypeFilterInvert?: boolean;
     downloadStatusFilter?: number | null;
-    sortType: number;
-    needUndownloadedGroupFile: boolean;
-    callFrom: number;
+    sortType?: number;
+    needUndownloadedGroupFile?: boolean;
+    callFrom?: number;
 }
 
 export interface FileInCenterRsp {
@@ -136,18 +142,18 @@ export interface FileInCenterRsp {
 
 export interface FileInFileCenterReq {
     keyword?: string | null;
-    searchSource: number[];
-    pageLimit: number;
+    searchSource?: number[];
+    pageLimit?: number;
     senderFilter?: GroupSpecialFocusMember | null;
     chatFilter?: ChatFilter | null;
     fileNameFilters?: string[] | null;
-    fileTypeFilter: number;
+    fileTypeFilter?: number;
     fileTypeFilters?: number[] | null;
-    fileTypeFilterInvert: boolean;
+    fileTypeFilterInvert?: boolean;
     downloadStatusFilter?: number | null;
-    sortType: number;
-    needUndownloadedGroupFile: boolean;
-    callFrom: number;
+    sortType?: number;
+    needUndownloadedGroupFile?: boolean;
+    callFrom?: number;
 }
 
 export interface FileInfos {
@@ -203,6 +209,23 @@ export interface GroupInfo {
     isAuthenticated: boolean;
 }
 
+export interface GroupInfoInput {
+    groupCode: Int64String;
+    groupCodeHits?: RemarkHitInput[];
+    memberCount?: number;
+    isConf?: boolean;
+    hasModifyConfGroupFace?: boolean;
+    hasModifyConfGroupName?: boolean;
+    noCodeFingerOpenFlag?: boolean;
+    groupName?: string;
+    groupNameHits?: RemarkHitInput[];
+    remarkName?: string;
+    remarkNameHits?: RemarkHitInput[];
+    groupStatus?: GroupStatus;
+    memberRole?: MemberRole;
+    isAuthenticated?: boolean;
+}
+
 export interface GroupInfos {
     groupCode: Int64String;
     searchGroupInfo: GroupInfoAllChange;
@@ -217,7 +240,7 @@ export interface GroupMemberInfo {
     remark: string;
     cardNameId: number;
     autoRemark: string;
-    role: number;
+    role: MemberRole;
     isDelete: boolean;
     joinTime: number;
     lastSpeakTime: number;
@@ -264,6 +287,17 @@ export interface GuildGroupInfo {
     faceSeq: number;
 }
 
+export interface GuildGroupInfoInput {
+    guildGroupCode?: string;
+    guildGroupCodeHits?: RemarkHitInput[];
+    memberCount?: number;
+    guildGroupName?: string;
+    groupNameHits?: RemarkHitInput[];
+    guildId: Int64String;
+    channelId: Int64String;
+    faceSeq?: number;
+}
+
 export interface GuildItem {
     isOffical: boolean;
     guildId: Int64String;
@@ -285,6 +319,12 @@ export interface MemberCard {
     cardNameHits: RemarkHit[];
 }
 
+export interface MemberCardInput {
+    uid?: string;
+    cardName?: string;
+    cardNameHits?: RemarkHitInput[];
+}
+
 export interface MemberProfile {
     uid: string;
     uin: Int64String;
@@ -296,6 +336,19 @@ export interface MemberProfile {
     cardName: string;
     cardNameHits: RemarkHit[];
     isAuthenticated: boolean;
+}
+
+export interface MemberProfileInput {
+    uid?: string;
+    uin: Int64String;
+    uinHits?: RemarkHitInput[];
+    nick?: string;
+    nickHits?: RemarkHitInput[];
+    remark?: string;
+    remarkHits?: RemarkHitInput[];
+    cardName?: string;
+    cardNameHits?: RemarkHitInput[];
+    isAuthenticated?: boolean;
 }
 
 export interface MostUseItems {
@@ -324,7 +377,7 @@ export interface MsgItem {
     prefixLen: number;
     hitsInfo: RemarkHit[];
     msgAbstract: MsgAbstract[];
-    msgRecord?: MsgRecord | null;
+    msgRecord: MsgRecord | null;
     guildGroupTinyId: Int64String;
     guildGroupAvatarMeta: string;
     guildGroupMemberName: string;
@@ -424,12 +477,21 @@ export interface SearchBuddyChatInfo {
     isAuthenticated: boolean;
 }
 
+export interface SearchBuddyChatInfoInput {
+    category_name?: string;
+    peerUid?: string;
+    peerUin: Int64String;
+    peerNick?: string;
+    remark?: string;
+    isAuthenticated?: boolean;
+}
+
 export interface SearchBuddyInfoParams {
-    searchType: number;
-    robotShowType: number;
-    excludeSelf: boolean;
-    keyWords: string[];
-    pageLimit: number;
+    searchType?: number;
+    robotShowType?: number;
+    excludeSelf?: boolean;
+    keyWords?: string[];
+    pageLimit?: number;
 }
 
 export interface SearchBuddyItem {
@@ -447,20 +509,35 @@ export interface SearchBuddyItem {
     isAuthenticated: boolean;
 }
 
+export interface SearchBuddyItemInput {
+    chatType: ChatType;
+    uid?: string;
+    qid?: string;
+    qidHits?: RemarkHitInput[];
+    uin: Int64String;
+    uinHits?: RemarkHitInput[];
+    nickname?: string;
+    nicknameHits?: RemarkHitInput[];
+    remark?: string;
+    remarkHits?: RemarkHitInput[];
+    category_name?: string;
+    isAuthenticated?: boolean;
+}
+
 export interface SearchChatAtMeMsgsParams {
-    peerUid: string;
-    includeAtAll: boolean;
-    pageLimit: number;
+    peerUid?: string;
+    includeAtAll?: boolean;
+    pageLimit?: number;
 }
 
 export interface SearchChatMsgsParams {
     chatInfo: SharedModels.ChatInfo;
-    searchFields: number;
-    filterMsgType: MsgTypeFilter[];
-    filterSendersUid: string[];
+    searchFields?: number;
+    filterMsgType?: MsgTypeFilter[];
+    filterSendersUid?: string[];
     filterMsgFromTime: Int64String;
     filterMsgToTime: Int64String;
-    pageLimit: number;
+    pageLimit?: number;
     guildId: Int64String;
 }
 
@@ -473,19 +550,37 @@ export interface SearchContactItem {
     negFeedbackFlag: boolean;
 }
 
+export interface SearchContactItemInput {
+    type?: number;
+    buddyItem?: SearchBuddyItemInput | null;
+    groupMemberItem?: SearchGroupMemberItemInput | null;
+    rankInfo?: string;
+    recallReason?: string;
+    negFeedbackFlag?: boolean;
+}
+
 export interface SearchContactParams {
-    type: number;
+    type?: number;
     groupCode: Int64String;
-    pageLimit: number;
+    pageLimit?: number;
 }
 
 export interface SearchDataLineChatInfo {
     uid: string;
 }
 
+export interface SearchDataLineChatInfoInput {
+    uid?: string;
+}
+
 export interface SearchDiscussChatInfo {
     discussCode: Int64String;
     discussName: string;
+}
+
+export interface SearchDiscussChatInfoInput {
+    discussCode: Int64String;
+    discussName?: string;
 }
 
 export interface SearchFileItem {
@@ -510,6 +605,28 @@ export interface SearchFileItem {
     hits: SearchHitInfo[];
 }
 
+export interface SearchFileItemInput {
+    chatType: ChatType;
+    buddyChatInfo?: SearchBuddyChatInfoInput[];
+    discussChatInfo?: SearchDiscussChatInfoInput[];
+    groupChatInfo?: SearchGroupChatInfoInput[];
+    dataLineChatInfo?: SearchDataLineChatInfoInput[];
+    tmpChatInfo?: TmpChatInfoInput[];
+    msgId: Int64String;
+    msgSeq: Int64String;
+    msgTime: Int64String;
+    senderUid?: string;
+    senderNick?: string;
+    senderRemark?: string;
+    senderCard?: string;
+    elemId: Int64String;
+    elemType?: ElemType;
+    fileSize: Int64String;
+    filePath?: string;
+    fileName?: string;
+    hits?: SearchHitInfoInput[];
+}
+
 export interface SearchFunctionItem {
     fid: number;
     name: string;
@@ -519,13 +636,22 @@ export interface SearchFunctionItem {
     nameHits: RemarkHit[];
 }
 
+export interface SearchFunctionItemInput {
+    fid?: number;
+    name?: string;
+    headUrl?: string;
+    jumpUrl?: string;
+    functionDesc?: string;
+    nameHits?: RemarkHitInput[];
+}
+
 export interface SearchGroup {
     keyWords?: string | null;
     version?: number | null;
     platform?: string | null;
-    penetrate: string;
-    exactSearch: boolean;
-    groupNum: number;
+    penetrate?: string;
+    exactSearch?: boolean;
+    groupNum?: number;
 }
 
 export interface SearchGroupChatInfo {
@@ -539,12 +665,23 @@ export interface SearchGroupChatInfo {
     groupMemberCount: number;
 }
 
+export interface SearchGroupChatInfoInput {
+    groupCode: Int64String;
+    isConf?: boolean;
+    hasModifyConfGroupFace?: boolean;
+    hasModifyConfGroupName?: boolean;
+    groupName?: string;
+    remark?: string;
+    isAuthenticated?: boolean;
+    groupMemberCount?: number;
+}
+
 export interface SearchGroupChatInfoParams {
-    resultSortType: number;
-    filterMembersUid: string[];
-    businessType: number;
-    pageLimit: number;
-    isNeedFileterGuildGroup: boolean;
+    resultSortType?: number;
+    filterMembersUid?: string[];
+    businessType?: number;
+    pageLimit?: number;
+    isNeedFileterGuildGroup?: boolean;
 }
 
 export interface SearchGroupChatInfoResult {
@@ -557,9 +694,9 @@ export interface SearchGroupChatInfoResult {
 
 export interface SearchGroupMemberInfoParams {
     groupCode: Int64String;
-    robotShowType: number;
-    keyWords: string[];
-    pageLimit: number;
+    robotShowType?: number;
+    keyWords?: string[];
+    pageLimit?: number;
 }
 
 export interface SearchGroupMemberItem {
@@ -579,6 +716,23 @@ export interface SearchGroupMemberItem {
     isAuthenticated: boolean;
 }
 
+export interface SearchGroupMemberItemInput {
+    groupCode: Int64String;
+    groupName?: string;
+    groupRemarkName?: string;
+    uid?: string;
+    uin: Int64String;
+    uinHits?: RemarkHitInput[];
+    nick?: string;
+    nickHits?: RemarkHitInput[];
+    remark?: string;
+    remarkHits?: RemarkHitInput[];
+    cardName?: string;
+    cardNameHits?: RemarkHitInput[];
+    isBuddy?: boolean;
+    isAuthenticated?: boolean;
+}
+
 export interface SearchGroupResult {
     keyWord: string;
     errorode: number;
@@ -589,15 +743,15 @@ export interface SearchGroupResult {
 }
 
 export interface SearchGuildGroupMemberParams {
-    keywords: string[];
+    keywords?: string[];
     guildId: Int64String;
     channelId: Int64String;
-    pageLimit: number;
+    pageLimit?: number;
 }
 
 export interface SearchGuildInfoParams {
-    keyWords: string[];
-    pageLimit: number;
+    keyWords?: string[];
+    pageLimit?: number;
 }
 
 export interface SearchHistoryItem {
@@ -613,6 +767,19 @@ export interface SearchHistoryItem {
     fileItems: SearchHistoryItem.SearchFileItem[];
 }
 
+export interface SearchHistoryItemInput {
+    searchHistoryId?: number;
+    type?: SearchHistoryType;
+    contactList?: SearchContactItemInput[];
+    groupInfos?: SearchLocalInfoResult.GroupInfoInput[];
+    msgs?: SearchMsgItemInput[];
+    fileInfos?: SearchFileItemInput[];
+    functionList?: SearchFunctionItemInput[];
+    phoneItem?: SearchPhoneItemInput | null;
+    joinedGuildList?: SearchJoinedGuildItemInput[];
+    fileItems?: SearchHistoryItem.SearchFileItemInput[];
+}
+
 export interface SearchJoinedGuildItem {
     coverUrl: string;
     title: string;
@@ -621,6 +788,16 @@ export interface SearchJoinedGuildItem {
     guildId: Int64String;
     joinGuildSig: string;
     joinStatus: number;
+}
+
+export interface SearchJoinedGuildItemInput {
+    coverUrl?: string;
+    title?: string;
+    subTitle?: string;
+    icons?: string[];
+    guildId: Int64String;
+    joinGuildSig?: string;
+    joinStatus?: number;
 }
 
 export interface SearchLocalInfoResult {
@@ -652,6 +829,16 @@ export interface SearchMostUseItem {
     isSemanticResult: boolean;
 }
 
+export interface SearchMostUseItemInput {
+    keyword?: string;
+    identifyId?: string;
+    type?: number;
+    timestamp: Int64String;
+    groupMemberId?: string;
+    pageSource?: number;
+    isSemanticResult?: boolean;
+}
+
 export interface SearchMsgItem {
     msgId: Int64String;
     msgSeq: Int64String;
@@ -677,18 +864,43 @@ export interface SearchMsgItem {
     isSenderAccountAuthenticated: boolean;
 }
 
+export interface SearchMsgItemInput {
+    msgId: Int64String;
+    msgSeq: Int64String;
+    msgTime: Int64String;
+    senderUid?: string;
+    senderUin: Int64String;
+    senderNick?: string;
+    senderNickHits?: RemarkHitInput[];
+    senderRemark?: string;
+    senderRemarkHits?: RemarkHitInput[];
+    senderCard?: string;
+    senderCardHits?: RemarkHitInput[];
+    fieldType?: number;
+    fieldText?: string;
+    prefixLen?: number;
+    hitsInfo?: RemarkHitInput[];
+    msgAbstract?: MsgAbstractInput[];
+    msgRecord?: MsgRecordInput | null;
+    guildGroupTinyId: Int64String;
+    guildGroupAvatarMeta?: string;
+    guildGroupMemberName?: string;
+    guildGroupMemberNameHits?: RemarkHitInput[];
+    isSenderAccountAuthenticated?: boolean;
+}
+
 export interface SearchMsgWithKeywordsParams {
     chatType: ChatType;
-    peerUid: string;
-    searchFields: number;
-    pageLimit: number;
+    peerUid?: string;
+    searchFields?: number;
+    pageLimit?: number;
     guildId: Int64String;
 }
 
 export interface SearchParams {
-    business: number;
+    business?: number;
     pageSize?: number | null;
-    businessMask: Int64String[];
+    businessMask?: Int64String[];
     cookie?: Uint8Array | null;
 }
 
@@ -708,13 +920,29 @@ export interface SearchPhoneItem {
     typeText: string;
 }
 
+export interface SearchPhoneItemInput {
+    key?: string;
+    type?: number;
+    uin?: string;
+    troopUin?: string;
+    displayName?: string;
+    extraInfo?: string;
+    count?: number;
+    time: Int64String;
+    isQidianMaster?: boolean;
+    resultIndex?: number;
+    didReportDisplay?: boolean;
+    subText?: string;
+    typeText?: string;
+}
+
 export interface SearchRelationFriendsParams {
-    selfUid: string;
-    uids: string[];
-    filterUids: string[];
+    selfUid?: string;
+    uids?: string[];
+    filterUids?: string[];
     filterGroupCode: Int64String;
-    robotShowType: number;
-    resultSize: number;
+    robotShowType?: number;
+    resultSize?: number;
 }
 
 export interface SearchResult {
@@ -724,8 +952,8 @@ export interface SearchResult {
 }
 
 export interface SearchRobotParams {
-    keyWords: string;
-    cookie: Uint8Array;
+    keyWords?: string;
+    cookie?: Uint8Array;
     context: Int64String;
 }
 
@@ -793,6 +1021,12 @@ export namespace SearchHistoryItem {
         recallReason: number;
     }
 
+    export interface SearchFileItemInput {
+        fileModel?: FileAssistantModelInput | null;
+        fromSource?: number;
+        recallReason?: number;
+    }
+
 }
 
 export namespace SearchLocalInfoResult {
@@ -807,6 +1041,19 @@ export namespace SearchLocalInfoResult {
         recallReason: string;
         negFeedbackFlag: boolean;
         guildGroupInfo: GuildGroupInfo;
+    }
+
+    export interface GroupInfoInput {
+        chatType: ChatType;
+        groupCode: Int64String;
+        discussInfo?: DiscussInfoInput[];
+        groupInfo: GroupInfoInput;
+        memberProfile?: MemberProfileInput[];
+        memberCard?: MemberCardInput[];
+        rankInfo?: string;
+        recallReason?: string;
+        negFeedbackFlag?: boolean;
+        guildGroupInfo: GuildGroupInfoInput;
     }
 
 }
@@ -875,9 +1122,9 @@ export declare class NodeIKernelSearchService {
     cancelSearchChatAtMeMsgs(searchFields: number, pageLimit: number, uid: string): void;
     loadSearchHistory(): Promise<{ result: number; errMsg: string; items: SearchHistoryItem[] }>;
     clearSearchHistory(): Promise<{ result: number; errMsg: string }>;
-    addSearchHistory(searchHistoryItem: SearchHistoryItem | null): Promise<{ result: number; errMsg: string; searchHistoryId: number }>;
-    updateSearchHistory(searchHistoryItem: SearchHistoryItem | null): Promise<{ result: number; errMsg: string; searchHistoryId: number }>;
-    batchAddSearchHistory(searchHistoryItemList: SearchHistoryItem[]): Promise<{ result: number; errMsg: string }>;
+    addSearchHistory(searchHistoryItem: SearchHistoryItemInput | null): Promise<{ result: number; errMsg: string; searchHistoryId: number }>;
+    updateSearchHistory(searchHistoryItem: SearchHistoryItemInput | null): Promise<{ result: number; errMsg: string; searchHistoryId: number }>;
+    batchAddSearchHistory(searchHistoryItemList: SearchHistoryItemInput[]): Promise<{ result: number; errMsg: string }>;
     removeSearchHistory(seq: number): Promise<{ result: number; errMsg: string }>;
     searchCache(uid: string, keyword: string, kernelSearchCacheProxy: NodeIKernelSearchCacheProxy): void;
     clearSearchCache(cache: string): void;
@@ -902,8 +1149,8 @@ export declare class NodeIKernelSearchService {
     searchRelationFriendsInfoV2(searchRelationFriendsParams: SearchRelationFriendsParams): Promise<{ retCode: number; errMsg: string; result: RelationFriendsInfoRsp }>;
     searchRelationTroopsInfo(uid: string, key: string[], id: number): Promise<{ retCode: number; errMsg: string; result: RelationTroopsInfoRsp }>;
     getSearchMostUseItem(sessionId: string): Promise<{ result: number; errMsg: string; items: SearchMostUseItem[] }>;
-    addOrUpdateSearchMostUseItem(searchMostUseItem: SearchMostUseItem, sessionId: number): Promise<{ result: number; errMsg: string }>;
-    deleteSearchMostUseItem(searchMostUseItem: SearchMostUseItem): Promise<{ result: number; errMsg: string }>;
+    addOrUpdateSearchMostUseItem(searchMostUseItem: SearchMostUseItemInput, sessionId: number): Promise<{ result: number; errMsg: string }>;
+    deleteSearchMostUseItem(searchMostUseItem: SearchMostUseItemInput): Promise<{ result: number; errMsg: string }>;
     preFetchGroupMemberList(): Promise<{ result: number; errMsg: string }>;
     cancelPreFetchGroupMemberList(id: number): void;
     searchGuild(searchGuildInfoParams: SearchGuildInfoParams): Promise<{ result: number; errMsg: string }>;

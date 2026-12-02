@@ -2,7 +2,7 @@
 
 import type { GroupStatus } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { FindPageRecommendGroupInfo, GroupRecommendInfo } from "../common/shared-models";
+import type { FindPageRecommendGroupInfo, GroupRecommendInfoInput } from "../common/shared-models";
 
 export interface BusiDatas {
     type: number;
@@ -10,10 +10,10 @@ export interface BusiDatas {
 }
 
 export interface GetPYMKRecommendReq {
-    tabId: number;
-    filterType: number[];
-    session?: Session | null;
-    requestSource: number;
+    tabId?: number;
+    filterType?: number[];
+    session?: SessionInput | null;
+    requestSource?: number;
 }
 
 export interface GetPYMKRecommendRsp {
@@ -108,6 +108,14 @@ export interface PersonParamInfo {
     tabId: number;
 }
 
+export interface PersonParamInfoInput {
+    filterUins?: Int64String[];
+    expectedUsins?: Int64String[];
+    undecide?: number;
+    etag?: string;
+    tabId?: number;
+}
+
 export interface Qevent {
     feedId: string;
     groupId: Int64String;
@@ -135,6 +143,14 @@ export interface Session {
     personParamInfo?: PersonParamInfo | null;
 }
 
+export interface SessionInput {
+    troopSession?: string | null;
+    personSession?: string | null;
+    channelSession?: string | null;
+    dateSession?: string | null;
+    personParamInfo?: PersonParamInfoInput | null;
+}
+
 export interface TextColor {
     r: number;
     g: number;
@@ -144,6 +160,6 @@ export interface TextColor {
 export declare class NodeIKernelPYMKService {
     private constructor();
     getPYMKRecommend(getPymkRecommendReq: GetPYMKRecommendReq): Promise<{ result: number; errMsg: string; rsp: GetPYMKRecommendRsp }>;
-    getGroupRecommend(groupRecommendInfo: GroupRecommendInfo): Promise<{ errCode: number; errMsg: string; result: FindPageRecommendGroupInfo }>;
+    getGroupRecommend(groupRecommendInfo: GroupRecommendInfoInput): Promise<{ errCode: number; errMsg: string; result: FindPageRecommendGroupInfo }>;
     getUDCFields(): Promise<{ errCode: number; errMsg: string; fieldValues: Map<number, number> }>;
 }

@@ -2,7 +2,7 @@
 
 import type { ChatType, DataSource, GroupInfoSource, GroupMsgMask, GroupStatus, GroupWxNotifyStatus, JumpType, MemberRole } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { DebugNotifyInfo, FindPageRecommendGroupInfo, GetSchoolNameRsp, GroupInfoAllChange, GroupRecommendInfo, GroupSchoolTaskData, GroupSpecialFocusMember, GuildInfos, InfoGroup, Item, Jump, MapInfo, MsgAttributeInfo, MsgElement, NotifyBanner, PostTeamUpRsp, RecommendGroup, Result, ShareInfo, ShareRsp, UserIdentity } from "../common/shared-models";
+import type { DebugNotifyInfo, FindPageRecommendGroupInfo, GetSchoolNameRsp, GroupInfoAllChange, GroupRecommendInfo, GroupSchoolTaskData, GroupSpecialFocusMember, GuildInfos, InfoGroup, Item, Jump, MapInfo, MsgAttributeInfoInput, MsgElementInput, NotifyBanner, PostTeamUpRsp, RecommendGroup, Result, ShareInfoInput, ShareRsp, UserIdentity } from "../common/shared-models";
 
 export interface AIVoice {
     voiceList: Voice[];
@@ -10,12 +10,12 @@ export interface AIVoice {
 
 export interface ActiveExtGroupReq {
     uin: Int64String;
-    rptMsgGroupInfo: RptMsgGroupInfo[];
+    rptMsgGroupInfo?: RptMsgGroupInfo[];
 }
 
 export interface AddTagReq {
-    groupClass: number;
-    name: string;
+    groupClass?: number;
+    name?: string;
 }
 
 export interface AddTagRsp {
@@ -65,7 +65,7 @@ export interface App {
 
 export interface AppId {
     appid: Int64String;
-    source: number;
+    source?: number;
     addTs: Int64String;
     addUin: Int64String;
 }
@@ -116,6 +116,17 @@ export interface AuthInfo {
     uin: Int64String;
 }
 
+export interface AuthInfoInput {
+    resId?: number;
+    expireTime: Int64String;
+    subject?: string;
+    role?: string;
+    uniqueCode?: string;
+    source?: string;
+    verificationSource?: number;
+    uin: Int64String;
+}
+
 export interface Banner {
     bizType: number;
     bannerType: number;
@@ -163,18 +174,18 @@ export interface BaseInfo {
 }
 
 export interface BatchQueryCachedGroupDetailInfoReq {
-    groupCodes: Int64String[];
+    groupCodes?: Int64String[];
 }
 
 export interface BatchShareDigestRequest {
     groupCode: Int64String;
-    msgSeq: number;
-    msgRandom: number;
-    shareTargetList: ShareTarget[];
+    msgSeq?: number;
+    msgRandom?: number;
+    shareTargetList?: ShareTarget[];
 }
 
 export interface BeInvitedUidInfo {
-    inviteUid: string;
+    inviteUid?: string;
     judgeGroupCode: Int64String;
     judgeConfCode: Int64String;
 }
@@ -218,46 +229,46 @@ export interface CapsuleAppInfo {
 export interface CapsuleAppProReq {
     client: ClientInfo;
     groupId: Int64String;
-    groupType: number;
-    miniappProtect: number;
-    mode: number;
+    groupType?: number;
+    miniappProtect?: number;
+    mode?: number;
 }
 
 export interface CategoryCreateGroupReq {
-    groupName: string;
-    memo: string;
-    richMemo: string;
-    groupClass: string;
-    groupClassText: string;
-    groupType: number;
-    groupTypeFlag: number;
-    groupVerification: number;
-    clientType: number;
-    reqSrcType: number;
-    tags: string;
-    memberNum: number;
-    memberList: string;
-    channel: number;
-    payGroup: number;
-    groupCode: number;
-    phoneNum: number;
-    smsCode: number;
-    verifyCode: string;
-    openFlag: number;
-    speakFlag: number;
-    shareFlag: number;
-    searchFlag: number;
-    question: string;
-    answer: string;
-    position: string;
-    secKey: string;
-    homeSchool: string;
-    appidList: string[];
+    groupName?: string;
+    memo?: string;
+    richMemo?: string;
+    groupClass?: string;
+    groupClassText?: string;
+    groupType?: number;
+    groupTypeFlag?: number;
+    groupVerification?: number;
+    clientType?: number;
+    reqSrcType?: number;
+    tags?: string;
+    memberNum?: number;
+    memberList?: string;
+    channel?: number;
+    payGroup?: number;
+    groupCode?: number;
+    phoneNum?: number;
+    smsCode?: number;
+    verifyCode?: string;
+    openFlag?: number;
+    speakFlag?: number;
+    shareFlag?: number;
+    searchFlag?: number;
+    question?: string;
+    answer?: string;
+    position?: string;
+    secKey?: string;
+    homeSchool?: string;
+    appidList?: string[];
     classInfo: ClassInfo;
     roleInfo: RoleInfo;
-    isDefaultIcon: boolean;
+    isDefaultIcon?: boolean;
     geoInfo: GeoInfo;
-    searchType: number;
+    searchType?: number;
 }
 
 export interface CategoryCreateGroupRsp {
@@ -271,23 +282,23 @@ export interface CategoryCreateGroupRsp {
 
 export interface ChangeBindGroupGamesReq {
     groupCode: Int64String;
-    appidList: string[];
-    bindType: number;
+    appidList?: string[];
+    bindType?: number;
 }
 
 export interface CheckSpecialGroupBizMsgReq {
     groupCode: Int64String;
     msgStr?: string | null;
-    msgElements?: MsgElement[] | null;
-    msgAttributeInfos?: Map<number, MsgAttributeInfo | null> | null;
+    msgElements?: MsgElementInput[] | null;
+    msgAttributeInfos?: Map<number, MsgAttributeInfoInput | null> | null;
     targetBizTypes?: number[] | null;
     ignoreBizTypes?: number[] | null;
 }
 
 export interface ClassInfo {
-    location: string;
-    grade: number;
-    school: string;
+    location?: string;
+    grade?: number;
+    school?: string;
 }
 
 export interface ClassRank {
@@ -296,8 +307,8 @@ export interface ClassRank {
 }
 
 export interface ClientInfo {
-    platform: number;
-    version: string;
+    platform?: number;
+    version?: string;
 }
 
 export interface CloseMultiGroupMuteTaskReq {
@@ -318,6 +329,22 @@ export interface CollectInfo {
     docUrl: string;
     localSubInfoBaseOffset: number;
     localClipExampleStr: string;
+}
+
+export interface CollectInfoInput {
+    collectId: Int64String;
+    title?: string;
+    example?: string;
+    content?: string;
+    type?: number;
+    groupId: Int64String;
+    expireTime: Int64String;
+    createTime: Int64String;
+    updateTime: Int64String;
+    subInfos?: SubInfosInput[];
+    docUrl?: string;
+    localSubInfoBaseOffset?: number;
+    localClipExampleStr?: string;
 }
 
 export interface CommonBanner {
@@ -346,8 +373,8 @@ export interface CompleteCategoryGroupInfoRsp {
 }
 
 export interface ConsumeGroupTopBannerReq {
-    bizType: number;
-    msgId: Uint8Array;
+    bizType?: number;
+    msgId?: Uint8Array;
     groupId: Int64String;
 }
 
@@ -356,41 +383,41 @@ export interface ConsumeGroupTopBannerRsp {
 }
 
 export interface CreateGroupInfo {
-    groupCode: number;
-    ownerUid: string;
-    groupOption: number;
-    groupClass: number;
-    groupClassExt: number;
-    groupFace: number;
-    appId: number;
-    groupSize: number;
+    groupCode?: number;
+    ownerUid?: string;
+    groupOption?: number;
+    groupClass?: number;
+    groupClassExt?: number;
+    groupFace?: number;
+    appId?: number;
+    groupSize?: number;
     createFlag: Int64String;
-    stringGroupName: Uint8Array;
-    confUin: number;
-    checkLimitFlag: number;
-    stringGroupMemo: Uint8Array;
-    stringGroupFingerMemo: Uint8Array;
-    stringGroupRichFingerMemo: Uint8Array;
-    stringQuestion: Uint8Array;
-    stringAnswer: Uint8Array;
-    stringSign: Uint8Array;
+    stringGroupName?: Uint8Array;
+    confUin?: number;
+    checkLimitFlag?: number;
+    stringGroupMemo?: Uint8Array;
+    stringGroupFingerMemo?: Uint8Array;
+    stringGroupRichFingerMemo?: Uint8Array;
+    stringQuestion?: Uint8Array;
+    stringAnswer?: Uint8Array;
+    stringSign?: Uint8Array;
     clientInfo: CreateGroupInfo.ClientInfo;
     groupGeoInfo: CreateGroupInfo.GroupGeoInfo;
-    groupTypeFlag: number;
-    groupFaceFlag: number;
+    groupTypeFlag?: number;
+    groupFaceFlag?: number;
     typeValueInfo: TypeValueInfo;
-    groupOpenAppid: number;
-    sourceId: number;
+    groupOpenAppid?: number;
+    sourceId?: number;
     msgChannelInfo: MsgChannelInfo;
-    securityFlag: number;
+    securityFlag?: number;
 }
 
 export interface CreateGroupProfileShareReq {
-    info: ShareInfo;
+    info: ShareInfoInput;
 }
 
 export interface CreateGroupReq {
-    createOption: number;
+    createOption?: number;
     createGroupInfo: CreateGroupInfo;
     selectGroupCodeInfo: SelectGroupCodeInfo;
     extInfo: CreateGroupReq.ExtInfo;
@@ -402,8 +429,8 @@ export interface DeleteTeamUpReq {
 
 export interface DestroyGroupReq {
     groupCode: Int64String;
-    needDeleteLocalMsg: boolean;
-    needInsertLocalGrayTips: boolean;
+    needDeleteLocalMsg?: boolean;
+    needInsertLocalGrayTips?: boolean;
 }
 
 export interface Detail {
@@ -425,6 +452,25 @@ export interface Detail {
     newGroupId: Int64String;
 }
 
+export interface DetailInput {
+    teamId?: string;
+    groupId: Int64String;
+    title?: string;
+    content?: string;
+    createTime: Int64String;
+    endTime: Int64String;
+    images?: ImageInput[];
+    templateId?: number;
+    joinType?: number;
+    joinLimit?: number;
+    joinedCnt?: number;
+    status?: GroupStatus;
+    creator: Detail.CreatorInput;
+    isJoined?: boolean;
+    hasCreatedGroup?: boolean;
+    newGroupId: Int64String;
+}
+
 export interface DetailInfo {
     desc: string;
     count: number;
@@ -437,7 +483,7 @@ export interface DiffDragonLadderItem {
 }
 
 export interface DiffDragonLadderReq {
-    target: CollectInfo;
+    target: CollectInfoInput;
 }
 
 export interface DiffDragonLadderRsp {
@@ -455,8 +501,8 @@ export interface DigestMsgPermissionsRsp {
 
 export interface DigestReq {
     groupCode: Int64String;
-    msgSeq: number;
-    msgRandom: number;
+    msgSeq?: number;
+    msgRandom?: number;
 }
 
 export interface Digests {
@@ -474,9 +520,9 @@ export interface DiyImg {
 }
 
 export interface DownloadGroupBulletinRichMediaParam {
-    feedsId: string;
-    fileId: string;
-    url: string;
+    feedsId?: string;
+    fileId?: string;
+    url?: string;
 }
 
 export interface DragonLadderDetailRsp {
@@ -503,8 +549,8 @@ export interface DragonLadderRsp {
 
 export interface EssenceKey {
     groupCode: Int64String;
-    msgSeq: number;
-    msgRandom: number;
+    msgSeq?: number;
+    msgRandom?: number;
 }
 
 export interface ExtraInfo {
@@ -582,14 +628,14 @@ export interface FeedsRecord {
 
 export interface FetchGroupEssenceListReq {
     groupCode: Int64String;
-    pageStart: number;
-    pageLimit: number;
+    pageStart?: number;
+    pageLimit?: number;
 }
 
 export interface FetchGroupEssenceSignedShareArkReq {
     groupCode: Int64String;
-    msgSeq: number;
-    msgRandom: number;
+    msgSeq?: number;
+    msgRandom?: number;
 }
 
 export interface FirstContent {
@@ -616,31 +662,31 @@ export interface GameInfos {
 }
 
 export interface GeoInfo {
-    cityId: number;
+    cityId?: number;
     longtitude: Int64String;
     latitude: Int64String;
-    geoContent: Uint8Array;
+    geoContent?: Uint8Array;
     poiId: Int64String;
 }
 
 export interface GetAIOBindGuildInfoReq {
     groupCode: Int64String;
-    cookies: string;
+    cookies?: string;
 }
 
 export interface GetAppCenterReq {
     clientInfo: ClientInfo;
     groupId: Int64String;
-    groupType: number;
-    mode: number;
-    keyword: string;
-    page: number;
-    num: number;
-    attachinfo: string;
-    miniappProtect: number;
-    from: number;
-    redpoint: number;
-    needRobot: number;
+    groupType?: number;
+    mode?: number;
+    keyword?: string;
+    page?: number;
+    num?: number;
+    attachinfo?: string;
+    miniappProtect?: number;
+    from?: number;
+    redpoint?: number;
+    needRobot?: number;
 }
 
 export interface GetAppCenterRsp {
@@ -652,9 +698,9 @@ export interface GetAppCenterRsp {
 
 export interface GetAppListReq {
     groupId: Int64String;
-    groupType: number;
-    miniAppDisable: number;
-    mode: number;
+    groupType?: number;
+    miniAppDisable?: number;
+    mode?: number;
 }
 
 export interface GetAppListRsp {
@@ -665,7 +711,7 @@ export interface GetAppListRsp {
 
 export interface GetBindGroupGamesReq {
     groupCode: Int64String;
-    platform: number;
+    platform?: number;
 }
 
 export interface GetBindGroupGamesRsp {
@@ -677,17 +723,17 @@ export interface GetBindGroupGamesRsp {
 export interface GetCapsuleAppReq {
     client: ClientInfo;
     groupId: Int64String;
-    groupType: number;
-    miniappProtect: number;
-    mode: number;
+    groupType?: number;
+    miniappProtect?: number;
+    mode?: number;
 }
 
 export interface GetCardAppListReq {
     groupId: Int64String;
     clientInfo: ClientInfo;
-    lastGameDynamicTs: number;
-    miniAppDisable: number;
-    mode: number;
+    lastGameDynamicTs?: number;
+    miniAppDisable?: number;
+    mode?: number;
 }
 
 export interface GetCardAppListRsp {
@@ -701,19 +747,19 @@ export interface GetDigestMsgPermissionsReq {
 }
 
 export interface GetFindPageRecommendGroupReq {
-    appId: number;
-    lastPage: number;
-    classParam: string;
-    className: string;
-    sessionInfo: Uint8Array;
-    styleType: number;
-    firstShow: boolean;
+    appId?: number;
+    lastPage?: number;
+    classParam?: string;
+    className?: string;
+    sessionInfo?: Uint8Array;
+    styleType?: number;
+    firstShow?: boolean;
 }
 
 export interface GetGroupBindGuildsReq {
     groupCode: Int64String;
-    pageIndex: number;
-    pageNum: number;
+    pageIndex?: number;
+    pageNum?: number;
 }
 
 export interface GetGroupBulletinListResult {
@@ -735,7 +781,7 @@ export interface GetGroupBulletinListResult {
 
 export interface GetGroupCanBeRelatedReq {
     fromGroupCode: Int64String;
-    cookie: string;
+    cookie?: string;
 }
 
 export interface GetGroupCanBeRelatedRsp {
@@ -745,7 +791,7 @@ export interface GetGroupCanBeRelatedRsp {
 }
 
 export interface GetGroupChatManageRobotDomainFromUrlReq {
-    url: string;
+    url?: string;
 }
 
 export interface GetGroupChatManageRobotDomainFromUrlRsp {
@@ -753,11 +799,11 @@ export interface GetGroupChatManageRobotDomainFromUrlRsp {
 }
 
 export interface GetGroupGameRankByPageReq {
-    platform: number;
-    rankType: number;
-    cookie: string;
-    count: number;
-    isFirstPage: boolean;
+    platform?: number;
+    rankType?: number;
+    cookie?: string;
+    count?: number;
+    isFirstPage?: boolean;
 }
 
 export interface GetGroupGameRankByPageRsp {
@@ -766,8 +812,8 @@ export interface GetGroupGameRankByPageRsp {
 
 export interface GetGroupGameStatDetailReq {
     groupCode: Int64String;
-    appidList: string[];
-    memberNum: number;
+    appidList?: string[];
+    memberNum?: number;
 }
 
 export interface GetGroupGameStatDetailRsp {
@@ -778,12 +824,12 @@ export interface GetGroupGameStatDetailRsp {
 
 export interface GetGroupLatestEssenceListReq {
     groupCode: Int64String;
-    source: number;
-    sign: string;
+    source?: number;
+    sign?: string;
     signTs: Int64String;
-    msgType: number;
-    pageCookie: string;
-    excludeMsgType: number;
+    msgType?: number;
+    pageCookie?: string;
+    excludeMsgType?: number;
 }
 
 export interface GetGroupMedalListReq {
@@ -804,11 +850,11 @@ export interface GetGroupMemberStatDetailRsp {
 
 export interface GetGroupProfileCardInfoReq {
     groupCode: Int64String;
-    thirdFileFeatureFlag: number;
-    src: number;
-    subSrc: number;
-    needAuthSign: boolean;
-    needFetchOld88d: boolean;
+    thirdFileFeatureFlag?: number;
+    src?: number;
+    subSrc?: number;
+    needAuthSign?: boolean;
+    needFetchOld88d?: boolean;
 }
 
 export interface GetGroupProfileCardInfoRsp {
@@ -848,8 +894,8 @@ export interface GetRecentGamesReq {
 
 export interface GetRelatedGroupReq {
     fromGroupCode: Int64String;
-    onlyNumber: number;
-    source: string;
+    onlyNumber?: number;
+    source?: string;
 }
 
 export interface GetRelatedGroupRsp {
@@ -860,13 +906,13 @@ export interface GetRelatedGroupRsp {
 export interface GetSchoolGroupRoleReq {
     groupId: Int64String;
     uin: Int64String;
-    bkn: string;
-    src: string;
-    ver: number;
+    bkn?: string;
+    src?: string;
+    ver?: number;
 }
 
 export interface GetSchoolNameReq {
-    schoolId: string;
+    schoolId?: string;
 }
 
 export interface GetSubGroupInfoReq {
@@ -874,11 +920,11 @@ export interface GetSubGroupInfoReq {
 }
 
 export interface GetTagListReq {
-    groupClass: number;
+    groupClass?: number;
 }
 
 export interface GetTeamUpDetailReq {
-    teamId: string;
+    teamId?: string;
     groupId: Int64String;
 }
 
@@ -888,9 +934,9 @@ export interface GetTeamUpDetailRsp {
 
 export interface GetTeamUpListReq {
     groupId: Int64String;
-    type: number;
-    status: GroupStatus;
-    cookies: Uint8Array;
+    type?: number;
+    status?: GroupStatus;
+    cookies?: Uint8Array;
 }
 
 export interface GetTeamUpListRsp {
@@ -908,7 +954,7 @@ export interface GetTeamUpMembersRsp {
 }
 
 export interface GetTeamUpTemplateListReq {
-    app: string;
+    app?: string;
     groupCode: Int64String;
 }
 
@@ -918,7 +964,7 @@ export interface GetTeamUpTemplateListRsp {
 
 export interface GetVoiceReq {
     groupCode: Int64String;
-    chatType: ChatType;
+    chatType?: ChatType;
 }
 
 export interface GroupArkInviteStateResult {
@@ -938,7 +984,7 @@ export interface GroupAuthDetailInfo {
 
 export interface GroupAuthDetailReq {
     groupCode: Int64String;
-    source: string;
+    source?: string;
 }
 
 export interface GroupAuthInfo {
@@ -946,10 +992,21 @@ export interface GroupAuthInfo {
     openPlatformInfo: OpenPlatformInfo;
 }
 
+export interface GroupAuthInfoInput {
+    authInfoList?: AuthInfoInput[];
+    openPlatformInfo: OpenPlatformInfoInput;
+}
+
 export interface GroupAuthority {
     switchVal: number;
     eventIntVal: Int64String;
     eventBytesVal: Uint8Array;
+}
+
+export interface GroupAuthorityInput {
+    switchVal?: number;
+    eventIntVal: Int64String;
+    eventBytesVal?: Uint8Array;
 }
 
 export interface GroupAvatarWallInfo {
@@ -965,7 +1022,7 @@ export interface GroupBindGuildsRsp {
 
 export interface GroupBlacklistDelApplyReq {
     groupCode: Int64String;
-    uins: Int64String[];
+    uins?: Int64String[];
 }
 
 export interface GroupBlacklistDelApplyRsp {
@@ -990,19 +1047,19 @@ export interface GroupBlacklistGetAllApplyRsp {
 }
 
 export interface GroupBuddyGetReqBody {
-    seq: number;
-    startIndex: number;
-    reqNum: number;
-    uint32Typelist: number[];
-    reqType: number;
-    idGroup: number;
-    uint64Uinlist: Int64String[];
-    idOther: number;
-    uint32Idlist: number[];
-    domain: number;
-    direction: number;
-    over3000: number;
-    masterOnly: number;
+    seq?: number;
+    startIndex?: number;
+    reqNum?: number;
+    uint32Typelist?: number[];
+    reqType?: number;
+    idGroup?: number;
+    uint64Uinlist?: Int64String[];
+    idOther?: number;
+    uint32Idlist?: number[];
+    domain?: number;
+    direction?: number;
+    over3000?: number;
+    masterOnly?: number;
 }
 
 export interface GroupBuddyInfo {
@@ -1014,9 +1071,9 @@ export interface GroupBuddyInfo {
 }
 
 export interface GroupBuddySetReqBody {
-    seq: number;
-    msgUpdateBufferList: MsgUpdateBuffer[];
-    domain: number;
+    seq?: number;
+    msgUpdateBufferList?: MsgUpdateBufferInput[];
+    domain?: number;
 }
 
 export interface GroupBulletinChangeInfo {
@@ -1027,18 +1084,18 @@ export interface GroupBulletinChangeInfo {
 }
 
 export interface GroupBulletinListReq {
-    startIndex: number;
-    num: number;
-    needInstructionsForJoinGroup: number;
-    needPublisherInfo: number;
+    startIndex?: number;
+    num?: number;
+    needInstructionsForJoinGroup?: number;
+    needPublisherInfo?: number;
 }
 
 export interface GroupBulletinPublishReq {
-    text: string;
+    text?: string;
     oldFeedsId?: string | null;
-    picInfo?: PicInfo | null;
-    pinned: number;
-    confirmRequired: number;
+    picInfo?: PicInfoInput | null;
+    pinned?: number;
+    confirmRequired?: number;
 }
 
 export interface GroupBulletinReadUserResult {
@@ -1080,6 +1137,11 @@ export interface GroupBulletinRichMediaInfo {
 export interface GroupCardPrefix {
     introduction: string;
     rptPrefix: string[];
+}
+
+export interface GroupCardPrefixInput {
+    introduction?: string;
+    rptPrefix?: string[];
 }
 
 export interface GroupDetailInfo {
@@ -1171,14 +1233,103 @@ export interface GroupDetailInfo {
     groupOwnerAuthInfo: Identifier;
 }
 
+export interface GroupDetailInfoInput {
+    groupCode: Int64String;
+    groupUin: Int64String;
+    ownerUid?: string;
+    ownerUin: Int64String;
+    groupFlag?: number;
+    groupFlagExt?: number;
+    maxMemberNum?: number;
+    memberNum?: number;
+    groupOption?: number;
+    classExt?: number;
+    groupName?: string;
+    fingerMemo?: string;
+    groupQuestion?: string;
+    certType?: number;
+    richFingerMemo?: string;
+    tagRecord?: GroupTagRecordInput[];
+    shutUpAllTimestamp?: number;
+    shutUpMeTimestamp?: number;
+    groupTypeFlag?: number;
+    privilegeFlag?: number;
+    groupSecLevel?: number;
+    groupFlagExt3?: number;
+    isConfGroup?: number;
+    isModifyConfGroupFace?: number;
+    isModifyConfGroupName?: number;
+    groupFlagExt4?: number;
+    groupMemo?: string;
+    cmdUinMsgSeq?: number;
+    cmdUinJoinTime?: number;
+    cmdUinUinFlag?: number;
+    cmdUinMsgMask?: GroupMsgMask;
+    groupSecLevelInfo?: number;
+    cmdUinPrivilege?: MemberRole;
+    cmdUinFlagEx2?: number;
+    appealDeadline?: number;
+    remarkName?: string;
+    isTop?: boolean;
+    groupFace?: number;
+    groupGeoInfo: GroupGeoInfoInput;
+    certificationText?: string;
+    cmdUinRingtoneId?: number;
+    longGroupName?: string;
+    autoAgreeJoinGroupUserNumForConfGroup?: number;
+    autoAgreeJoinGroupUserNumForNormalGroup?: number;
+    cmdUinFlagExt3Grocery?: number;
+    groupCardPrefix: GroupCardPrefixInput;
+    groupExt: GroupExtInput;
+    msgLimitFrequency?: number;
+    hlGuildAppid?: number;
+    hlGuildSubType?: number;
+    isAllowRecallMsg?: number;
+    confUin: Int64String;
+    confMaxMsgSeq?: number;
+    confToGroupTime?: number;
+    groupSchoolInfo: GroupSchoolInfoInput;
+    activeMemberNum?: number;
+    groupGrade?: number;
+    groupCreateTime?: number;
+    subscriptionUin: Int64String;
+    subscriptionUid?: string;
+    noFingerOpenFlag?: number;
+    noCodeFingerOpenFlag?: number;
+    isGroupFreeze?: number;
+    allianceId: Int64String;
+    groupExtOnly: GroupExtOnlyInput;
+    isAllowConfGroupMemberModifyGroupName?: number;
+    isAllowConfGroupMemberNick?: number;
+    isAllowConfGroupMemberAtAll?: number;
+    groupClassText?: string;
+    groupFreezeReason?: number;
+    headPortraitSeq?: number;
+    groupHeadPortrait: HeadPortraitInput;
+    cmdUinJoinMsgSeq?: number;
+    cmdUinJoinRealMsgSeq?: number;
+    groupAnswer?: string;
+    groupAdminMaxNum?: number;
+    inviteNoAuthNumLimit: Int64String;
+    hlGuildOrgId?: number;
+    isAllowHlGuildBinary?: number;
+    localExitGroupReason?: number;
+    groupPermissions: GroupPermissionsInput;
+    wxNotifyStatus?: GroupWxNotifyStatus;
+    groupGameList: GroupGameListInput;
+    selectedGameId?: number[];
+    groupAuthInfo: GroupAuthInfoInput;
+    groupOwnerAuthInfo: IdentifierInput;
+}
+
 export interface GroupDetailInfoReq {
-    appid: number;
+    appid?: number;
     groupCode: Int64String;
     filter: GroupDetailInfoReq.Filter;
-    lastGetGroupNameTime: number;
-    clientGroupInfoSeq: number;
-    clientGroupFlagExt: number;
-    groupInfoToken: string;
+    lastGetGroupNameTime?: number;
+    clientGroupInfoSeq?: number;
+    clientGroupFlagExt?: number;
+    groupInfoToken?: string;
 }
 
 export interface GroupDetailInfoV2Param {
@@ -1196,7 +1347,7 @@ export interface GroupDragonLadderAuthDocRsp {
 }
 
 export interface GroupDragonLadderCreateReq {
-    info: ShareInfo;
+    info: ShareInfoInput;
 }
 
 export interface GroupDragonLadderExportDocReq {
@@ -1207,7 +1358,7 @@ export interface GroupDragonLadderExportDocReq {
 export interface GroupDragonLadderGetDetailReq {
     collectId: Int64String;
     groupCode: Int64String;
-    src: number;
+    src?: number;
 }
 
 export interface GroupDragonLadderGetListReq {
@@ -1215,18 +1366,18 @@ export interface GroupDragonLadderGetListReq {
 }
 
 export interface GroupDragonLadderJoinForAIOReq {
-    collectInfo: CollectInfo;
+    collectInfo: CollectInfoInput;
 }
 
 export interface GroupDragonLadderJoinReq {
     collectId: Int64String;
     groupCode: Int64String;
-    subInfos: SubInfos[];
-    deleteIds: number[];
+    subInfos?: SubInfosInput[];
+    deleteIds?: number[];
 }
 
 export interface GroupDragonLadderUpdateReq {
-    info: ShareInfo;
+    info: ShareInfoInput;
 }
 
 export interface GroupDragonLadderUpdateRsp {
@@ -1257,8 +1408,8 @@ export interface GroupEssenceListRsp {
 
 export interface GroupEssenceListV2Req {
     groupCode: Int64String;
-    pageStart: number;
-    pageLimit: number;
+    pageStart?: number;
+    pageLimit?: number;
 }
 
 export interface GroupEssenceMsgSwitchResult {
@@ -1328,6 +1479,55 @@ export interface GroupExt {
     groupFileOpenSwitch: number;
 }
 
+export interface GroupExtInput {
+    groupInfoExtSeq?: number;
+    reserve?: number;
+    luckyWordId?: number;
+    lightCharNum?: number;
+    luckyWord?: number;
+    starId?: number;
+    essentialMsgSwitch?: number;
+    todoSeq?: number;
+    blacklistExpireTime?: number;
+    isLimitGroupRtc?: number;
+    companyId?: number;
+    hasGroupCustomPortrait?: number;
+    bindGuildId?: number;
+    groupOwnerId?: number;
+    essentialMsgPrivilege?: number;
+    msgEventSeq?: number;
+    inviteRobotSwitch?: number;
+    gangUpId?: number;
+    qqMusicMedalSwitch?: number;
+    showPlayTogetherSwitch?: number;
+    groupFlagPro1?: number;
+    groupBindGuildIds?: number;
+    viewedMsgDisappearTime?: number;
+    groupExtFlameData?: number;
+    groupBindGuildSwitch?: number;
+    groupAioBindGuildId?: number;
+    groupExcludeGuildIds?: number;
+    fullGroupExpansionSwitch?: number;
+    fullGroupExpansionSeq?: number;
+    inviteRobotMemberSwitch?: number;
+    inviteRobotMemberExamine?: number;
+    groupSquareSwitch?: number;
+    groupSecurityBannedFlag?: number;
+    groupExtMedalData?: number;
+    memberChangeGroupNameSwitch?: number;
+    appIdentifierSwitch?: number;
+    appIdentifierType?: number;
+    topBannerSeq: Int64String;
+    dragonLadderSeq: Int64String;
+    cronMuteTaskSwitch?: number;
+    cronMuteTask?: number;
+    groupIdentifier?: number;
+    groupNormalTopBannerSeq: Int64String;
+    groupCardGameInfoSwitch?: number;
+    aiChatAuthorizeSwitch?: number;
+    groupFileOpenSwitch?: number;
+}
+
 export interface GroupExt0xEF0InfoRsp {
     groupExtInfos: Map<Int64String, GroupExtInfo>;
 }
@@ -1381,15 +1581,75 @@ export interface GroupExtFilter {
     groupFileOpenSwitch: number;
 }
 
+export interface GroupExtFilterInput {
+    groupInfoExtSeq?: number;
+    reserve?: number;
+    luckyWordId?: number;
+    lightCharNum?: number;
+    luckyWord?: number;
+    starId?: number;
+    essentialMsgSwitch?: number;
+    todoSeq?: number;
+    blacklistExpireTime?: number;
+    isLimitGroupRtc?: number;
+    companyId?: number;
+    hasGroupCustomPortrait?: number;
+    bindGuildId?: number;
+    groupOwnerId?: number;
+    essentialMsgPrivilege?: number;
+    msgEventSeq?: number;
+    inviteRobotSwitch?: number;
+    gangUpId?: number;
+    qqMusicMedalSwitch?: number;
+    showPlayTogetherSwitch?: number;
+    groupFlagPro1?: number;
+    groupBindGuildIds?: number;
+    viewedMsgDisappearTime?: number;
+    groupExtFlameData?: number;
+    groupBindGuildSwitch?: number;
+    groupAioBindGuildId?: number;
+    groupExcludeGuildIds?: number;
+    fullGroupExpansionSwitch?: number;
+    fullGroupExpansionSeq?: number;
+    inviteRobotMemberSwitch?: number;
+    inviteRobotMemberExamine?: number;
+    groupSquareSwitch?: number;
+    groupSecurityBannedFlag?: number;
+    groupExtMedalData?: number;
+    memberChangeGroupNameSwitch?: number;
+    appIdentifierSwitch?: number;
+    appIdentifierType?: number;
+    topBannerSeq: Int64String;
+    dragonLadderSeq: Int64String;
+    cronMuteTaskSwitch?: number;
+    cronMuteTask?: number;
+    groupIdentifier?: number;
+    groupNormalTopBannerSeq: Int64String;
+    groupCardGameInfoSwitch?: number;
+    aiChatAuthorizeSwitch?: number;
+    groupFileOpenSwitch?: number;
+}
+
 export interface GroupExtInfo {
     groupCode: Int64String;
     resultCode: number;
     extInfo: GroupExtFilter;
 }
 
+export interface GroupExtInfoInput {
+    groupCode: Int64String;
+    resultCode?: number;
+    extInfo: GroupExtFilterInput;
+}
+
 export interface GroupExtOnly {
     tribeId: number;
     moneyForAddGroup: number;
+}
+
+export interface GroupExtOnlyInput {
+    tribeId?: number;
+    moneyForAddGroup?: number;
 }
 
 export interface GroupFileMsg {
@@ -1419,8 +1679,8 @@ export interface GroupFirstBulletinNotifyInfo {
 }
 
 export interface GroupFlagExt {
-    bindGuildId: boolean;
-    groupAioBindGuildId: boolean;
+    bindGuildId?: boolean;
+    groupAioBindGuildId?: boolean;
 }
 
 export interface GroupGame {
@@ -1429,14 +1689,30 @@ export interface GroupGame {
     notAllowSelected: number;
 }
 
+export interface GroupGameInput {
+    gameId?: number;
+    gameInfo: GroupGameInfoInput;
+    notAllowSelected?: number;
+}
+
 export interface GroupGameInfo {
     appId: string;
     name: string;
     iconUrl: string;
 }
 
+export interface GroupGameInfoInput {
+    appId?: string;
+    name?: string;
+    iconUrl?: string;
+}
+
 export interface GroupGameList {
     gameInfos: GroupGame[];
+}
+
+export interface GroupGameListInput {
+    gameInfos?: GroupGameInput[];
 }
 
 export interface GroupGeoInfo {
@@ -1446,6 +1722,16 @@ export interface GroupGeoInfo {
     Longitude: Int64String;
     Latitude: Int64String;
     GeoContent: string;
+    poiId: Int64String;
+}
+
+export interface GroupGeoInfoInput {
+    ownerUid?: string;
+    SetTime?: number;
+    CityId?: number;
+    Longitude: Int64String;
+    Latitude: Int64String;
+    GeoContent?: string;
     poiId: Int64String;
 }
 
@@ -1462,7 +1748,7 @@ export interface GroupInfo {
 
 export interface GroupInfoByMqqParam {
     groupCode: Int64String;
-    detailInfo: GroupDetailInfo;
+    detailInfo: GroupDetailInfoInput;
     filter: GroupInfoByMqqParam.Filter;
 }
 
@@ -1490,6 +1776,12 @@ export interface GroupInfoReq {
     groupOpenID: Uint8Array;
 }
 
+export interface GroupInfoReqInput {
+    groupCode: Int64String;
+    groupUin: Int64String;
+    groupOpenID?: Uint8Array;
+}
+
 export interface GroupInfoResult {
     resultCode: number;
     errorMsg: Uint8Array;
@@ -1512,9 +1804,9 @@ export interface GroupLatestEssenceListInfo {
 
 export interface GroupLinkReq {
     groupCode: Int64String;
-    srcId: number;
-    additionalParam: string;
-    needShortUrl: boolean;
+    srcId?: number;
+    additionalParam?: string;
+    needShortUrl?: boolean;
 }
 
 export interface GroupListUpdateInfo {
@@ -1581,7 +1873,7 @@ export interface GroupMemberAuthDetailInfo {
 
 export interface GroupMemberAuthDetailReq {
     groupCode: Int64String;
-    source: string;
+    source?: string;
     memberUin: Int64String;
 }
 
@@ -1600,28 +1892,28 @@ export interface GroupMemberCardInfoRsp {
 
 export interface GroupMemberCommonReq {
     groupCode: Int64String;
-    startUin: string;
-    identifyFlag: string;
-    uinList: Int64String[];
+    startUin?: string;
+    identifyFlag?: string;
+    uinList?: Int64String[];
     memberCommonFilter: MemberCommonFilter;
-    memberNum: string;
-    filterMethod: string;
-    onlineFlag: string;
-    realSpecialTitleFlag: string;
-    sourceType: number;
+    memberNum?: string;
+    filterMethod?: string;
+    onlineFlag?: string;
+    realSpecialTitleFlag?: string;
+    sourceType?: number;
 }
 
 export interface GroupMemberExtReq {
     groupCode: Int64String;
-    beginUin: string;
-    dataTime: string;
-    uinList: Int64String[];
+    beginUin?: string;
+    dataTime?: string;
+    uinList?: Int64String[];
     memberExtFilter: MemberExtFilter;
-    seq: string;
-    uinNum: string;
-    groupType: string;
-    richCardNameVer: string;
-    sourceType: number;
+    seq?: string;
+    uinNum?: string;
+    groupType?: string;
+    richCardNameVer?: string;
+    sourceType?: number;
 }
 
 export interface GroupMemberHonor {
@@ -1638,6 +1930,11 @@ export interface GroupMemberHonorReq {
 export interface GroupMemberInfoListId {
     uid: string;
     index: number;
+}
+
+export interface GroupMemberInfoListIdInput {
+    uid?: string;
+    index?: number;
 }
 
 export interface GroupMemberLevelInfo {
@@ -1666,8 +1963,8 @@ export interface GroupMemberMaxNumInfo {
 }
 
 export interface GroupMemberShutUpInfo {
-    uid: string;
-    timeStamp: number;
+    uid?: string;
+    timeStamp?: number;
 }
 
 export interface GroupMsgLimitFreqInfo {
@@ -1676,18 +1973,18 @@ export interface GroupMsgLimitFreqInfo {
 }
 
 export interface GroupMsgMaskV2Param {
-    rptMsgReqGroupInfo: RptMsgReqGroupInfo[];
+    rptMsgReqGroupInfo?: RptMsgReqGroupInfo[];
 }
 
 export interface GroupNewGuideLines {
-    enabled: boolean;
-    content: string;
+    enabled?: boolean;
+    content?: string;
 }
 
 export interface GroupNotifyOperateMsg {
-    operateType: number;
+    operateType?: number;
     targetMsg: TargetMsg;
-    operateSource: number;
+    operateSource?: number;
 }
 
 export interface GroupNotifyOperateRsp {
@@ -1712,9 +2009,19 @@ export interface GroupPermission {
     authority: GroupAuthority;
 }
 
+export interface GroupPermissionInput {
+    key?: number;
+    authority: GroupAuthorityInput;
+}
+
 export interface GroupPermissions {
     permissions: GroupPermission[];
     reqAllFlag: number;
+}
+
+export interface GroupPermissionsInput {
+    permissions?: GroupPermissionInput[];
+    reqAllFlag?: number;
 }
 
 export interface GroupPrivilegeFlagRsp {
@@ -1725,6 +2032,12 @@ export interface GroupSchoolInfo {
     location: string;
     grade: number;
     school: string;
+}
+
+export interface GroupSchoolInfoInput {
+    location?: string;
+    grade?: number;
+    school?: string;
 }
 
 export interface GroupSecLevelInfo {
@@ -1750,6 +2063,17 @@ export interface GroupTagRecord {
     badNum: number;
     tagLen: number;
     tagValue: string;
+}
+
+export interface GroupTagRecordInput {
+    fromUid?: string;
+    groupCode: Int64String;
+    tagId?: string;
+    setTime: Int64String;
+    goodNum?: number;
+    badNum?: number;
+    tagLen?: number;
+    tagValue?: string;
 }
 
 export interface GroupTopBannerDataNotifyInfo {
@@ -1779,10 +2103,10 @@ export interface HalfScreenNotice {
 
 export interface HalfScreenPullNoticeReq {
     groupCode: Int64String;
-    appidList: string[];
-    groupClass: number;
-    miniappProtect: number;
-    mode: number;
+    appidList?: string[];
+    groupClass?: number;
+    miniappProtect?: number;
+    mode?: number;
 }
 
 export interface HalfScreenPullNoticeRsp {
@@ -1791,7 +2115,7 @@ export interface HalfScreenPullNoticeRsp {
 }
 
 export interface HalfScreenReportClickReq {
-    noticeId: string;
+    noticeId?: string;
     groupCode: Int64String;
 }
 
@@ -1801,6 +2125,14 @@ export interface HeadPortrait {
     defaultId: number;
     verifyingPortraitCnt: number;
     verifyingPortraitInfo: PortraitInfo[];
+}
+
+export interface HeadPortraitInput {
+    portraitCnt?: number;
+    portraitInfo?: PortraitInfoInput[];
+    defaultId?: number;
+    verifyingPortraitCnt?: number;
+    verifyingPortraitInfo?: PortraitInfoInput[];
 }
 
 export interface Honor {
@@ -1819,6 +2151,11 @@ export interface HonorInfos {
 export interface Identifier {
     authInfoList: AuthInfo[];
     openPlatformInfo: OpenPlatformInfo;
+}
+
+export interface IdentifierInput {
+    authInfoList?: AuthInfoInput[];
+    openPlatformInfo: OpenPlatformInfoInput;
 }
 
 export interface IdentityListInfo {
@@ -1846,6 +2183,13 @@ export interface Image {
     height: number;
     picUrl: string;
     md5: string;
+}
+
+export interface ImageInput {
+    width?: number;
+    height?: number;
+    picUrl?: string;
+    md5?: string;
 }
 
 export interface ImageMsg {
@@ -1899,19 +2243,19 @@ export interface InvitationExt {
 
 export interface InviteGroupReq {
     joinGroupCode: Int64String;
-    beInvitedUidInfo: BeInvitedUidInfo[];
-    stringMsg: string;
-    mainSourceId: number;
-    subSourceId: number;
-    verifyToken: string;
-    verifyType: number;
-    shareMsgInfos: ShareMsgInfo[];
-    hasShareMsgInfo: boolean;
+    beInvitedUidInfo?: BeInvitedUidInfo[];
+    stringMsg?: string;
+    mainSourceId?: number;
+    subSourceId?: number;
+    verifyToken?: string;
+    verifyType?: number;
+    shareMsgInfos?: ShareMsgInfo[];
+    hasShareMsgInfo?: boolean;
 }
 
 export interface InviteMemberInfo {
-    uid: string;
-    nick: string;
+    uid?: string;
+    nick?: string;
     groupCode: Int64String;
 }
 
@@ -1942,14 +2286,14 @@ export interface JoinGroup {
 }
 
 export interface JoinGroupVerifyExt {
-    needNotify: boolean;
+    needNotify?: boolean;
 }
 
 export interface JoinGroupVerifyReq {
     groupCode: Int64String;
     uin: Int64String;
-    joinGroupAuth: string;
-    eduSupportNoVerify: number;
+    joinGroupAuth?: string;
+    eduSupportNoVerify?: number;
     ext: JoinGroupVerifyExt;
 }
 
@@ -1972,18 +2316,18 @@ export interface JumpInfo {
 }
 
 export interface Kick {
-    optOperate: number;
-    optMemberUid: string;
-    optFlag: number;
-    optBytesMsg: string;
+    optOperate?: number;
+    optMemberUid?: string;
+    optFlag?: number;
+    optBytesMsg?: string;
 }
 
 export interface KickMemberReq {
     groupCode: Int64String;
-    kickList: Kick[];
-    kickListUids: string[];
-    kickFlag: number;
-    kickMsg: string;
+    kickList?: Kick[];
+    kickListUids?: string[];
+    kickFlag?: number;
+    kickMsg?: string;
 }
 
 export interface KickMemberResult {
@@ -2020,7 +2364,7 @@ export interface LevelNameNew {
 
 export interface ListAllVoiceReq {
     groupCode: Int64String;
-    chatType: ChatType;
+    chatType?: ChatType;
 }
 
 export interface ListAllVoiceRsp {
@@ -2079,14 +2423,14 @@ export interface MedalSvipInfo {
 }
 
 export interface MemberCache {
-    specialTitle: string;
-    titleId: number;
-    honorInfo: Uint8Array;
+    specialTitle?: string;
+    titleId?: number;
+    honorInfo?: Uint8Array;
 }
 
 export interface MemberCommonFilter {
-    memberUin: number;
-    uinFlag: number;
+    memberUin?: number;
+    uinFlag?: number;
 }
 
 export interface MemberCommonInfo {
@@ -2098,24 +2442,24 @@ export interface MemberCommonInfo {
 }
 
 export interface MemberExtFilter {
-    memberLevelInfoUin: number;
-    memberLevelInfoPoint: number;
-    memberLevelInfoActiveDay: number;
-    memberLevelInfoLevel: number;
-    memberLevelInfoName: number;
-    levelName: number;
-    dataTime: number;
-    userShowFlag: number;
-    sysShowFlag: number;
-    timeToUpdate: number;
-    nickName: number;
-    specialTitle: number;
-    levelNameNew: number;
-    userShowFlagNew: number;
-    msgNeedField: number;
-    cmdUinFlagExt3Grocery: number;
-    memberIcon: number;
-    memberInfoSeq: number;
+    memberLevelInfoUin?: number;
+    memberLevelInfoPoint?: number;
+    memberLevelInfoActiveDay?: number;
+    memberLevelInfoLevel?: number;
+    memberLevelInfoName?: number;
+    levelName?: number;
+    dataTime?: number;
+    userShowFlag?: number;
+    sysShowFlag?: number;
+    timeToUpdate?: number;
+    nickName?: number;
+    specialTitle?: number;
+    levelNameNew?: number;
+    userShowFlagNew?: number;
+    msgNeedField?: number;
+    cmdUinFlagExt3Grocery?: number;
+    memberIcon?: number;
+    memberInfoSeq?: number;
 }
 
 export interface MemberExtInfo {
@@ -2191,7 +2535,7 @@ export interface MemberInfo {
 
 export interface MemberInfoByMqqParam {
     groupCode: Int64String;
-    uid: string;
+    uid?: string;
     memberCache: MemberCache;
     memberCacheFilter: MemberCache;
 }
@@ -2215,8 +2559,8 @@ export interface Menu {
 }
 
 export interface MiniAppGetGroupInfoReq {
-    groupInfoReqList: GroupInfoReq[];
-    appID: number;
+    groupInfoReqList?: GroupInfoReqInput[];
+    appID?: number;
 }
 
 export interface MiniAppGetGroupInfoRsp {
@@ -2254,6 +2598,13 @@ export interface MsgUpdateBuffer {
     uin32Idlist: number[];
 }
 
+export interface MsgUpdateBufferInput {
+    uin: Int64String;
+    code: Int64String;
+    msgSnsUpdateItemList?: MsgSnsUpdateItem[];
+    uin32Idlist?: number[];
+}
+
 export interface MsgUpdateResult {
     uin: Int64String;
     result: number;
@@ -2267,6 +2618,16 @@ export interface MuteTask {
     weekMask: number;
     enabled: boolean;
     planId: string;
+}
+
+export interface MuteTaskInput {
+    taskId?: string;
+    cycleMode?: number;
+    beginTime: Int64String;
+    endTime: Int64String;
+    weekMask?: number;
+    enabled?: boolean;
+    planId?: string;
 }
 
 export interface Notify {
@@ -2309,6 +2670,15 @@ export interface OpenPlatformInfo {
     uniqueCode: string;
 }
 
+export interface OpenPlatformInfoInput {
+    name?: string;
+    developerId?: string;
+    appid?: string;
+    appType?: number;
+    source?: string;
+    uniqueCode?: string;
+}
+
 export interface Option {
     optionId: number;
     optionType: number;
@@ -2330,6 +2700,12 @@ export interface PicInfo {
     height: number;
 }
 
+export interface PicInfoInput {
+    id?: string;
+    width?: number;
+    height?: number;
+}
+
 export interface PortraitInfo {
     picId: number;
     leftX: number;
@@ -2338,8 +2714,16 @@ export interface PortraitInfo {
     rightY: number;
 }
 
+export interface PortraitInfoInput {
+    picId?: number;
+    leftX?: number;
+    leftY?: number;
+    rightX?: number;
+    rightY?: number;
+}
+
 export interface PostTeamUpReq {
-    detail: Detail;
+    detail: DetailInput;
 }
 
 export interface PublisherInfos {
@@ -2349,7 +2733,7 @@ export interface PublisherInfos {
 }
 
 export interface QueryAIOBindGuildReq {
-    queryTxt: string;
+    queryTxt?: string;
 }
 
 export interface QueryGroupChatManageRobotSettingReq {
@@ -2369,13 +2753,13 @@ export interface QueryGroupMuteMemberListRsp {
 
 export interface QueryGroupTopBannersReq {
     groupId: Int64String;
-    bannerFlag: number;
+    bannerFlag?: number;
 }
 
 export interface QuitGroupReq {
     groupCode: Int64String;
-    needDeleteLocalMsg: boolean;
-    needInsertLocalGrayTips: boolean;
+    needDeleteLocalMsg?: boolean;
+    needInsertLocalGrayTips?: boolean;
 }
 
 export interface RankType {
@@ -2385,9 +2769,9 @@ export interface RankType {
 
 export interface RcvJoinVerifyMsgReq {
     groupCode: Int64String;
-    rptAdminUin: Int64String[];
-    authority: number;
-    operate: number;
+    rptAdminUin?: Int64String[];
+    authority?: number;
+    operate?: number;
 }
 
 export interface RcvJoinVerifyMsgResult {
@@ -2402,16 +2786,16 @@ export interface RecGroup {
 }
 
 export interface RemoveTagReq {
-    groupClass: number;
-    name: string;
+    groupClass?: number;
+    name?: string;
 }
 
 export interface RemoveTagRsp {
 }
 
 export interface ReportGroupTopBannerShowReq {
-    bizType: number;
-    msgId: Uint8Array;
+    bizType?: number;
+    msgId?: Uint8Array;
     groupId: Int64String;
 }
 
@@ -2426,14 +2810,14 @@ export interface ReqMemberExtInfos {
 
 export interface ReqToGroup {
     groupCode: Int64String;
-    sourceId: number;
-    sourceSubId: number;
-    richMsg: Uint8Array;
-    applyMsg: string;
-    token: string;
-    auth: string;
-    noVerifyAuth: string;
-    transInfo: Uint8Array;
+    sourceId?: number;
+    sourceSubId?: number;
+    richMsg?: Uint8Array;
+    applyMsg?: string;
+    token?: string;
+    auth?: string;
+    noVerifyAuth?: string;
+    transInfo?: Uint8Array;
 }
 
 export interface ResourceInfo {
@@ -2449,16 +2833,16 @@ export interface ResourceInfo {
 }
 
 export interface RoleInfo {
-    roleId: number;
-    course: string;
-    title: string;
-    type: number;
-    name: string;
-    subId: number;
-    telephone: string;
-    phoneCountryCode: string;
-    phoneCountryName: string;
-    phoneCountryNameEn: string;
+    roleId?: number;
+    course?: string;
+    title?: string;
+    type?: number;
+    name?: string;
+    subId?: number;
+    telephone?: string;
+    phoneCountryCode?: string;
+    phoneCountryName?: string;
+    phoneCountryNameEn?: string;
 }
 
 export interface RptMsgGroupInfo {
@@ -2467,22 +2851,22 @@ export interface RptMsgGroupInfo {
 }
 
 export interface RptMsgMemberInfo {
-    memberUid: string;
+    memberUid?: string;
     flagExPos: Int64String;
-    heartbeatTime: number;
+    heartbeatTime?: number;
     groupMsgMask: Int64String;
-    groupMsgHideSwitch: number;
-    groupMsgPreviewSwitch: number;
-    groupRingtoneSwitch: number;
-    groupVibrateSwitch: number;
-    groupRingtoneId: number;
+    groupMsgHideSwitch?: number;
+    groupMsgPreviewSwitch?: number;
+    groupRingtoneSwitch?: number;
+    groupVibrateSwitch?: number;
+    groupRingtoneId?: number;
 }
 
 export interface RptMsgReqGroupInfo {
     groupCode: Int64String;
-    rptMsgMemberInfo: RptMsgMemberInfo[];
-    option: number;
-    clientType: number;
+    rptMsgMemberInfo?: RptMsgMemberInfo[];
+    option?: number;
+    clientType?: number;
     rootCode: Int64String;
 }
 
@@ -2505,8 +2889,8 @@ export interface Rule {
 
 export interface SaveVoiceReq {
     groupCode: Int64String;
-    chatType: ChatType;
-    choosedVoiceId: string;
+    chatType?: ChatType;
+    choosedVoiceId?: string;
 }
 
 export interface SchoolGroupRoleData {
@@ -2535,13 +2919,13 @@ export interface SchoolGroupRoleInfo {
 }
 
 export interface SearchGroupGameReq {
-    platform: number;
-    name: string;
+    platform?: number;
+    name?: string;
 }
 
 export interface SearchRelatedGroupReq {
     fromGroupCode: Int64String;
-    content: string;
+    content?: string;
     seq: Int64String;
 }
 
@@ -2559,7 +2943,7 @@ export interface SecuityBeatInfo {
 }
 
 export interface SelectGroupCodeInfo {
-    ownerUid: string;
+    ownerUid?: string;
 }
 
 export interface SetAIOBindGuildReq {
@@ -2576,29 +2960,29 @@ export interface SetAioBindGuildRsp {
 }
 
 export interface SetDigestMsgSearchReq {
-    enable: boolean;
+    enable?: boolean;
     groupCode: Int64String;
 }
 
 export interface SetDigestMsgSwitchReq {
-    enable: boolean;
+    enable?: boolean;
     groupCode: Int64String;
 }
 
 export interface SetDigestPermissionReq {
-    permission: number;
+    permission?: number;
     groupCode: Int64String;
 }
 
 export interface SetGroupAppListReq {
     groupId: Int64String;
     clientInfo: ClientInfo;
-    addType: number;
-    appids: AppId[];
+    addType?: number;
+    appids?: AppId[];
     appendAppid: Int64String;
-    appendSource: number;
-    miniappProtect: number;
-    openShortcut: number;
+    appendSource?: number;
+    miniappProtect?: number;
+    openShortcut?: number;
 }
 
 export interface SetGroupBuddyInfoRsp {
@@ -2609,35 +2993,35 @@ export interface SetGroupBuddyInfoRsp {
 
 export interface SetGroupChatManageRobotHandlerReq {
     groupCode: Int64String;
-    wordType: number;
-    handlerType: number;
+    wordType?: number;
+    handlerType?: number;
 }
 
 export interface SetGroupChatManageRobotSwitchReq {
     groupCode: Int64String;
-    wordType: number;
-    switchStatus: number;
+    wordType?: number;
+    switchStatus?: number;
 }
 
 export interface SetGroupChatManageRobotWordReq {
     groupCode: Int64String;
-    wordType: number;
-    wordList: Uint8Array;
+    wordType?: number;
+    wordList?: Uint8Array;
 }
 
 export interface SetGroupIdentitySpecReq {
     groupCode: Int64String;
-    infos: SetGroupIdentitySpecReq.Infos[];
+    infos?: SetGroupIdentitySpecReq.Infos[];
 }
 
 export interface SetGroupMemberExtInfoReq {
     groupCode: Int64String;
-    reqMemberExtInfos: ReqMemberExtInfos[];
+    reqMemberExtInfos?: ReqMemberExtInfos[];
 }
 
 export interface SetGroupMemberFlagGroceryInfoReq {
     groupCode: Int64String;
-    memberLevelInfoList: SetGroupMemberFlagGroceryInfoReq.MemberLevelInfo[];
+    memberLevelInfoList?: SetGroupMemberFlagGroceryInfoReq.MemberLevelInfo[];
     clientInfo: ClientInfo;
 }
 
@@ -2652,24 +3036,24 @@ export interface SetGroupMsgMaskRsp {
 
 export interface SetGroupMuteReq {
     groupCode: Int64String;
-    muted: boolean;
+    muted?: boolean;
 }
 
 export interface SetGroupRelationToGuildReq {
     guildId: Int64String;
-    guildMapGroupInfoList: GuildMapGroupInfo[];
-    writeMode: number;
+    guildMapGroupInfoList?: GuildMapGroupInfo[];
+    writeMode?: number;
 }
 
 export interface SetIdentityInteractionTagReq {
     groupId: Int64String;
-    interactionTagId: number;
-    wearType: number;
+    interactionTagId?: number;
+    wearType?: number;
 }
 
 export interface SetIdentityTitleInfoReq {
     groupId: Int64String;
-    titleId: number;
+    titleId?: number;
 }
 
 export interface SetManagerReq {
@@ -2679,8 +3063,8 @@ export interface SetManagerReq {
 
 export interface SetMultiGroupMuteTaskReq {
     groupCode: Int64String;
-    muteTask: MuteTask;
-    boolDelete: boolean;
+    muteTask: MuteTaskInput;
+    boolDelete?: boolean;
 }
 
 export interface SetMultiGroupMuteTaskRsp {
@@ -2691,8 +3075,8 @@ export interface SetMultiGroupMuteTaskRsp {
 
 export interface SetRelatedGroupReq {
     fromGroupCode: Int64String;
-    selectedGroups: Int64String[];
-    source: string;
+    selectedGroups?: Int64String[];
+    source?: string;
 }
 
 export interface SetRelatedGroupRsp {
@@ -2703,20 +3087,20 @@ export interface SetRelatedGroupRsp {
 export interface SetSchoolGroupRoleReq {
     groupId: Int64String;
     uin: Int64String;
-    type: number;
-    roleId: number;
-    course: string;
-    title: string;
-    name: string;
-    phoneNumber: string;
-    directoryDeleted: boolean;
-    bkn: string;
-    src: string;
-    subId: number;
-    ver: number;
-    phoneCountryCode: string;
-    phoneCountryName: string;
-    phoneCountryNameEn: string;
+    type?: number;
+    roleId?: number;
+    course?: string;
+    title?: string;
+    name?: string;
+    phoneNumber?: string;
+    directoryDeleted?: boolean;
+    bkn?: string;
+    src?: string;
+    subId?: number;
+    ver?: number;
+    phoneCountryCode?: string;
+    phoneCountryName?: string;
+    phoneCountryNameEn?: string;
 }
 
 export interface SetSchoolGroupRoleRsp {
@@ -2743,8 +3127,8 @@ export interface Settings {
 
 export interface ShareDigestMsgReq {
     groupCode: Int64String;
-    msgSeq: number;
-    msgRandom: number;
+    msgSeq?: number;
+    msgRandom?: number;
     targetUin: Int64String;
     targetGroupCode: Int64String;
 }
@@ -2755,10 +3139,10 @@ export interface ShareDigestMsgRsp {
 
 export interface ShareDigestReq {
     appId: Int64String;
-    appType: number;
-    msgStyle: number;
+    appType?: number;
+    msgStyle?: number;
     recvUin: Int64String;
-    sendType: number;
+    sendType?: number;
     clientInfo: ShareDigestReq.ClientInfo;
     richMsg: ShareDigestReq.RichMsg;
 }
@@ -2783,9 +3167,9 @@ export interface ShareTarget {
 }
 
 export interface ShareTopicReq {
-    type: number;
+    type?: number;
     topicId: Int64String;
-    ext: string;
+    ext?: string;
 }
 
 export interface ShareTopicRsp {
@@ -2836,6 +3220,13 @@ export interface SubInfos {
     localContentLineCount: number;
 }
 
+export interface SubInfosInput {
+    subId?: number;
+    content?: string;
+    creator: Int64String;
+    localContentLineCount?: number;
+}
+
 export interface SubTitle {
     item: string;
     increase: string;
@@ -2866,17 +3257,17 @@ export interface TagRecord {
 
 export interface TargetMsg {
     seq: Int64String;
-    type: number;
+    type?: number;
     groupCode: Int64String;
-    postscript: string;
-    setBlackList: boolean;
-    operateData: string;
-    operateTransInfo: Uint8Array;
+    postscript?: string;
+    setBlackList?: boolean;
+    operateData?: string;
+    operateTransInfo?: Uint8Array;
 }
 
 export interface TeamUpApplyReq {
-    teamId: string;
-    pictures: Image[];
+    teamId?: string;
+    pictures?: ImageInput[];
 }
 
 export interface TeamUpBanner {
@@ -2890,8 +3281,8 @@ export interface TeamUpBanner {
 }
 
 export interface TeamUpCreateGroupReq {
-    teamId: string;
-    participants: Int64String[];
+    teamId?: string;
+    participants?: Int64String[];
 }
 
 export interface TeamUpCreateGroupRsp {
@@ -2899,8 +3290,8 @@ export interface TeamUpCreateGroupRsp {
 }
 
 export interface TeamUpInviteToGroupReq {
-    teamId: string;
-    participantList: Int64String[];
+    teamId?: string;
+    participantList?: Int64String[];
 }
 
 export interface TeamUpRequestToJoinReq {
@@ -2955,10 +3346,10 @@ export interface ToDoBanner {
 
 export interface TopicFeedbackReq {
     groupCode: Int64String;
-    type: number;
-    source: number;
-    recallId: string;
-    itemId: string;
+    type?: number;
+    source?: number;
+    recallId?: string;
+    itemId?: string;
 }
 
 export interface TopicPageInfo {
@@ -2970,7 +3361,7 @@ export interface TopicPageInfo {
 
 export interface TopicRecallReq {
     groupCode: Int64String;
-    recallId: string;
+    recallId?: string;
 }
 
 export interface TopicRecallResult {
@@ -2990,7 +3381,7 @@ export interface TopicRecallRsp {
 
 export interface TopicReportReq {
     groupCode: Int64String;
-    reportType: number;
+    reportType?: number;
 }
 
 export interface TopicReportRsp {
@@ -3011,17 +3402,17 @@ export interface TransferableGroupListReq {
 }
 
 export interface TypeValue {
-    type: number;
-    value: Uint8Array;
+    type?: number;
+    value?: Uint8Array;
 }
 
 export interface TypeValueInfo {
-    typeValueList: TypeValue[];
+    typeValueList?: TypeValue[];
 }
 
 export interface UnBindGroupGamesReq {
     groupCode: Int64String;
-    bindType: number;
+    bindType?: number;
 }
 
 export interface UnbindAllGuildsReq {
@@ -3033,11 +3424,11 @@ export interface UnbindAllGuildsRsp {
 }
 
 export interface UpdateTeamUpReq {
-    teamId: string;
-    title: string;
-    content: string;
-    images: Image[];
-    joinType: number;
+    teamId?: string;
+    title?: string;
+    content?: string;
+    images?: ImageInput[];
+    joinType?: number;
 }
 
 export interface User1 {
@@ -3112,16 +3503,16 @@ export namespace App {
 
 export namespace CompleteCategoryGroupInfoReq {
     export interface Filter {
-        groupName: boolean;
-        searchType: boolean;
-        memo: boolean;
-        richMemo: boolean;
-        groupClass: boolean;
-        groupClassText: boolean;
-        tags: boolean;
-        geoInfo: boolean;
-        groupType: boolean;
-        appidList: boolean;
+        groupName?: boolean;
+        searchType?: boolean;
+        memo?: boolean;
+        richMemo?: boolean;
+        groupClass?: boolean;
+        groupClassText?: boolean;
+        tags?: boolean;
+        geoInfo?: boolean;
+        groupType?: boolean;
+        appidList?: boolean;
     }
 
 }
@@ -3140,17 +3531,17 @@ export namespace CreateGroup {
 
 export namespace CreateGroupInfo {
     export interface ClientInfo {
-        pubNo: number;
-        version: number;
-        appId: number;
-        stringInstId: Uint8Array;
+        pubNo?: number;
+        version?: number;
+        appId?: number;
+        stringInstId?: Uint8Array;
     }
 
     export interface GroupGeoInfo {
-        cityId: number;
+        cityId?: number;
         longtitude: Int64String;
         latitude: Int64String;
-        stringGeoContent: Uint8Array;
+        stringGeoContent?: Uint8Array;
         poiId: Int64String;
     }
 
@@ -3158,8 +3549,8 @@ export namespace CreateGroupInfo {
 
 export namespace CreateGroupReq {
     export interface ExtInfo {
-        inviteMember: boolean;
-        sendCreateGroupGrayTips: boolean;
+        inviteMember?: boolean;
+        sendCreateGroupGrayTips?: boolean;
     }
 
 }
@@ -3169,6 +3560,12 @@ export namespace Detail {
         uin: Int64String;
         nick: string;
         head: string;
+    }
+
+    export interface CreatorInput {
+        uin: Int64String;
+        nick?: string;
+        head?: string;
     }
 
 }
@@ -3314,165 +3711,165 @@ export namespace GroupBulletinReadUserResult {
 export namespace GroupCode {
     export interface CompleteCategoryGroupInfoReq {
         groupCode: Int64String;
-        groupName: string;
-        searchType: number;
-        memo: string;
-        richMemo: string;
-        groupClass: number;
-        groupClassText: string;
-        tags: string;
+        groupName?: string;
+        searchType?: number;
+        memo?: string;
+        richMemo?: string;
+        groupClass?: number;
+        groupClassText?: string;
+        tags?: string;
         geoInfo: GeoInfo;
-        groupType: number;
-        appidList: string[];
+        groupType?: number;
+        appidList?: string[];
         classInfo: ClassInfo;
         roleInfo: RoleInfo;
-        isDefaultIcon: boolean;
+        isDefaultIcon?: boolean;
     }
 
 }
 
 export namespace GroupDetailInfoReq {
     export interface Filter {
-        groupCode: number;
-        groupUin: number;
-        ownerUid: number;
+        groupCode?: number;
+        groupUin?: number;
+        ownerUid?: number;
         ownerUin: Int64String;
-        groupFlag: number;
-        groupFlagExt: number;
-        maxMemberNum: number;
-        memberNum: number;
-        groupOption: number;
-        classExt: number;
-        groupName: number;
-        fingerMemo: number;
-        groupQuestion: number;
-        certType: number;
-        richFingerMemo: number;
-        tagRecord: number;
-        shutUpAllTimestamp: number;
-        shutUpMeTimestamp: number;
-        groupTypeFlag: number;
-        privilegeFlag: number;
-        groupSecLevel: number;
-        groupFlagExt3: number;
-        isConfGroup: number;
-        isModifyConfGroupFace: number;
-        isModifyConfGroupName: number;
-        groupFlagExt4: number;
-        groupMemo: number;
-        cmdUinMsgSeq: number;
-        cmdUinJoinTime: number;
-        cmdUinUinFlag: number;
-        cmdUinMsgMask: number;
-        groupSecLevelInfo: number;
-        cmdUinPrivilege: number;
-        cmdUinFlagEx2: number;
-        appealDeadline: number;
-        remarkName: number;
-        groupFace: number;
-        groupGeoInfo: number;
-        certificationText: number;
-        cmdUinRingtoneId: number;
-        longGroupName: number;
-        autoAgreeJoinGroupUserNumForConfGroup: number;
-        autoAgreeJoinGroupUserNumForNormalGroup: number;
-        cmdUinFlagExt3Grocery: number;
-        groupCardPrefix: number;
-        groupExt: GroupExt;
-        msgLimitFrequency: number;
-        hlGuildAppid: number;
-        hlGuildSubType: number;
-        isAllowRecallMsg: number;
-        confUin: number;
-        confMaxMsgSeq: number;
-        confToGroupTime: number;
-        groupSchoolInfo: number;
-        activeMemberNum: number;
-        groupGrade: number;
-        groupCreateTime: number;
-        subscriptionUin: number;
-        subscriptionUid: string;
-        noFingerOpenFlag: number;
-        noCodeFingerOpenFlag: number;
-        isGroupFreeze: number;
-        allianceId: number;
-        groupExtOnly: number;
-        isAllowConfGroupMemberModifyGroupName: number;
-        isAllowConfGroupMemberNick: number;
-        isAllowConfGroupMemberAtAll: number;
-        groupClassText: number;
-        groupFreezeReason: number;
-        headPortraitSeq: number;
-        groupHeadPortrait: number;
-        cmdUinJoinMsgSeq: number;
-        cmdUinJoinRealMsgSeq: number;
-        groupAnswer: number;
-        groupAdminMaxNum: number;
-        inviteNoAuthNumLimit: number;
-        hlGuildOrgId: number;
-        isAllowHlGuildBinary: number;
-        groupPermissions: number;
-        wxNotifyStatus: GroupWxNotifyStatus;
-        groupGameList: number;
-        selectedGameId: number;
-        groupAuthInfo: number;
-        groupOwnerAuthInfo: number;
+        groupFlag?: number;
+        groupFlagExt?: number;
+        maxMemberNum?: number;
+        memberNum?: number;
+        groupOption?: number;
+        classExt?: number;
+        groupName?: number;
+        fingerMemo?: number;
+        groupQuestion?: number;
+        certType?: number;
+        richFingerMemo?: number;
+        tagRecord?: number;
+        shutUpAllTimestamp?: number;
+        shutUpMeTimestamp?: number;
+        groupTypeFlag?: number;
+        privilegeFlag?: number;
+        groupSecLevel?: number;
+        groupFlagExt3?: number;
+        isConfGroup?: number;
+        isModifyConfGroupFace?: number;
+        isModifyConfGroupName?: number;
+        groupFlagExt4?: number;
+        groupMemo?: number;
+        cmdUinMsgSeq?: number;
+        cmdUinJoinTime?: number;
+        cmdUinUinFlag?: number;
+        cmdUinMsgMask?: number;
+        groupSecLevelInfo?: number;
+        cmdUinPrivilege?: number;
+        cmdUinFlagEx2?: number;
+        appealDeadline?: number;
+        remarkName?: number;
+        groupFace?: number;
+        groupGeoInfo?: number;
+        certificationText?: number;
+        cmdUinRingtoneId?: number;
+        longGroupName?: number;
+        autoAgreeJoinGroupUserNumForConfGroup?: number;
+        autoAgreeJoinGroupUserNumForNormalGroup?: number;
+        cmdUinFlagExt3Grocery?: number;
+        groupCardPrefix?: number;
+        groupExt: GroupExtInput;
+        msgLimitFrequency?: number;
+        hlGuildAppid?: number;
+        hlGuildSubType?: number;
+        isAllowRecallMsg?: number;
+        confUin?: number;
+        confMaxMsgSeq?: number;
+        confToGroupTime?: number;
+        groupSchoolInfo?: number;
+        activeMemberNum?: number;
+        groupGrade?: number;
+        groupCreateTime?: number;
+        subscriptionUin?: number;
+        subscriptionUid?: string;
+        noFingerOpenFlag?: number;
+        noCodeFingerOpenFlag?: number;
+        isGroupFreeze?: number;
+        allianceId?: number;
+        groupExtOnly?: number;
+        isAllowConfGroupMemberModifyGroupName?: number;
+        isAllowConfGroupMemberNick?: number;
+        isAllowConfGroupMemberAtAll?: number;
+        groupClassText?: number;
+        groupFreezeReason?: number;
+        headPortraitSeq?: number;
+        groupHeadPortrait?: number;
+        cmdUinJoinMsgSeq?: number;
+        cmdUinJoinRealMsgSeq?: number;
+        groupAnswer?: number;
+        groupAdminMaxNum?: number;
+        inviteNoAuthNumLimit?: number;
+        hlGuildOrgId?: number;
+        isAllowHlGuildBinary?: number;
+        groupPermissions?: number;
+        wxNotifyStatus?: GroupWxNotifyStatus;
+        groupGameList?: number;
+        selectedGameId?: number;
+        groupAuthInfo?: number;
+        groupOwnerAuthInfo?: number;
     }
 
 }
 
 export namespace GroupDetailInfoV2Param {
     export interface GroupDetailInfoReq {
-        groupName: string;
-        classExt: number;
-        classText: string;
-        fingerMemo: string;
-        richFingerMemo: string;
-        tagRecord: string[];
-        groupGeoInfo: GroupGeoInfo;
-        groupExtAdminNum: number;
-        flag: number;
-        groupMemo: string;
-        groupAioSkinUrl: string;
-        groupBoardSkinUrl: string;
-        groupCoverSkinUrl: string;
-        groupGrade: number;
-        activeMemberNum: number;
-        certificationType: number;
-        certificationText: string;
+        groupName?: string;
+        classExt?: number;
+        classText?: string;
+        fingerMemo?: string;
+        richFingerMemo?: string;
+        tagRecord?: string[];
+        groupGeoInfo: GroupGeoInfoInput;
+        groupExtAdminNum?: number;
+        flag?: number;
+        groupMemo?: string;
+        groupAioSkinUrl?: string;
+        groupBoardSkinUrl?: string;
+        groupCoverSkinUrl?: string;
+        groupGrade?: number;
+        activeMemberNum?: number;
+        certificationType?: number;
+        certificationText?: string;
         groupNewGuideLines: GroupNewGuideLines;
-        groupFace: number;
-        addOption: number;
-        shutUpTime: number;
-        groupTypeFlag: number;
-        appPrivilegeFlag: number;
-        appPrivilegeMask: number;
-        groupExtOnly: GroupExtOnly;
-        groupSecLevel: number;
-        groupSecLevelInfo: number;
+        groupFace?: number;
+        addOption?: number;
+        shutUpTime?: number;
+        groupTypeFlag?: number;
+        appPrivilegeFlag?: number;
+        appPrivilegeMask?: number;
+        groupExtOnly: GroupExtOnlyInput;
+        groupSecLevel?: number;
+        groupSecLevelInfo?: number;
         subscriptionUin: Int64String;
-        subscriptionUid: string;
-        allowMemberInvite: number;
-        groupQuestion: string;
-        groupAnswer: string;
-        groupFlagExt3: number;
-        groupFlagExt3Mask: number;
-        groupOpenAppid: number;
-        noFingerOpenFlag: number;
-        noCodeFingerOpenFlag: number;
+        subscriptionUid?: string;
+        allowMemberInvite?: number;
+        groupQuestion?: string;
+        groupAnswer?: string;
+        groupFlagExt3?: number;
+        groupFlagExt3Mask?: number;
+        groupOpenAppid?: number;
+        noFingerOpenFlag?: number;
+        noCodeFingerOpenFlag?: number;
         rootId: Int64String;
-        msgLimitFrequency: number;
-        hlGuildAppid: number;
-        hlGuildSubType: number;
-        hlGuildOrgId: number;
-        groupFlagExt4: number;
-        groupFlagExt4Mask: number;
-        groupSchoolInfo: GroupSchoolInfo;
-        groupCardPrefix: GroupCardPrefix;
+        msgLimitFrequency?: number;
+        hlGuildAppid?: number;
+        hlGuildSubType?: number;
+        hlGuildOrgId?: number;
+        groupFlagExt4?: number;
+        groupFlagExt4Mask?: number;
+        groupSchoolInfo: GroupSchoolInfoInput;
+        groupCardPrefix: GroupCardPrefixInput;
         allianceId: Int64String;
-        groupFlagPro1: number;
-        groupFlagPro1Mask: number;
-        selectedGameId: number[];
+        groupFlagPro1?: number;
+        groupFlagPro1Mask?: number;
+        selectedGameId?: number[];
     }
 
 }
@@ -3524,11 +3921,11 @@ export namespace GroupEssenceRsp {
 
 export namespace GroupInfoByMqqParam {
     export interface Filter {
-        isModifyConfGroupFace: boolean;
-        groupFlagExt3: boolean;
-        groupFlagExt4: boolean;
-        subscriptionUin: boolean;
-        subscriptionUid: boolean;
+        isModifyConfGroupFace?: boolean;
+        groupFlagExt3?: boolean;
+        groupFlagExt4?: boolean;
+        subscriptionUin?: boolean;
+        subscriptionUid?: boolean;
         groupFlagExt: GroupFlagExt;
     }
 
@@ -3668,13 +4065,13 @@ export namespace OnGroupTopBannerDataNotify {
 
 export namespace ReqMemberExtInfos {
     export interface MemberExtInfo {
-        notAllowHistoryMsg: number;
-        joinGroupSeq: number;
-        wechatFocusFlag: number;
+        notAllowHistoryMsg?: number;
+        joinGroupSeq?: number;
+        wechatFocusFlag?: number;
         topBannerSeq: Int64String;
-        identifier: Uint8Array;
-        showAvatarSwitch: number;
-        onlineStatusSwitch: number;
+        identifier?: Uint8Array;
+        showAvatarSwitch?: number;
+        onlineStatusSwitch?: number;
     }
 
 }
@@ -3714,16 +4111,16 @@ export namespace SetGroupGeoInfo {
     export interface GroupGeoInfo {
         groupCode: Int64String;
         ownerUin: Int64String;
-        groupGeoInfo: GroupGeoInfo;
+        groupGeoInfo: GroupGeoInfoInput;
     }
 
 }
 
 export namespace SetGroupIdentitySpecReq {
     export interface Infos {
-        specType: number;
-        interactionId: string;
-        specValue: number;
+        specType?: number;
+        interactionId?: string;
+        specValue?: number;
     }
 
 }
@@ -3731,24 +4128,24 @@ export namespace SetGroupIdentitySpecReq {
 export namespace SetGroupMemberFlagGroceryInfoReq {
     export interface MemberLevelInfo {
         uin: Int64String;
-        cmduinFlagEx3Grocery: number;
-        cmduinFlagEx3Mask: number;
+        cmduinFlagEx3Grocery?: number;
+        cmduinFlagEx3Mask?: number;
     }
 
 }
 
 export namespace ShareDigestReq {
     export interface ClientInfo {
-        platform: number;
+        platform?: number;
     }
 
     export interface RichMsg {
-        usingArk: boolean;
-        title: string;
-        summary: string;
-        url: string;
-        pictureUrl: string;
-        brief: string;
+        usingArk?: boolean;
+        title?: string;
+        summary?: string;
+        url?: string;
+        pictureUrl?: string;
+        brief?: string;
     }
 
 }
@@ -3898,9 +4295,9 @@ export declare class NodeIKernelGroupService {
     getMemberInfoForMqqV2(groupCode: Int64String, uid: string[], flag: boolean, name: string): Promise<{ errCode: number; errMsg: string; result: MemberListInfo }>;
     createMemberListScene(group: Int64String, scene: string): string;
     destroyMemberListScene(sceneId: string): void;
-    getNextMemberList(uid: string, groupMemberInfoListId: GroupMemberInfoListId | null, index: number): Promise<{ errCode: number; errMsg: string; result: MemberListInfo }>;
-    getPrevMemberList(uid: string, groupMemberInfoListId: GroupMemberInfoListId, index: number): Promise<{ errCode: number; errMsg: string; result: MemberListInfo }>;
-    monitorMemberList(sceneId: string, firstGroupMemberInfoListId: GroupMemberInfoListId, secondGroupMemberInfoListId: GroupMemberInfoListId): void;
+    getNextMemberList(uid: string, groupMemberInfoListId: GroupMemberInfoListIdInput | null, index: number): Promise<{ errCode: number; errMsg: string; result: MemberListInfo }>;
+    getPrevMemberList(uid: string, groupMemberInfoListId: GroupMemberInfoListIdInput, index: number): Promise<{ errCode: number; errMsg: string; result: MemberListInfo }>;
+    monitorMemberList(sceneId: string, firstGroupMemberInfoListId: GroupMemberInfoListIdInput, secondGroupMemberInfoListId: GroupMemberInfoListIdInput): void;
     searchMember(sceneId: string, keyword: string): Promise<{ result: number; errMsg: string }>;
     getMemberInfo(groupCode: Int64String, uid: string[], flag: boolean): Promise<{ result: number; errMsg: string }>;
     getMemberInfoCache(groupCode: Int64String, specialTitle: string): Promise<{ errCode: number; errMsg: string; memberInfo: MemberInfo | null }>;
@@ -3913,7 +4310,7 @@ export declare class NodeIKernelGroupService {
     transferGroupV2(groupCode: Int64String, oldOwnerUid: string, newOwnerUid: string): Promise<{ errCode: number; errMsg: string; result: TransferGroupRsp }>;
     getGroupList(flag: boolean): Promise<{ result: number; errMsg: string }>;
     getGroupExtList(flag: boolean): Promise<{ result: number; errMsg: string }>;
-    getGroupExt0xEF0Info(groupCodeList: Int64String[], uinList: Int64String[], groupExtFilter: GroupExtFilter, flag: boolean): Promise<{ errCode: number; errMsg: string; result: GroupExt0xEF0InfoRsp }>;
+    getGroupExt0xEF0Info(groupCodeList: Int64String[], uinList: Int64String[], groupExtFilter: GroupExtFilterInput, flag: boolean): Promise<{ errCode: number; errMsg: string; result: GroupExt0xEF0InfoRsp }>;
     getGroupDetailInfo(groupCode: Int64String, groupInfoSource: GroupInfoSource): Promise<{ result: number; errMsg: string }>;
     getGroupAllInfo(groupCode: Int64String, index: number): Promise<{ result: number; errMsg: string }>;
     getGroupDetailInfoForMqq(groupCode: Int64String, appId: number, lastGetGroupNameTime: number, needRefresh: boolean): Promise<{ result: number; errMsg: string }>;
@@ -3973,8 +4370,8 @@ export declare class NodeIKernelGroupService {
     setMemberShutUp(groupCode: Int64String, groupMemberShutUpInfoList: GroupMemberShutUpInfo[]): Promise<{ result: number; errMsg: string }>;
     getGroupRecommendContactArkJson(groupCode: Int64String): Promise<{ errCode: number; errMsg: string; arkJson: string }>;
     getJoinGroupLink(groupLinkReq: GroupLinkReq): Promise<{ errCode: number; errMsg: string; url: string }>;
-    modifyGroupExtInfo(groupExtInfo: GroupExtInfo): Promise<{ result: number; errMsg: string }>;
-    modifyGroupExtInfoV2(groupExtInfo: GroupExtInfo, groupExtFilter: GroupExtFilter): Promise<{ errCode: number; errMsg: string; result: ModifyGroupExtResult }>;
+    modifyGroupExtInfo(groupExtInfo: GroupExtInfoInput): Promise<{ result: number; errMsg: string }>;
+    modifyGroupExtInfoV2(groupExtInfo: GroupExtInfoInput, groupExtFilter: GroupExtFilterInput): Promise<{ errCode: number; errMsg: string; result: ModifyGroupExtResult }>;
     operateSpecialFocus(groupCode: Int64String, groupSpecialFocusMemberList: GroupSpecialFocusMember[], type: number): Promise<{ result: number; errMsg: string }>;
     getGroupRecommendContactArkJsonToWechat(groupCode: Int64String): Promise<{ errCode: number; errMsg: string; arkJson: string }>;
     getGroupDBVersion(tableId: number): number;

@@ -3,16 +3,16 @@
 import type { ShareErr, ShareInfo } from "../common/shared-models";
 
 export interface CreateShareInfo {
-    busiId: string;
-    resourceId: string;
-    templateName: string;
-    busiData: Uint8Array;
-    plat: number;
-    target: number;
+    busiId?: string;
+    resourceId?: string;
+    templateName?: string;
+    busiData?: Uint8Array;
+    plat?: number;
+    target?: number;
 }
 
 export interface CreateShareReq {
-    serviceType: number;
+    serviceType?: number;
     info: CreateShareInfo;
 }
 

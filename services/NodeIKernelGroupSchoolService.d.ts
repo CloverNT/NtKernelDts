@@ -12,8 +12,8 @@ export interface AppItem {
 }
 
 export interface BatchGetUserGroupSchoolRoleParam {
-    groupCodes: Int64String[];
-    type: number;
+    groupCodes?: Int64String[];
+    type?: number;
 }
 
 export interface BatchGetUserGroupSchoolRoleRsp {
@@ -36,6 +36,16 @@ export interface Content {
     isTemplate: boolean;
 }
 
+export interface ContentInput {
+    title?: string;
+    content?: string;
+    pics?: PicInfoInput[];
+    audios?: PicInfoInput[];
+    videos?: PicInfoInput[];
+    files?: PicInfoInput[];
+    isTemplate?: boolean;
+}
+
 export interface DataItem {
     title: string;
     appItemList: AppItem[];
@@ -48,9 +58,9 @@ export interface GroupSchoolListInfo {
 }
 
 export interface GroupSchoolNoticeDetailReq {
-    noticeId: string;
+    noticeId?: string;
     groupCode: Int64String;
-    needRefresh: boolean;
+    needRefresh?: boolean;
 }
 
 export interface GroupSchoolNoticeDetailRsp {
@@ -63,18 +73,18 @@ export interface GroupSchoolNoticeDetailRsp {
 }
 
 export interface GroupSchoolNoticeListReq {
-    type: number;
+    type?: number;
     groupCode: Int64String;
     publishTime: Int64String;
-    pageSize: number;
+    pageSize?: number;
 }
 
 export interface GroupSchoolNoticeStatisticReq {
-    noticeId: string;
+    noticeId?: string;
     groupCode: Int64String;
-    type: number;
-    page: number;
-    pageSize: number;
+    type?: number;
+    page?: number;
+    pageSize?: number;
 }
 
 export interface GroupSchoolNoticeStatisticRsp {
@@ -89,10 +99,10 @@ export interface GroupSchoolNoticeStatisticRsp {
 
 export interface GroupSchoolTask {
     groupCode: Int64String;
-    taskId: string;
+    taskId?: string;
     date: Int64String;
-    pageIndex: number;
-    pageSize: number;
+    pageIndex?: number;
+    pageSize?: number;
 }
 
 export interface GroupSchoolTaskCheckInInfo {
@@ -114,7 +124,7 @@ export interface GroupSchoolTaskData {
 
 export interface GroupSchoolTaskDetailReq {
     groupCode: Int64String;
-    taskId: string;
+    taskId?: string;
 }
 
 export interface GroupSchoolTaskDetailRsp {
@@ -124,7 +134,7 @@ export interface GroupSchoolTaskDetailRsp {
 export interface GroupSchoolTaskListReq {
     groupCode: Int64String;
     pageTime: Int64String;
-    pageSize: number;
+    pageSize?: number;
 }
 
 export interface GroupSchoolTaskStatisticsRsp {
@@ -136,9 +146,9 @@ export interface GroupSchoolTaskStatisticsRsp {
 
 export interface GroupSchoolTaskStatusParam {
     groupCode: Int64String;
-    taskId: string;
-    desStatus: number;
-    source: number;
+    taskId?: string;
+    desStatus?: number;
+    source?: number;
 }
 
 export interface GroupSchoolTaskUnCheckInRsp {
@@ -149,9 +159,9 @@ export interface GroupSchoolTaskUnCheckInRsp {
 }
 
 export interface GroupSchoolTemplateListReq {
-    page: number;
-    pageSize: number;
-    type: number;
+    page?: number;
+    pageSize?: number;
+    type?: number;
 }
 
 export interface GroupSchoolTemplateListRsp {
@@ -165,9 +175,9 @@ export interface GroupSchoolToolboxInfo {
 
 export interface InGroupSchoolTaskParam {
     groupCode: Int64String;
-    taskId: string;
-    content: Content;
-    isMakeUp: boolean;
+    taskId?: string;
+    content: ContentInput;
+    isMakeUp?: boolean;
     makeUpDate: Int64String;
     modRecordDate: Int64String;
 }
@@ -178,6 +188,11 @@ export interface InGroupSchoolTaskRsp {
 
 export interface Notice {
     noticeId: string;
+    groupCode: Int64String;
+}
+
+export interface NoticeInput {
+    noticeId?: string;
     groupCode: Int64String;
 }
 
@@ -193,10 +208,22 @@ export interface PicInfo {
     width: number;
 }
 
+export interface PicInfoInput {
+    url?: string;
+    md5?: string;
+    name?: string;
+    size: Int64String;
+    duration: Int64String;
+    coverUrl?: string;
+    fileType?: number;
+    height?: number;
+    width?: number;
+}
+
 export interface PublishGroupSchoolNoticeParam {
-    content: Content;
+    content: ContentInput;
     groupCode: Int64String;
-    syncGroups: Int64String[];
+    syncGroups?: Int64String[];
     publishTime: Int64String;
 }
 
@@ -208,11 +235,11 @@ export interface PublishGroupSchoolNoticeRsp {
 
 export interface PublishGroupSchoolTaskParam {
     groupCode: Int64String;
-    content: Content;
-    syncGroups: Int64String[];
-    timeSettings: TimeSettings;
+    content: ContentInput;
+    syncGroups?: Int64String[];
+    timeSettings: TimeSettingsInput;
     reminderTime: Int64String;
-    allowMakeUp: boolean;
+    allowMakeUp?: boolean;
 }
 
 export interface PublishGroupSchoolTaskRsp {
@@ -235,11 +262,11 @@ export interface Records {
 }
 
 export interface RemindGroupSchoolNoticeParam {
-    noticeId: string;
+    noticeId?: string;
     groupCode: Int64String;
-    receivers: Int64String[];
-    filter: boolean;
-    type: number;
+    receivers?: Int64String[];
+    filter?: boolean;
+    type?: number;
 }
 
 export interface Role {
@@ -271,12 +298,17 @@ export interface TimeSettings {
     checkinWeekdays: number;
 }
 
+export interface TimeSettingsInput {
+    cycle?: number;
+    checkinWeekdays?: number;
+}
+
 export namespace GetGroupSchoolTaskCheckInInfo {
     export interface GroupSchoolTaskCheckInInfo {
         groupCode: Int64String;
-        taskId: string;
+        taskId?: string;
         date: Int64String;
-        needState: boolean;
+        needState?: boolean;
     }
 
 }
@@ -310,8 +342,8 @@ export declare class NodeIKernelGroupSchoolService {
     getGroupSchoolNoticeList(groupSchoolNoticeListReq: GroupSchoolNoticeListReq): Promise<{ errCode: number; errMsg: string; rsp: GroupSchoolListInfo }>;
     getGroupSchoolNoticeDetail(groupSchoolNoticeDetailReq: GroupSchoolNoticeDetailReq): Promise<{ errCode: number; errMsg: string; rsp: GroupSchoolNoticeDetailRsp }>;
     publishGroupSchoolNotice(publishGroupSchoolNoticeParam: PublishGroupSchoolNoticeParam): Promise<{ errCode: number; errMsg: string; rsp: PublishGroupSchoolNoticeRsp }>;
-    deleteGroupSchoolNotice(notice: Notice): Promise<{ result: number; errMsg: string }>;
-    confirmGroupSchoolNotice(notice: Notice): Promise<{ errCode: number; errMsg: string; rsp: ConfirmGroupSchoolNoticeRsp }>;
+    deleteGroupSchoolNotice(notice: NoticeInput): Promise<{ result: number; errMsg: string }>;
+    confirmGroupSchoolNotice(notice: NoticeInput): Promise<{ errCode: number; errMsg: string; rsp: ConfirmGroupSchoolNoticeRsp }>;
     getGroupSchoolNoticeStatistic(groupSchoolNoticeStatisticReq: GroupSchoolNoticeStatisticReq): Promise<{ errCode: number; errMsg: string; rsp: GroupSchoolNoticeStatisticRsp }>;
     remindGroupSchoolNotice(remindGroupSchoolNoticeParam: RemindGroupSchoolNoticeParam): Promise<{ result: number; errMsg: string }>;
     batchGetUserGroupSchoolRole(batchGetUserGroupSchoolRoleParam: BatchGetUserGroupSchoolRoleParam): Promise<{ errCode: number; errMsg: string; rsp: BatchGetUserGroupSchoolRoleRsp }>;

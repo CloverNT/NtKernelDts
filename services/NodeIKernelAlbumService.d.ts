@@ -3,7 +3,7 @@
 import type * as SharedModels from "../common/shared-models";
 import type { AlbumModifyMask, SceneType } from "../common/enums";
 import type { Int64String } from "../common/primitives";
-import type { AlbumInfo, Batch, BatchExt, BlackList, CellComment, Content, GProFeedReportData, PicInfo, RequestTimeLine, StComment, StCommonExt, StFeed, StLike, StLikeMan, StReply, SupportSize } from "../common/shared-models";
+import type { AlbumInfo, AlbumInfoInput, Batch, BatchExt, BlackList, CellComment, Content, GProFeedReportData, PicInfo, RequestTimeLine, StComment, StCommentInput, StCommonExt, StCommonExtInput, StFeed, StFeedInput, StLike, StLikeInput, StLikeMan, StReply, StReplyInput, SupportSizeInput } from "../common/shared-models";
 
 export interface Action {
     action_type: number;
@@ -33,29 +33,29 @@ export interface BannerInfo {
 }
 
 export interface BusiInfo {
-    busiType: number;
-    ownerId: string;
+    busiType?: number;
+    ownerId?: string;
 }
 
 export interface CloseBannerReq {
-    seq: number;
+    seq?: number;
     busiInfo: BusiInfo;
 }
 
 export interface CloseNewFeatureIntroReq {
-    seq: number;
+    seq?: number;
     busiInfo: BusiInfo;
 }
 
 export interface ConfirmPrivacyPolicyReq {
-    seq: number;
+    seq?: number;
     busiInfo: BusiInfo;
 }
 
 export interface DeleteMediaItem {
-    albumId: string;
-    lloc: string[];
-    batchid: string[];
+    albumId?: string;
+    lloc?: string[];
+    batchid?: string[];
 }
 
 export interface FaceAlbumInfo {
@@ -98,7 +98,7 @@ export interface FeedFacePersonInfo {
 }
 
 export interface GetBannerAndNoticeReq {
-    seq: number;
+    seq?: number;
     busiInfo: BusiInfo;
 }
 
@@ -113,7 +113,7 @@ export interface GetBannerAndNoticeRsp {
 }
 
 export interface GetFaceAlbumSettingReq {
-    seq: number;
+    seq?: number;
     busiInfo: BusiInfo;
 }
 
@@ -126,13 +126,13 @@ export interface GetFaceAlbumSettingRsp {
 }
 
 export interface GetFacePersonListReq {
-    seq: number;
+    seq?: number;
     busiInfo: BusiInfo;
-    pageCookie: string;
-    enableCache: boolean;
-    canReadCache: boolean;
-    albumId: string;
-    faceAvatarResize: SupportSize;
+    pageCookie?: string;
+    enableCache?: boolean;
+    canReadCache?: boolean;
+    albumId?: string;
+    faceAvatarResize: SupportSizeInput;
 }
 
 export interface GetFacePersonListRsp {
@@ -149,17 +149,17 @@ export interface GetFacePersonListRsp {
 }
 
 export interface GetFacePersonTimelineReq {
-    seq: number;
+    seq?: number;
     busiInfo: BusiInfo;
-    facePersonId: string;
-    albumId: string;
-    nextPageCookie: string;
-    enableCache: boolean;
-    canReadCache: boolean;
-    downloadStatus: number;
-    needDownloadedMask: boolean;
-    prevPageCookie: string;
-    batchId: string;
+    facePersonId?: string;
+    albumId?: string;
+    nextPageCookie?: string;
+    enableCache?: boolean;
+    canReadCache?: boolean;
+    downloadStatus?: number;
+    needDownloadedMask?: boolean;
+    prevPageCookie?: string;
+    batchId?: string;
     batchUploadTime: Int64String;
 }
 
@@ -181,13 +181,13 @@ export interface GetFacePersonTimelineRsp {
 }
 
 export interface GetFeedFacePersonInfoDetailReq {
-    seq: number;
+    seq?: number;
     busiInfo: BusiInfo;
-    albumId: string;
-    batchId: string;
+    albumId?: string;
+    batchId?: string;
     batchUploadTime: Int64String;
-    getDetailAttachInfo: string;
-    pageCookie: string;
+    getDetailAttachInfo?: string;
+    pageCookie?: string;
 }
 
 export interface GetFeedFacePersonInfoDetailRsp {
@@ -203,9 +203,9 @@ export interface GetFeedFacePersonInfoDetailRsp {
 }
 
 export interface GetNoticeDetailReq {
-    seq: number;
+    seq?: number;
     busiInfo: BusiInfo;
-    noticeId: string;
+    noticeId?: string;
 }
 
 export interface GetNoticeDetailRsp {
@@ -221,8 +221,8 @@ export interface LefttxtRightPic {
 }
 
 export interface MediaInfos {
-    lloc: string;
-    albumId: string;
+    lloc?: string;
+    albumId?: string;
 }
 
 export interface Medias {
@@ -233,11 +233,11 @@ export interface Medias {
 }
 
 export interface NTDeleteQunFeedReq {
-    seq: number;
+    seq?: number;
     request_time_line: RequestTimeLine;
-    ext_info: StCommonExt;
-    feed?: StFeed | null;
-    is_delete_photo: boolean;
+    ext_info: StCommonExtInput;
+    feed?: StFeedInput | null;
+    is_delete_photo?: boolean;
 }
 
 export interface NTDeleteQunFeedRsp {
@@ -250,10 +250,10 @@ export interface NTDeleteQunFeedRsp {
 }
 
 export interface NTGetAlbumInfoReq {
-    seq: number;
+    seq?: number;
     request_time_line: RequestTimeLine;
-    qun_id: string;
-    album_id: string;
+    qun_id?: string;
+    album_id?: string;
 }
 
 export interface NTGetAlbumInfoRsp {
@@ -266,12 +266,12 @@ export interface NTGetAlbumInfoRsp {
 }
 
 export interface NTGetAlbumListReq {
-    seq: number;
-    enable_cache: boolean;
-    can_read_cache: boolean;
+    seq?: number;
+    enable_cache?: boolean;
+    can_read_cache?: boolean;
     request_time_line: RequestTimeLine;
-    qun_id: string;
-    attach_info: string;
+    qun_id?: string;
+    attach_info?: string;
 }
 
 export interface NTGetAlbumListRsp {
@@ -290,11 +290,11 @@ export interface NTGetAlbumListRsp {
 }
 
 export interface NTGetAllAlbumListReq {
-    seq: number;
+    seq?: number;
     request_time_line: RequestTimeLine;
-    attach_info: string;
-    enable_cache: boolean;
-    can_read_cache: boolean;
+    attach_info?: string;
+    enable_cache?: boolean;
+    can_read_cache?: boolean;
 }
 
 export interface NTGetAllAlbumListRsp {
@@ -310,13 +310,13 @@ export interface NTGetAllAlbumListRsp {
 }
 
 export interface NTGetFeedByIdReq {
-    seq: number;
+    seq?: number;
     request_time_line: RequestTimeLine;
-    ext: StCommonExt;
-    qunId: string;
-    feedId: string;
-    albumId: string;
-    batchId: string;
+    ext: StCommonExtInput;
+    qunId?: string;
+    feedId?: string;
+    albumId?: string;
+    batchId?: string;
 }
 
 export interface NTGetFeedByIdRsp {
@@ -330,15 +330,15 @@ export interface NTGetFeedByIdRsp {
 }
 
 export interface NTGetMediaListReq {
-    seq: number;
+    seq?: number;
     request_time_line: RequestTimeLine;
-    qun_id: string;
-    album_id: string;
+    qun_id?: string;
+    album_id?: string;
     batch_id: Int64String;
-    lloc: string;
-    attach_info: string;
-    download_status: number;
-    need_downloaded_mask: boolean;
+    lloc?: string;
+    attach_info?: string;
+    download_status?: number;
+    need_downloaded_mask?: boolean;
 }
 
 export interface NTGetMediaListRsp {
@@ -362,10 +362,10 @@ export interface NTGetMediaListRsp {
 }
 
 export interface NTGetMediaListTailTabReq {
-    seq: number;
+    seq?: number;
     request_time_line: RequestTimeLine;
-    qun_id: string;
-    current_album_id: string;
+    qun_id?: string;
+    current_album_id?: string;
 }
 
 export interface NTGetMediaListTailTabRsp {
@@ -378,16 +378,16 @@ export interface NTGetMediaListTailTabRsp {
 }
 
 export interface NTGetQunCommentReq {
-    seq: number;
+    seq?: number;
     request_time_line: RequestTimeLine;
-    ext: StCommonExt;
-    qun_id: string;
-    feed_id: string;
-    comment_count: number;
-    attach_info: string;
-    album_id: string;
-    batch_id: string;
-    lloc: string;
+    ext: StCommonExtInput;
+    qun_id?: string;
+    feed_id?: string;
+    comment_count?: number;
+    attach_info?: string;
+    album_id?: string;
+    batch_id?: string;
+    lloc?: string;
 }
 
 export interface NTGetQunCommentRsp {
@@ -403,16 +403,16 @@ export interface NTGetQunCommentRsp {
 }
 
 export interface NTGetQunFeedDetailReq {
-    seq: number;
+    seq?: number;
     request_time_line: RequestTimeLine;
-    ext_info: StCommonExt;
-    qun_id: string;
-    feed_id: string;
-    comment_count: number;
-    attach_info: string;
-    album_id: string;
-    batch_id: string;
-    lloc: string;
+    ext_info: StCommonExtInput;
+    qun_id?: string;
+    feed_id?: string;
+    comment_count?: number;
+    attach_info?: string;
+    album_id?: string;
+    batch_id?: string;
+    lloc?: string;
 }
 
 export interface NTGetQunFeedDetailRsp {
@@ -431,13 +431,13 @@ export interface NTGetQunFeedDetailRsp {
 }
 
 export interface NTGetQunFeedsReq {
-    seq: number;
-    enable_cache: boolean;
-    can_read_cache: boolean;
+    seq?: number;
+    enable_cache?: boolean;
+    can_read_cache?: boolean;
     request_time_line: RequestTimeLine;
-    ext_info: StCommonExt;
-    qun_id: string;
-    attach_info: string;
+    ext_info: StCommonExtInput;
+    qun_id?: string;
+    attach_info?: string;
 }
 
 export interface NTGetQunFeedsRsp {
@@ -458,8 +458,8 @@ export interface NTGetQunFeedsRsp {
 }
 
 export interface NTGetQunRightReq {
-    seq: number;
-    qun_id: string;
+    seq?: number;
+    qun_id?: string;
     request_time_line: RequestTimeLine;
 }
 
@@ -474,12 +474,12 @@ export interface NTGetQunRightRsp {
 }
 
 export interface NTQueryQuoteToQunAlbumStatusReq {
-    seq: number;
+    seq?: number;
     request_time_line: RequestTimeLine;
-    qun_id: string;
-    album_id: string;
+    qun_id?: string;
+    album_id?: string;
     batch_id: Int64String;
-    units: Unit[];
+    units?: Unit[];
 }
 
 export interface NTQueryQuoteToQunAlbumStatusRsp {
@@ -492,14 +492,14 @@ export interface NTQueryQuoteToQunAlbumStatusRsp {
 }
 
 export interface NTQuoteToQunAlbumReq {
-    seq: number;
+    seq?: number;
     request_time_line: RequestTimeLine;
-    qun_id: string;
-    album_id: string;
+    qun_id?: string;
+    album_id?: string;
     batch_id: Int64String;
-    units: Unit[];
-    feed?: StFeed | null;
-    from: number;
+    units?: Unit[];
+    feed?: StFeedInput | null;
+    from?: number;
 }
 
 export interface NTQuoteToQunAlbumRsp {
@@ -513,16 +513,16 @@ export interface NTQuoteToQunAlbumRsp {
 }
 
 export interface NTQuoteToQzoneReq {
-    seq: number;
+    seq?: number;
     request_time_line: RequestTimeLine;
-    qun_id: string;
-    album_id: string;
-    lloc: string[];
-    dst_album_id: string;
-    dst_desc: string;
+    qun_id?: string;
+    album_id?: string;
+    lloc?: string[];
+    dst_album_id?: string;
+    dst_desc?: string;
     dst_batch_id: Int64String;
     src_batch_id: Int64String;
-    src_items: SrcItem[];
+    src_items?: SrcItem[];
 }
 
 export interface NTQuoteToQzoneRsp {
@@ -534,10 +534,10 @@ export interface NTQuoteToQzoneRsp {
 }
 
 export interface NTReportViewQunFeedReq {
-    seq: number;
+    seq?: number;
     request_time_line: RequestTimeLine;
-    qun_id: string;
-    feeds_commcount_key: string[];
+    qun_id?: string;
+    feeds_commcount_key?: string[];
 }
 
 export interface NTReportViewQunFeedRsp {
@@ -601,9 +601,9 @@ export interface QzoneMedia {
 }
 
 export interface ReadNoticeReq {
-    seq: number;
+    seq?: number;
     busiInfo: BusiInfo;
-    facePersonIds: string[];
+    facePersonIds?: string[];
 }
 
 export interface RedPoint {
@@ -619,16 +619,16 @@ export interface Right {
 }
 
 export interface SetMediaUserStatusReq {
-    seq: number;
+    seq?: number;
     groupCode: Int64String;
-    mediaInfos: MediaInfos[];
-    isSetDownloadMask: boolean;
-    isSetQuoteMask: boolean;
+    mediaInfos?: MediaInfos[];
+    isSetDownloadMask?: boolean;
+    isSetQuoteMask?: boolean;
 }
 
 export interface SrcItem {
-    albumId: string;
-    lloc: string[];
+    albumId?: string;
+    lloc?: string[];
     srcBatchId: Int64String;
 }
 
@@ -645,35 +645,35 @@ export interface Summary {
 }
 
 export interface Unit {
-    media_id: string;
-    media_md5: string;
+    media_id?: string;
+    media_md5?: string;
     media_size: Int64String;
-    media_type: number;
+    media_type?: number;
     uin: Int64String;
-    ditto_uin: string;
-    sha1: string;
-    media_name: string;
-    store_id: number;
-    width: number;
-    height: number;
-    duration: number;
+    ditto_uin?: string;
+    sha1?: string;
+    media_name?: string;
+    store_id?: number;
+    width?: number;
+    height?: number;
+    duration?: number;
 }
 
 export interface UpdateFaceAlbumSettingReq {
-    seq: number;
+    seq?: number;
     busiInfo: BusiInfo;
-    updateFaceClusteringEnabled: boolean;
-    faceClusteringEnabled: boolean;
+    updateFaceClusteringEnabled?: boolean;
+    faceClusteringEnabled?: boolean;
 }
 
 export interface UpdateFacePersonFavoriteReq {
-    seq: number;
+    seq?: number;
     busiInfo: BusiInfo;
-    facePersonId: string;
-    isFavorite: boolean;
-    updateRemark: boolean;
-    updateFavorite: boolean;
-    remark: string;
+    facePersonId?: string;
+    isFavorite?: boolean;
+    updateRemark?: boolean;
+    updateFavorite?: boolean;
+    remark?: string;
 }
 
 export interface UserData {
@@ -717,14 +717,14 @@ export namespace QzoneMedia {
 export declare class NodeIKernelAlbumService {
     private constructor();
     setAlbumServiceInfo(attachInfo: string, traceId: string, id: string): void;
-    getMainPage(cardType: number, traceId: string): Promise<{ seq: number; result: number; errMs: string; album_num: number; media_num: number }>;
+    getMainPage(seq: number, traceId: string): Promise<{ seq: number; result: number; errMs: string; album_num: number; media_num: number }>;
     getAlbumList(ntGetAlbumListReq: NTGetAlbumListReq): Promise<{ response: NTGetAlbumListRsp }>;
     getAlbumInfo(ntGetAlbumInfoReq: NTGetAlbumInfoReq): Promise<{ response: NTGetAlbumInfoRsp }>;
     getAllAlbumList(ntGetAllAlbumListReq: NTGetAllAlbumListReq): Promise<{ response: NTGetAllAlbumListRsp }>;
     deleteAlbum(seq: number, attachInfo: string, album: string): Promise<{ seq: number; result: number; errMs: string }>;
-    addAlbum(seq: number, albumInfo: AlbumInfo | null): Promise<{ seq: number; result: number; errMs: string; album_info: AlbumInfo | null }>;
-    deleteMedias(type: number, desc: string, traceId: string, traceIdList: string[], attachInfoList: string[], deleteMediaItemList: DeleteMediaItem[]): Promise<{ seq: number; result: number; errMs: string; feed_ids: string[] }>;
-    modifyAlbum(seq: number, albumInfo: AlbumInfo | null, albumModifyMaskList: AlbumModifyMask[]): Promise<{ seq: number; result: number; errMs: string; album_info: AlbumInfo | null }>;
+    addAlbum(seq: number, albumInfo: AlbumInfoInput | null): Promise<{ seq: number; result: number; errMs: string; album_info: AlbumInfo | null }>;
+    deleteMedias(seq: number, traceId: string, attachInfo: string, traceIdList: string[], attachInfoList: string[], deleteMediaItemList: DeleteMediaItem[]): Promise<{ seq: number; result: number; errMs: string; feed_ids: string[] }>;
+    modifyAlbum(seq: number, albumInfo: AlbumInfoInput | null, albumModifyMaskList: AlbumModifyMask[]): Promise<{ seq: number; result: number; errMs: string; album_info: AlbumInfo | null }>;
     getMediaList(ntGetMediaListReq: NTGetMediaListReq): Promise<{ response: NTGetMediaListRsp }>;
     quoteToQzone(ntQuoteToQzoneReq: NTQuoteToQzoneReq): Promise<{ response: NTQuoteToQzoneRsp }>;
     quoteToQunAlbum(ntQuoteToQunAlbumReq: NTQuoteToQunAlbumReq | null): Promise<{ response: NTQuoteToQunAlbumRsp }>;
@@ -732,9 +732,9 @@ export declare class NodeIKernelAlbumService {
     getMediaListTailTab(ntGetMediaListTailTabReq: NTGetMediaListTailTabReq): Promise<{ response: NTGetMediaListTailTabRsp }>;
     getQunFeeds(ntGetQunFeedsReq: NTGetQunFeedsReq): Promise<{ response: NTGetQunFeedsRsp }>;
     getQunFeedDetail(ntGetQunFeedDetailReq: NTGetQunFeedDetailReq): Promise<{ response: NTGetQunFeedDetailRsp }>;
-    getQunNoticeList(seq: number, stCommonExt: StCommonExt, traceId: string, attachInfo: string): Promise<{ seq: number; result: number; errMs: string; ext: StCommonExt; notices: Notice[]; attach_info: string; has_more: boolean }>;
+    getQunNoticeList(seq: number, stCommonExt: StCommonExtInput, traceId: string, attachInfo: string): Promise<{ seq: number; result: number; errMs: string; ext: StCommonExt; notices: Notice[]; attach_info: string; has_more: boolean }>;
     getQunComment(ntGetQunCommentReq: NTGetQunCommentReq): Promise<{ response: NTGetQunCommentRsp }>;
-    getQunLikes(seq: number, stCommonExt: StCommonExt, traceId: string, attachInfo: string): Promise<{ seq: number; result: number; errMs: string; ext: StCommonExt; has_more: boolean; list: StLikeMan[]; total_num: number; attach_info: string }>;
+    getQunLikes(seq: number, stCommonExt: StCommonExtInput, traceId: string, attachInfo: string): Promise<{ seq: number; result: number; errMs: string; ext: StCommonExt; has_more: boolean; list: StLikeMan[]; total_num: number; attach_info: string }>;
     deleteQunFeed(ntDeleteQunFeedReq: NTDeleteQunFeedReq): Promise<{ response: NTDeleteQunFeedRsp }>;
     getFacePersonList(getFacePersonListReq: GetFacePersonListReq): Promise<{ response: GetFacePersonListRsp }>;
     getFacePersonTimeline(getFacePersonTimelineReq: GetFacePersonTimelineReq): Promise<{ response: GetFacePersonTimelineRsp }>;
@@ -748,9 +748,9 @@ export declare class NodeIKernelAlbumService {
     confirmPrivacyPolicyReq(confirmPrivacyPolicyReq: ConfirmPrivacyPolicyReq): Promise<{ seq: number; result: number; errMsg: string }>;
     setMediaUserStatus(setMediaUserStatusReq: SetMediaUserStatusReq): Promise<{ seq: number; result: number; errMsg: string }>;
     getFeedFacePersonInfoDetail(getFeedFacePersonInfoDetailReq: GetFeedFacePersonInfoDetailReq): Promise<{ response: GetFeedFacePersonInfoDetailRsp }>;
-    doQunComment(seq: number, stCommonExt: StCommonExt, qunId: string, commentCount: number, stFeed: StFeed | null, stComment: StComment): Promise<{ seq: number; result: number; errMs: string; ext: StCommonExt; comment: StComment }>;
-    doQunReply(seq: number, stCommonExt: StCommonExt, id: string, sceneType: number, stFeed: StFeed | null, stComment: StComment, stReply: StReply): Promise<{ seq: number; result: number; errMs: string; ext: StCommonExt; reply: StReply }>;
-    doQunLike(count: number, stCommonExt: StCommonExt, status: number, stLike: StLike | null, stFeed: StFeed | null): Promise<{ seq: number; result: number; errMs: string; ext: StCommonExt; like: StLike | null }>;
+    doQunComment(seq: number, stCommonExt: StCommonExtInput, qunId: string, commentCount: number, stFeed: StFeedInput | null, stComment: StCommentInput): Promise<{ seq: number; result: number; errMs: string; ext: StCommonExt; comment: StComment }>;
+    doQunReply(seq: number, stCommonExt: StCommonExtInput, id: string, sceneType: number, stFeed: StFeedInput | null, stComment: StCommentInput, stReply: StReplyInput): Promise<{ seq: number; result: number; errMs: string; ext: StCommonExt; reply: StReply }>;
+    doQunLike(count: number, stCommonExt: StCommonExtInput, status: number, stLike: StLikeInput | null, stFeed: StFeedInput | null): Promise<{ seq: number; result: number; errMs: string; ext: StCommonExt; like: StLike | null }>;
     getRedPoints(num: Int64String, sceneType: SceneType, traceId: string): Promise<{ seq: number; result: number; errMs: string; red_points: RedPoint[] }>;
     reportViewQunFeed(ntReportViewQunFeedReq: NTReportViewQunFeedReq): Promise<{ response: NTReportViewQunFeedRsp }>;
     getQunRight(ntGetQunRightReq: NTGetQunRightReq): Promise<{ response: NTGetQunRightRsp }>;

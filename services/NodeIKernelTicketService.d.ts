@@ -9,5 +9,5 @@ export declare class NodeIKernelTicketService {
     private constructor();
     addKernelTicketListener(kernelTicketListener: NodeIKernelTicketListener): Int64String;
     removeKernelTicketListener(id: Int64String): void;
-    forceFetchClientKey(desc: string): Promise<{ result: number; errMsg: string; url: string; keyIndex: Int64String; clientKey: string; expireTime: Int64String }>;
+    forceFetchClientKey(clientKey: string): Promise<{ result: number; errMsg: string; url: string; keyIndex: Int64String; clientKey: string; expireTime: Int64String }>;
 }

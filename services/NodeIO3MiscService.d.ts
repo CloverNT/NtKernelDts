@@ -3,13 +3,13 @@
 import type { Int64String } from "../common/primitives";
 
 export interface CameraInfo {
-    camera_id: string;
-    room_id: string;
-    business_id: string;
-    camera_type: number;
-    from_uin: string;
-    to_uin: string;
-    camera_path: string;
+    camera_id?: string;
+    room_id?: string;
+    business_id?: string;
+    camera_type?: number;
+    from_uin?: string;
+    to_uin?: string;
+    camera_path?: string;
 }
 
 export interface NodeIO3MiscListener {
